@@ -1,13 +1,11 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Common;
+using UnityEngine;
 
 public class Player : MonoBehaviour
 {
     private const string AxisHorizontal = "Horizontal";
     private const string AxisVertical = "Vertical";
-
-    [Range(1f, 20f)]
-    [SerializeField]
-    private float Speed = 10f;
+    private const string ActionButtonShoot = "Fire1";
 
     [SerializeField]
     private float PaddingHorizontal = 1f;
@@ -15,21 +13,23 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float PaddingVertical = 1f;
 
-    private float xMinPosition;
+    [SerializeField]
+    private GameObject ProjectilePrefab;
+
+    [Range(1f, 20f)]
+    [SerializeField]
+    private float PlayerSpeed = 10f;
+
+    [Range(1f, 100f)]
+    [SerializeField]
+    private float ProjectileSpeed = 20f;
+
     private float xMaxPosition;
-    private float yMinPosition;
+    private float xMinPosition;
     private float yMaxPosition;
+    private float yMinPosition;
 
-    private void Move()
-    {
-        var deltaX = Input.GetAxis(AxisHorizontal) * Time.deltaTime * Speed;
-        var deltaY = Input.GetAxis(AxisVertical) * Time.deltaTime * Speed;
-
-        var nextXPosition = Mathf.Clamp(transform.position.x + deltaX, xMinPosition, xMaxPosition);
-        var nextYPosition = Mathf.Clamp(transform.position.y + deltaY, yMinPosition, yMaxPosition);
-
-        transform.position = new Vector2(nextXPosition, nextYPosition);
-    }
+    #region Init
 
     private void SetUpMoveBoundaries()
     {
@@ -39,6 +39,35 @@ public class Player : MonoBehaviour
         yMinPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).y + PaddingVertical;
         yMaxPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 1, 0)).y - PaddingVertical;
     }
+
+    #endregion Init
+
+    #region Player Actions
+
+    private void Move()
+    {
+        var deltaX = Input.GetAxis(AxisHorizontal) * Time.deltaTime * PlayerSpeed;
+        var deltaY = Input.GetAxis(AxisVertical) * Time.deltaTime * PlayerSpeed;
+
+        var nextXPosition = Mathf.Clamp(transform.position.x + deltaX, xMinPosition, xMaxPosition);
+        var nextYPosition = Mathf.Clamp(transform.position.y + deltaY, yMinPosition, yMaxPosition);
+
+        transform.position = new Vector2(nextXPosition, nextYPosition);
+    }
+
+    private void Shoot()
+    {
+        if (Input.GetButtonDown(ActionButtonShoot))
+        {
+            var projectile = Instantiate(ProjectilePrefab, transform.position, transform.rotation);
+            var projectileBody = projectile.GetComponent<Rigidbody2D>();
+
+            var velocity = MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
+            projectileBody.velocity = velocity;
+        }
+    }
+
+    #endregion Player Actions
 
     // Start is called before the first frame update
     private void Start()
@@ -50,5 +79,6 @@ public class Player : MonoBehaviour
     private void Update()
     {
         Move();
+        Shoot();
     }
 }
