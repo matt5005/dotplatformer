@@ -1,11 +1,12 @@
 ﻿using Assets.Scripts.Common;
+using System.Collections;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    private const string ActionButtonShoot = "Fire1";
     private const string AxisHorizontal = "Horizontal";
     private const string AxisVertical = "Vertical";
-    private const string ActionButtonShoot = "Fire1";
 
     [SerializeField]
     private float PaddingHorizontal = 1f;
@@ -13,16 +14,22 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float PaddingVertical = 1f;
 
-    [SerializeField]
-    private GameObject ProjectilePrefab;
-
     [Range(1f, 20f)]
     [SerializeField]
     private float PlayerSpeed = 10f;
 
+    [Range(0.01f, 2f)]
+    [SerializeField]
+    private float ProjectileDelayPeriodInSeconds = 1f;
+
+    [SerializeField]
+    private GameObject ProjectilePrefab;
+
     [Range(1f, 100f)]
     [SerializeField]
     private float ProjectileSpeed = 20f;
+
+    private Coroutine RapidFireCoroutine;
 
     private float xMaxPosition;
     private float xMinPosition;
@@ -44,6 +51,20 @@ public class Player : MonoBehaviour
 
     #region Player Actions
 
+    private IEnumerator FireContinuously()
+    {
+        while (true)
+        {
+            var projectile = Instantiate(ProjectilePrefab, transform.position, transform.rotation);
+            var projectileBody = projectile.GetComponent<Rigidbody2D>();
+
+            projectileBody.velocity =
+                MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
+
+            yield return new WaitForSeconds(ProjectileDelayPeriodInSeconds);
+        }
+    }
+
     private void Move()
     {
         var deltaX = Input.GetAxis(AxisHorizontal) * Time.deltaTime * PlayerSpeed;
@@ -59,11 +80,11 @@ public class Player : MonoBehaviour
     {
         if (Input.GetButtonDown(ActionButtonShoot))
         {
-            var projectile = Instantiate(ProjectilePrefab, transform.position, transform.rotation);
-            var projectileBody = projectile.GetComponent<Rigidbody2D>();
-
-            var velocity = MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
-            projectileBody.velocity = velocity;
+            RapidFireCoroutine = StartCoroutine(FireContinuously());
+        }
+        if (Input.GetButtonUp(ActionButtonShoot) && RapidFireCoroutine != null)
+        {
+            StopCoroutine(RapidFireCoroutine);
         }
     }
 
