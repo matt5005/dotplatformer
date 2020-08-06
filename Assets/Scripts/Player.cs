@@ -31,20 +31,20 @@ public class Player : MonoBehaviour
 
     private Coroutine RapidFireCoroutine;
 
-    private float xMaxPosition;
-    private float xMinPosition;
-    private float yMaxPosition;
-    private float yMinPosition;
+    private float _xMaxPosition;
+    private float _xMinPosition;
+    private float _yMaxPosition;
+    private float _yMinPosition;
 
     #region Init
 
     private void SetUpMoveBoundaries()
     {
         Camera gameCamera = Camera.main;
-        xMinPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).x + PaddingHorizontal;
-        xMaxPosition = gameCamera.ViewportToWorldPoint(new Vector3(1, 0, 0)).x - PaddingHorizontal;
-        yMinPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).y + PaddingVertical;
-        yMaxPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 1, 0)).y - PaddingVertical;
+        _xMinPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).x + PaddingHorizontal;
+        _xMaxPosition = gameCamera.ViewportToWorldPoint(new Vector3(1, 0, 0)).x - PaddingHorizontal;
+        _yMinPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 0, 0)).y + PaddingVertical;
+        _yMaxPosition = gameCamera.ViewportToWorldPoint(new Vector3(0, 1, 0)).y - PaddingVertical;
     }
 
     #endregion Init
@@ -70,8 +70,8 @@ public class Player : MonoBehaviour
         var deltaX = Input.GetAxis(AxisHorizontal) * Time.deltaTime * PlayerSpeed;
         var deltaY = Input.GetAxis(AxisVertical) * Time.deltaTime * PlayerSpeed;
 
-        var nextXPosition = Mathf.Clamp(transform.position.x + deltaX, xMinPosition, xMaxPosition);
-        var nextYPosition = Mathf.Clamp(transform.position.y + deltaY, yMinPosition, yMaxPosition);
+        var nextXPosition = Mathf.Clamp(transform.position.x + deltaX, _xMinPosition, _xMaxPosition);
+        var nextYPosition = Mathf.Clamp(transform.position.y + deltaY, _yMinPosition, _yMaxPosition);
 
         transform.position = new Vector2(nextXPosition, nextYPosition);
     }
