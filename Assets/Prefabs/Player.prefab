@@ -95,8 +95,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f9c20b4056fa34a9305179cb502035, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 10
   PaddingHorizontal: 1
   PaddingVertical: 1
+  PlayerSpeed: 10
+  ProjectileDelayPeriodInSeconds: 0.5
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 8fd5d550db169ed42b31ffd24c10fc18,
     type: 3}
+  ProjectileSpeed: 20

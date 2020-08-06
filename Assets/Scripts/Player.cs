@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     private float ProjectileDelayPeriodInSeconds = 1f;
 
     [SerializeField]
-    private GameObject ProjectilePrefab;
+    private GameObject ProjectilePrefab = null;
 
     [Range(1f, 100f)]
     [SerializeField]
