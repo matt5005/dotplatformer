@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2766725905908236235}
   - component: {fileID: 2766725905908236236}
   - component: {fileID: 2766725905908236234}
+  - component: {fileID: 1402903996721714571}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -95,6 +96,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f9c20b4056fa34a9305179cb502035, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Health: 200
   PaddingHorizontal: 1
   PaddingVertical: 1
   PlayerSpeed: 10
@@ -102,3 +104,49 @@ MonoBehaviour:
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 8fd5d550db169ed42b31ffd24c10fc18,
     type: 3}
   ProjectileSpeed: 20
+--- !u!60 &1402903996721714571
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2766725905908236237}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.12, y: 0.75}
+    newSize: {x: 1.12, y: 0.75}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.539051, y: -0.062199116}
+      - {x: 0.47620398, y: -0.02696228}
+      - {x: 0.41832063, y: -0.013971806}
+      - {x: 0.24007288, y: 0.07911348}
+      - {x: 0.17132486, y: 0.12034702}
+      - {x: 0.10905102, y: 0.17219925}
+      - {x: 0.01783949, y: 0.35626984}
+      - {x: -0.027080186, y: 0.3570571}
+      - {x: -0.098102, y: 0.17612362}
+      - {x: -0.17204374, y: 0.11911392}
+      - {x: -0.42825517, y: -0.0159688}
+      - {x: -0.4880901, y: -0.027079105}
+      - {x: -0.54204375, y: -0.056867123}
+      - {x: -0.3924082, y: -0.3104124}
+      - {x: -0.37112024, y: -0.32957554}
+      - {x: -0.16605832, y: -0.27621794}
+      - {x: -0.112050034, y: -0.35820103}
+      - {x: 0.10109477, y: -0.35705662}
+      - {x: 0.15007281, y: -0.28014183}
+      - {x: 0.32598543, y: -0.32612276}
+      - {x: 0.37802917, y: -0.3321042}

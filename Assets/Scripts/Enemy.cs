@@ -1,22 +1,36 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using Assets.Scripts.Common;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    private float _shotCounter;
+
     [SerializeField]
     private float Health = 100;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [Range(0.01f, 10f)]
+    [SerializeField]
+    private float MaxTimeBetweenShots = 2f;
 
-    // Update is called once per frame
-    void Update()
+    [Range(0.01f, 10f)]
+    [SerializeField]
+    private float MinTimeBetweenShots = 0.2f;
+
+    [SerializeField]
+    private GameObject ProjectilePrefab = null;
+
+    [Range(1f, 100f)]
+    [SerializeField]
+    private float ProjectileSpeed = 20f;
+
+    private void CountDownAndShot()
     {
-        
+        _shotCounter -= Time.deltaTime;
+        if (_shotCounter <= 0f)
+        {
+            Shoot();
+            ResetShotCounter();
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -38,5 +52,31 @@ public class Enemy : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void ResetShotCounter()
+    {
+        _shotCounter = Random.Range(MinTimeBetweenShots, MaxTimeBetweenShots);
+    }
+
+    private void Shoot()
+    {
+        var projectile = Instantiate(ProjectilePrefab, transform.position, transform.rotation);
+        var projectileBody = projectile.GetComponent<Rigidbody2D>();
+
+        projectile.transform.rotation *= Quaternion.Euler(0, 0, 180f);
+
+        projectileBody.velocity =
+                MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
+    }
+
+    private void Start()
+    {
+        ResetShotCounter();
+    }
+
+    private void Update()
+    {
+        CountDownAndShot();
     }
 }

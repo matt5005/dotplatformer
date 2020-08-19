@@ -8,16 +8,30 @@ public class Player : MonoBehaviour
     private const string AxisHorizontal = "Horizontal";
     private const string AxisVertical = "Vertical";
 
+    private float _xMaxPosition;
+
+    private float _xMinPosition;
+
+    private float _yMaxPosition;
+
+    private float _yMinPosition;
+
+    [SerializeField]
+    private float Health = 200f;
+
+    [Header("Arena Padding")]
     [SerializeField]
     private float PaddingHorizontal = 1f;
 
     [SerializeField]
     private float PaddingVertical = 1f;
 
+    [Header("Player")]
     [Range(1f, 20f)]
     [SerializeField]
     private float PlayerSpeed = 10f;
 
+    [Header("Projectile")]
     [Range(0.01f, 2f)]
     [SerializeField]
     private float ProjectileDelayPeriodInSeconds = 1f;
@@ -30,11 +44,6 @@ public class Player : MonoBehaviour
     private float ProjectileSpeed = 20f;
 
     private Coroutine RapidFireCoroutine;
-
-    private float _xMaxPosition;
-    private float _xMinPosition;
-    private float _yMaxPosition;
-    private float _yMinPosition;
 
     #region Init
 
@@ -74,6 +83,27 @@ public class Player : MonoBehaviour
         var nextYPosition = Mathf.Clamp(transform.position.y + deltaY, _yMinPosition, _yMaxPosition);
 
         transform.position = new Vector2(nextXPosition, nextYPosition);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        var damageDealer = other.gameObject.GetComponent<DamageDealer>();
+        if (damageDealer == null)
+        {
+            return;
+        }
+
+        ProcessHit(damageDealer);
+    }
+
+    private void ProcessHit(DamageDealer damageDealer)
+    {
+        Health -= damageDealer.GetDamage();
+
+        if (Health <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void Shoot()

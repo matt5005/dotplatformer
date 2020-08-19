@@ -110,6 +110,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Health: 100
+  MaxTimeBetweenShots: 2
+  MinTimeBetweenShots: 0.2
+  ProjectilePrefab: {fileID: 6314134041373507884, guid: 2794df1de67dd8d4a89bb9b8232b61e0,
+    type: 3}
+  ProjectileSpeed: 16
 --- !u!58 &1550190718664366495
 CircleCollider2D:
   m_ObjectHideFlags: 0
