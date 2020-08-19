@@ -111,7 +111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Health: 120
   MaxTimeBetweenShots: 2
-  MinTimeBetweenShots: 1
+  MinTimeBetweenShots: 1.5
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 2794df1de67dd8d4a89bb9b8232b61e0,
     type: 3}
   ProjectileSpeed: 7
