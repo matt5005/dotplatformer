@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7348566536408054457}
   - component: {fileID: 582756426093850677}
   m_Layer: 11
-  m_Name: PlayerProjectileRed
+  m_Name: EnemyProjectileRed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6314134041373507884}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.99066, y: 0.99066, z: 0.99066}
+  m_LocalPosition: {x: 0.0003, y: 0.0013, z: 0}
+  m_LocalScale: {x: 1.0072204, y: 1.0072204, z: 1.0072204}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -73,7 +73,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -5187347373322019675, guid: 87c3b817c0ba4424a9d62f0c7847f11e,
+  m_Sprite: {fileID: 2244685038557466302, guid: 87c3b817c0ba4424a9d62f0c7847f11e,
     type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -119,8 +119,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.09886383}
-  m_Size: {x: 0.07001956, y: 0.31612006}
+  m_Offset: {x: 0, y: 0.01}
+  m_Size: {x: 0.07001956, y: 0.32}
   m_Direction: 0
 --- !u!114 &582756426093850677
 MonoBehaviour:
