@@ -167,6 +167,11 @@ MonoBehaviour:
   WaveConfigurations:
   - {fileID: 11400000, guid: 56cd3f9168eb04247aeb66f62a99ecc7, type: 2}
   - {fileID: 11400000, guid: ada60b574b599cf4189e8f9ebdb7338e, type: 2}
+  - {fileID: 11400000, guid: c19c3ec76e7b9a9408c1c7e0d605e04a, type: 2}
+  - {fileID: 11400000, guid: 382ce8c002c062a4ba9cfb846ae14195, type: 2}
+  - {fileID: 11400000, guid: f8daed49e45f5e244bce030d50679dc9, type: 2}
+  - {fileID: 11400000, guid: 3aa62e3b29fe2ca4b97a0c4006e7005a, type: 2}
+  IsLooping: 0
 --- !u!1 &779040643
 GameObject:
   m_ObjectHideFlags: 0

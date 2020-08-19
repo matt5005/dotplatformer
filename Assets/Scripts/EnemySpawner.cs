@@ -9,23 +9,38 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField]
     private List<WaveConfig> WaveConfigurations;
 
-    private IEnumerator SpawnAllEnemiesInWave(WaveConfig waveData)
+    [SerializeField]
+    private bool IsLooping = false;
+
+    private IEnumerator SpawnAllEnemiesInWave(WaveConfig waveConfiguration)
     {
-        for (var enemyIndex = 0; enemyIndex < waveData.GetEnemyCount(); enemyIndex++)
+        for (var enemyIndex = 0; enemyIndex < waveConfiguration.GetEnemyCount(); enemyIndex++)
         {
-            Instantiate(waveData.GetEnemyPrefab(),
-                waveData.GetWaypoints()[0].transform.position,
+            var enemy = Instantiate(waveConfiguration.GetEnemyPrefab(),
+                waveConfiguration.GetWaypoints()[0].transform.position,
                 Quaternion.identity);
 
-            yield return new WaitForSeconds(waveData.GetSpawnDelay());
+            enemy.GetComponent<EnemyPathing>()?.SetWaveConfiguration(waveConfiguration);
+            yield return new WaitForSeconds(waveConfiguration.GetSpawnDelay());
+        }
+    }
+
+    private IEnumerator SpawnAllWaves()
+    {
+        foreach (var wave in WaveConfigurations)
+        {
+            yield return SpawnAllEnemiesInWave(wave);
         }
     }
 
     // Start is called before the first frame update
-    private void Start()
+    private IEnumerator Start()
     {
-        var currentWave = WaveConfigurations[_startingWave];
-        StartCoroutine(SpawnAllEnemiesInWave(currentWave));
+        do
+        {
+            yield return StartCoroutine(SpawnAllWaves());
+        }
+        while (IsLooping);
     }
 
     // Update is called once per frame

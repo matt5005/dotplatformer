@@ -3,23 +3,21 @@ using UnityEngine;
 
 public class EnemyPathing : MonoBehaviour
 {
+    private WaveConfig _waveConfiguration;
     private int _waypointIndex = 0;
-
-    [Range(1f, 10f)]
-    [SerializeField]
-    private float MovementSpeed = 2f;
-
-    [SerializeField]
-    private WaveConfig WaveConfiguration;
-
     private List<Transform> _waypoints;
+
+    public void SetWaveConfiguration(WaveConfig waveConfiguration)
+    {
+        _waveConfiguration = waveConfiguration;
+    }
 
     private void Move()
     {
         if (_waypointIndex <= _waypoints.Count - 1)
         {
             var targetPosition = _waypoints[_waypointIndex].transform.position;
-            var movementThisFrame = MovementSpeed * Time.deltaTime;
+            var movementThisFrame = _waveConfiguration.GetMovementSpeed() * Time.deltaTime;
 
             transform.position = Vector2.MoveTowards(transform.position, targetPosition, movementThisFrame);
 
@@ -36,7 +34,7 @@ public class EnemyPathing : MonoBehaviour
 
     private void Start()
     {
-        _waypoints = WaveConfiguration?.GetWaypoints() ?? new List<Transform>();
+        _waypoints = _waveConfiguration?.GetWaypoints() ?? new List<Transform>();
         transform.position = _waypoints[_waypointIndex].transform.position;
     }
 

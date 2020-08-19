@@ -11,7 +11,7 @@ public class WaveConfig : ScriptableObject
     [SerializeField]
     private GameObject EnemyPrefab;
 
-    [Range(0.5f, 6f)]
+    [Range(0.5f, 15f)]
     [SerializeField]
     private float MovementSpeed = 2f;
 
