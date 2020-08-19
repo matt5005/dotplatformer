@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2766725905908236236}
   - component: {fileID: 2766725905908236234}
   - component: {fileID: 1402903996721714571}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ MonoBehaviour:
   PaddingHorizontal: 1
   PaddingVertical: 1
   PlayerSpeed: 10
-  ProjectileDelayPeriodInSeconds: 0.5
+  ProjectileDelayPeriodInSeconds: 0.24
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 8fd5d550db169ed42b31ffd24c10fc18,
     type: 3}
   ProjectileSpeed: 20

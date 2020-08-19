@@ -199,6 +199,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy4
       objectReference: {fileID: 0}
+    - target: {fileID: 3016259434842046940, guid: adddb719a57ee764daf6438d753eacdf,
+        type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 3016259434842046942, guid: adddb719a57ee764daf6438d753eacdf,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -456,11 +461,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2766725905908236234, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: ProjectileDelayPeriodInSeconds
-      value: 0.24
-      objectReference: {fileID: 0}
     - target: {fileID: 2766725905908236235, guid: d6257c887dd272e4aafbed84936b6d4e,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -515,21 +515,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2766725905908236236, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2766725905908236236, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2766725905908236236, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: m_Color.b
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2766725905908236237, guid: d6257c887dd272e4aafbed84936b6d4e,
         type: 3}

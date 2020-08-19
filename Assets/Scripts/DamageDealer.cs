@@ -12,4 +12,9 @@ public class DamageDealer : MonoBehaviour
     {
         return Damage;
     }
+
+    public void SelfDestroy()
+    {
+        Destroy(gameObject);
+    }
 }

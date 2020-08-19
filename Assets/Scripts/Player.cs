@@ -99,6 +99,7 @@ public class Player : MonoBehaviour
     private void ProcessHit(DamageDealer damageDealer)
     {
         Health -= damageDealer.GetDamage();
+        damageDealer.SelfDestroy();
 
         if (Health <= 0)
         {
