@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 3016259434842046942}
   - component: {fileID: 3016259434842046941}
   - component: {fileID: 5917678783363390581}
+  - component: {fileID: -1342100646299587025}
+  - component: {fileID: 8486207877957738283}
   m_Layer: 0
   m_Name: Enemy5
   m_TagString: Untagged
@@ -95,3 +97,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09a32f708b531624d8ee520ef794a70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-1342100646299587025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3016259434842046940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478ee3c4a0d57ee4d8339d4f7e121921, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 100
+--- !u!58 &8486207877957738283
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3016259434842046940}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0.01}
+  serializedVersion: 2
+  m_Radius: 0.3953835

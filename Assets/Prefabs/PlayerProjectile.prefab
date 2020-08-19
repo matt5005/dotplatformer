@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6314134041373507887}
   - component: {fileID: -8444677481910001460}
   - component: {fileID: 7348566536408054457}
+  - component: {fileID: 582756426093850677}
   m_Layer: 0
   m_Name: PlayerProjectile
   m_TagString: Untagged
@@ -119,5 +120,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.13, y: 0.37}
+  m_Size: {x: 0.11263339, y: 0.35761958}
   m_Direction: 0
+--- !u!114 &582756426093850677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6314134041373507884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b0c6ef63d2c354aaf6d5e7058c94e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Damage: 100
