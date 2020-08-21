@@ -21,7 +21,7 @@ public class Enemy : GameEntity
     [SerializeField]
     private float MinTimeBetweenShots = 0.2f;
 
-    public Enemy() : base(0.75f, 0.2f, 10f, 120f, 15f)
+    public Enemy() : base(0.75f, 0.2f, 10f, 100f, 3f)
     {
     }
 
