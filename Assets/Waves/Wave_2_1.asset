@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: Wave_2_1
   m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
-  EnemyCount: 8
+  EnemyCount: 5
   EnemyPrefab: {fileID: 3016259434842046940, guid: 5cf0567070cb37e4682e817e88e00eef,
     type: 3}
   MovementSpeed: 2

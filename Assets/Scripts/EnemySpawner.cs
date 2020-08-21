@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    private int _startingWave = 0;
-
     [SerializeField]
     private List<WaveConfig> WaveConfigurations;
 

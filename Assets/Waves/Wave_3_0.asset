@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 0}
   m_Name: Wave_3_0
   m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
-  EnemyCount: 20
+  EnemyCount: 5
   EnemyPrefab: {fileID: 3016259434842046940, guid: fb2f757835205b7438d5bfe7586a1df8,
     type: 3}
-  MovementSpeed: 6
+  MovementSpeed: 2
   PathPrefab: {fileID: 7851339022002563318, guid: e6038c4290b80434e919499ae8607e94,
     type: 3}
-  SpawnDelay: 0.2
+  SpawnDelay: 0.5
   SpawnRandomFactor: 0.3
