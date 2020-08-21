@@ -40,7 +40,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4072167114384500600}
   serializedVersion: 6
-  lengthInSec: 0.1
+  lengthInSec: 0.2
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -254,8 +254,8 @@ ParticleSystem:
         m_NumAlphaKeys: 2
       minGradient:
         serializedVersion: 2
-        key0: {r: 0.8392157, g: 0.18326777, b: 0, a: 0.39215687}
-        key1: {r: 1, g: 0.9035171, b: 0, a: 0.39215687}
+        key0: {r: 0.3301887, g: 0.3301887, b: 0.3301887, a: 0.5882353}
+        key1: {r: 0.3490566, g: 0.31527695, b: 0, a: 0.5882353}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}

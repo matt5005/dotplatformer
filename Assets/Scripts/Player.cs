@@ -8,16 +8,28 @@ public class Player : MonoBehaviour
     private const string AxisHorizontal = "Horizontal";
     private const string AxisVertical = "Vertical";
 
+    private Coroutine _rapidFireCoroutine
+        ;
+
     private float _xMaxPosition;
-
     private float _xMinPosition;
-
     private float _yMaxPosition;
-
     private float _yMinPosition;
 
+    [Header("SFX")]
     [SerializeField]
-    private float Health = 200f;
+    private AudioClip[] DeathExplosionSFX;
+
+    [Range(0.01f, 1f)]
+    [SerializeField]
+    private float DeathExplosionVolume = 0.75f;
+
+    [Header("VFX")]
+    [SerializeField]
+    private GameObject DeathExplosionVFX;
+
+    [SerializeField]
+    private float DeathExplosionDuration = 3f;
 
     [Header("Arena Padding")]
     [SerializeField]
@@ -31,6 +43,9 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float PlayerSpeed = 10f;
 
+    [SerializeField]
+    private float Health = 200f;
+
     [Header("Projectile")]
     [Range(0.01f, 2f)]
     [SerializeField]
@@ -43,7 +58,12 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float ProjectileSpeed = 20f;
 
-    private Coroutine RapidFireCoroutine;
+    [SerializeField]
+    private AudioClip ProjectileShootSFX;
+
+    [Range(0.01f, 1f)]
+    [SerializeField]
+    private float ProjectileShootVolume = 0.1f;
 
     #region Init
 
@@ -69,6 +89,11 @@ public class Player : MonoBehaviour
 
             projectileBody.velocity =
                 MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
+
+            if (ProjectileShootSFX != null)
+            {
+                AudioSource.PlayClipAtPoint(ProjectileShootSFX, Camera.main.transform.position, ProjectileShootVolume);
+            }
 
             yield return new WaitForSeconds(ProjectileDelayPeriodInSeconds);
         }
@@ -96,6 +121,17 @@ public class Player : MonoBehaviour
         ProcessHit(damageDealer);
     }
 
+    private void PlayDeathSFX()
+    {
+        if (DeathExplosionSFX == null || DeathExplosionSFX.Length == 0)
+        {
+            return;
+        }
+
+        var randomSoundIndex = Random.Range(0, DeathExplosionSFX.Length - 1);
+        AudioSource.PlayClipAtPoint(DeathExplosionSFX[randomSoundIndex], Camera.main.transform.position, DeathExplosionVolume);
+    }
+
     private void ProcessHit(DamageDealer damageDealer)
     {
         Health -= damageDealer.GetDamage();
@@ -104,6 +140,14 @@ public class Player : MonoBehaviour
         if (Health <= 0)
         {
             Destroy(gameObject);
+
+            if (DeathExplosionVFX != null)
+            {
+                var explosion = Instantiate(DeathExplosionVFX, transform.position, transform.rotation);
+                Destroy(explosion, DeathExplosionDuration);
+            }
+
+            PlayDeathSFX();
         }
     }
 
@@ -111,11 +155,11 @@ public class Player : MonoBehaviour
     {
         if (Input.GetButtonDown(ActionButtonShoot))
         {
-            RapidFireCoroutine = StartCoroutine(FireContinuously());
+            _rapidFireCoroutine = StartCoroutine(FireContinuously());
         }
-        if (Input.GetButtonUp(ActionButtonShoot) && RapidFireCoroutine != null)
+        if (Input.GetButtonUp(ActionButtonShoot) && _rapidFireCoroutine != null)
         {
-            StopCoroutine(RapidFireCoroutine);
+            StopCoroutine(_rapidFireCoroutine);
         }
     }
 

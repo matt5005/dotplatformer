@@ -109,15 +109,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478ee3c4a0d57ee4d8339d4f7e121921, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeathExplosionAnimation: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
-    type: 3}
   DeathExplosionDuration: 1
+  DeathExplosionSFX:
+  - {fileID: 8300000, guid: dc342597fae78f9418305229806fba26, type: 3}
+  - {fileID: 8300000, guid: a45afd56eb875c149acb10a735ca394b, type: 3}
+  - {fileID: 8300000, guid: 23b70f2952ac6624b935ced3039db9fd, type: 3}
+  - {fileID: 8300000, guid: 077a57eb4dcba314aae66f9fdd5ecf97, type: 3}
+  - {fileID: 8300000, guid: 1535e281fc42f85459187bc66a856cb8, type: 3}
+  DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
+    type: 3}
+  DeathExplosionVolume: 0.75
   Health: 150
   MaxTimeBetweenShots: 5
   MinTimeBetweenShots: 3.1
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 93ce0f07db395454f81f62037baf86eb,
     type: 3}
   ProjectileSpeed: 4
+  ProjectileShootSFX: {fileID: 8300000, guid: f9c2dc92ae09e00409ad12267ad36250, type: 3}
+  ProjectileShootVolume: 0.75
 --- !u!58 &8486207877957738283
 CircleCollider2D:
   m_ObjectHideFlags: 0

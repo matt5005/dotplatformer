@@ -530,16 +530,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2766725905908236234, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: ProjectileSpeed
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 2766725905908236234, guid: d6257c887dd272e4aafbed84936b6d4e,
-        type: 3}
-      propertyPath: PlayerSpeed
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: 2766725905908236235, guid: d6257c887dd272e4aafbed84936b6d4e,
         type: 3}
       propertyPath: m_LocalPosition.x
