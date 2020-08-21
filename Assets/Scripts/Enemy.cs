@@ -6,6 +6,12 @@ public class Enemy : MonoBehaviour
     private float _shotCounter;
 
     [SerializeField]
+    private GameObject DeathExplosionAnimation;
+
+    [SerializeField]
+    private float DeathExplosionDuration = 1f;
+
+    [SerializeField]
     private float Health = 100;
 
     [Range(0.01f, 10f)]
@@ -22,7 +28,6 @@ public class Enemy : MonoBehaviour
     [Range(1f, 100f)]
     [SerializeField]
     private float ProjectileSpeed = 20f;
-
     private void CountDownAndShot()
     {
         _shotCounter -= Time.deltaTime;
@@ -44,6 +49,19 @@ public class Enemy : MonoBehaviour
         ProcessHit(damageDealer);
     }
 
+    private void ProcessDeath()
+    {
+        Destroy(gameObject);
+
+        if (DeathExplosionAnimation == null)
+        {
+            return;
+        }
+
+        var explosion = Instantiate(DeathExplosionAnimation, transform.position, transform.rotation);
+        Destroy(explosion, DeathExplosionDuration);
+    }
+
     private void ProcessHit(DamageDealer damageDealer)
     {
         Health -= damageDealer.GetDamage();
@@ -51,7 +69,7 @@ public class Enemy : MonoBehaviour
 
         if (Health <= 0)
         {
-            Destroy(gameObject);
+            ProcessDeath();
         }
     }
 

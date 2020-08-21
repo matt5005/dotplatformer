@@ -125,6 +125,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478ee3c4a0d57ee4d8339d4f7e121921, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DeathExplosionAnimation: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
+    type: 3}
+  DeathExplosionDuration: 1
   Health: 100
   MaxTimeBetweenShots: 3
   MinTimeBetweenShots: 0.6
