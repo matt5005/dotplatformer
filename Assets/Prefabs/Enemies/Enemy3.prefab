@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3016259434842046942}
   - component: {fileID: 3016259434842046941}
+  - component: {fileID: 1338312638842689958}
   - component: {fileID: 5917678783363390581}
   - component: {fileID: -8152568476891308172}
-  - component: {fileID: 1338312638842689958}
   m_Layer: 9
   m_Name: Enemy3
   m_TagString: Untagged
@@ -85,6 +85,22 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!58 &1338312638842689958
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3016259434842046940}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.4232172
 --- !u!114 &5917678783363390581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,37 +125,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 478ee3c4a0d57ee4d8339d4f7e121921, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeathExplosionDuration: 1
   DeathExplosionSFX:
   - {fileID: 8300000, guid: dc342597fae78f9418305229806fba26, type: 3}
   - {fileID: 8300000, guid: a45afd56eb875c149acb10a735ca394b, type: 3}
   - {fileID: 8300000, guid: 23b70f2952ac6624b935ced3039db9fd, type: 3}
   - {fileID: 8300000, guid: 077a57eb4dcba314aae66f9fdd5ecf97, type: 3}
   - {fileID: 8300000, guid: 1535e281fc42f85459187bc66a856cb8, type: 3}
+  DeathExplosionVolume: 0.75
+  ProjectileShootSFX: {fileID: 8300000, guid: f9c2dc92ae09e00409ad12267ad36250, type: 3}
+  ProjectileShootVolume: 0.3
+  DeathExplosionMaxDuration: 1
   DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
     type: 3}
-  DeathExplosionVolume: 0.75
   Health: 70
-  MaxTimeBetweenShots: 2
-  MinTimeBetweenShots: 0.4
+  Speed: 0
   ProjectilePrefab: {fileID: 6314134041373507884, guid: def508d3489e81a42b48837b1bb28da2,
     type: 3}
   ProjectileSpeed: 8.5
-  ProjectileShootSFX: {fileID: 8300000, guid: f9c2dc92ae09e00409ad12267ad36250, type: 3}
-  ProjectileShootVolume: 0.75
---- !u!58 &1338312638842689958
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3016259434842046940}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.4232172
+  MaxTimeBetweenShots: 2
+  MinTimeBetweenShots: 0.4

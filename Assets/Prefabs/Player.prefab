@@ -149,16 +149,16 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 077a57eb4dcba314aae66f9fdd5ecf97, type: 3}
   - {fileID: 8300000, guid: 1535e281fc42f85459187bc66a856cb8, type: 3}
   DeathExplosionVolume: 0.75
+  ProjectileShootSFX: {fileID: 8300000, guid: a5c1bd186a500a94d9a8d6026b5e7153, type: 3}
+  ProjectileShootVolume: 0.02
+  DeathExplosionMaxDuration: 1
   DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
     type: 3}
-  DeathExplosionDuration: 1
-  PaddingHorizontal: 1
-  PaddingVertical: 1
-  PlayerSpeed: 15
   Health: 200
-  ProjectileDelayPeriodInSeconds: 0.15
+  Speed: 14
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 8fd5d550db169ed42b31ffd24c10fc18,
     type: 3}
   ProjectileSpeed: 18
-  ProjectileShootSFX: {fileID: 8300000, guid: a5c1bd186a500a94d9a8d6026b5e7153, type: 3}
-  ProjectileShootVolume: 0.02
+  ProjectileDelayPeriodInSeconds: 0.15
+  PaddingHorizontal: 1
+  PaddingVertical: 1

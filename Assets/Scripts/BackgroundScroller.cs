@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BackgroundScroller : MonoBehaviour
 {
@@ -11,15 +9,13 @@ public class BackgroundScroller : MonoBehaviour
     private Material _material;
     private Vector2 _offset;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         _material = GetComponent<Renderer>().material;
         _offset = new Vector2(0f, ScrollSpeed);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         _material.mainTextureOffset += _offset * Time.deltaTime;
     }

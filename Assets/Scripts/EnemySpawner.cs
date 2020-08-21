@@ -33,7 +33,6 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    // Start is called before the first frame update
     private IEnumerator Start()
     {
         do
@@ -43,7 +42,6 @@ public class EnemySpawner : MonoBehaviour
         while (IsLooping);
     }
 
-    // Update is called once per frame
     private void Update()
     {
     }

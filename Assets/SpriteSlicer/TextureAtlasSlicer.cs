@@ -1,11 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Xml;
 using UnityEditor;
 using UnityEngine;
-using System.Collections.Generic;
-using System.Text.RegularExpressions;
 
 public class TextureAtlasSlicer : EditorWindow
 {
@@ -45,7 +45,6 @@ public class TextureAtlasSlicer : EditorWindow
     {
         titleContent = new GUIContent("XML Slicer");
     }
-
 
     [SerializeField]
     private TextAsset xmlAsset;
@@ -127,7 +126,6 @@ public class TextureAtlasSlicer : EditorWindow
             return false;
     }
 
-
     private bool TryGetTXT(string assetPath)
     {
         string extension = Path.GetExtension(assetPath);
@@ -202,7 +200,6 @@ public class TextureAtlasSlicer : EditorWindow
         {
             subTextures = null;
         }
-
     }
 
     private SubTexture[] subTextures;
@@ -228,7 +225,6 @@ public class TextureAtlasSlicer : EditorWindow
                               .ToArray();
 
             SetWantedDimenstions();
-
         }
         catch (Exception /*e*/)
         {
@@ -290,8 +286,6 @@ public class TextureAtlasSlicer : EditorWindow
             _y = Convert.ToInt32(childNode.Attributes["y"].Value);
         else
             Debug.LogError("'y' attribute not found on childNode: " + _name);
-
-
 
         return new SubTexture { width = w, height = h, x = _x, y = _y, name = _name };
     }
@@ -443,24 +437,34 @@ public class TextureAtlasSlicer : EditorWindow
         {
             case SpriteAlignment.Center:
                 return new Vector2(0.5f, 0.5f);
+
             case SpriteAlignment.TopLeft:
                 return new Vector2(0.0f, 1f);
+
             case SpriteAlignment.TopCenter:
                 return new Vector2(0.5f, 1f);
+
             case SpriteAlignment.TopRight:
                 return new Vector2(1f, 1f);
+
             case SpriteAlignment.LeftCenter:
                 return new Vector2(0.0f, 0.5f);
+
             case SpriteAlignment.RightCenter:
                 return new Vector2(1f, 0.5f);
+
             case SpriteAlignment.BottomLeft:
                 return new Vector2(0.0f, 0.0f);
+
             case SpriteAlignment.BottomCenter:
                 return new Vector2(0.5f, 0.0f);
+
             case SpriteAlignment.BottomRight:
                 return new Vector2(1f, 0.0f);
+
             case SpriteAlignment.Custom:
                 return customOffset;
+
             default:
                 return Vector2.zero;
         }

@@ -50,4 +50,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 382ce8c002c062a4ba9cfb846ae14195, type: 2}
   - {fileID: 11400000, guid: f8daed49e45f5e244bce030d50679dc9, type: 2}
   - {fileID: 11400000, guid: 3aa62e3b29fe2ca4b97a0c4006e7005a, type: 2}
-  IsLooping: 0
+  IsLooping: 1
