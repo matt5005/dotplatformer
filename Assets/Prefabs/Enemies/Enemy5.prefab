@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3016259434842046942}
   - component: {fileID: 3016259434842046941}
   - component: {fileID: 8486207877957738283}
-  - component: {fileID: 5917678783363390581}
   - component: {fileID: -1342100646299587025}
   m_Layer: 9
   m_Name: Enemy5
@@ -101,18 +100,6 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0.01}
   serializedVersion: 2
   m_Radius: 0.3953835
---- !u!114 &5917678783363390581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3016259434842046940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09a32f708b531624d8ee520ef794a70f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &-1342100646299587025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,7 +125,7 @@ MonoBehaviour:
   DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
     type: 3}
   Health: 150
-  Speed: 0
+  Speed: 2.5
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 93ce0f07db395454f81f62037baf86eb,
     type: 3}
   ProjectileSpeed: 4

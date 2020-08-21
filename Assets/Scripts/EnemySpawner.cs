@@ -18,7 +18,7 @@ public class EnemySpawner : MonoBehaviour
                 waveConfiguration.GetWaypoints()[0].transform.position,
                 Quaternion.identity);
 
-            enemy.GetComponent<EnemyPathing>()?.SetWaveConfiguration(waveConfiguration);
+            enemy.GetComponent<Enemy>()?.SetWaveConfiguration(waveConfiguration);
             yield return new WaitForSeconds(waveConfiguration.GetSpawnDelay());
         }
     }

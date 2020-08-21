@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts
 {
-    public class GameEntity : MonoBehaviour
+    public abstract class GameEntity : MonoBehaviour
     {
         #region SFX
 
@@ -94,6 +94,8 @@ namespace Assets.Scripts
                 AudioSource.PlayClipAtPoint(ProjectileShootSFX, Camera.main.transform.position, ProjectileShootVolume);
             }
         }
+
+        protected abstract void Move();
 
         private void PlayDeathSFX()
         {

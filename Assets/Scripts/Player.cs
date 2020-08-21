@@ -41,7 +41,7 @@ public class Player : GameEntity
         }
     }
 
-    private void Move()
+    protected override void Move()
     {
         var deltaX = Input.GetAxis(AxisHorizontal) * Time.deltaTime * Speed;
         var deltaY = Input.GetAxis(AxisVertical) * Time.deltaTime * Speed;
