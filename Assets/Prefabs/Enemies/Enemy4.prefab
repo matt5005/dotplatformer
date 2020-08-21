@@ -124,8 +124,8 @@ MonoBehaviour:
   DeathExplosionMaxDuration: 1
   DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
     type: 3}
-  Health: 120
-  Speed: 3.5
+  Health: 150
+  Speed: 4
   ProjectilePrefab: {fileID: 6314134041373507884, guid: 2794df1de67dd8d4a89bb9b8232b61e0,
     type: 3}
   ProjectileSpeed: 7
