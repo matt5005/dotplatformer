@@ -6,7 +6,7 @@ public class Enemy : GameEntity
 {
     private float _shotCounter;
 
-    private WaveConfig _waveConfiguration;
+    private WaveConfiguration _waveConfiguration;
 
     private int _waypointIndex = 0;
 
@@ -25,7 +25,7 @@ public class Enemy : GameEntity
     {
     }
 
-    public void SetWaveConfiguration(WaveConfig waveConfiguration)
+    public void SetWaveConfiguration(WaveConfiguration waveConfiguration)
     {
         _waveConfiguration = waveConfiguration;
     }

@@ -5,12 +5,12 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField]
-    private List<WaveConfig> WaveConfigurations;
+    private List<WaveConfiguration> WaveConfigurations;
 
     [SerializeField]
     private bool IsLooping = false;
 
-    private IEnumerator SpawnAllEnemiesInWave(WaveConfig waveConfiguration)
+    private IEnumerator SpawnAllEnemiesInWave(WaveConfiguration waveConfiguration)
     {
         for (var enemyIndex = 0; enemyIndex < waveConfiguration.GetEnemyCount(); enemyIndex++)
         {

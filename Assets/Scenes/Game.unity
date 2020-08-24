@@ -191,79 +191,79 @@ PrefabInstance:
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.size
-      value: 7
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 56cd3f9168eb04247aeb66f62a99ecc7,
+      objectReference: {fileID: 11400000, guid: 306f2a8feb523f5408f7d4291de6370f,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[1]
       value: 
-      objectReference: {fileID: 11400000, guid: 70fbc513348554147aa0dbc90d82bda1,
+      objectReference: {fileID: 11400000, guid: 4ba7a42069255dc4bba698c197b1c401,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[2]
       value: 
-      objectReference: {fileID: 11400000, guid: c19c3ec76e7b9a9408c1c7e0d605e04a,
+      objectReference: {fileID: 11400000, guid: 8fe919bf7aa42ca4ea7521a0bbbd3bb5,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[3]
       value: 
-      objectReference: {fileID: 11400000, guid: 382ce8c002c062a4ba9cfb846ae14195,
+      objectReference: {fileID: 11400000, guid: 171c8f342f87a254db20ebcc1da49be5,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[4]
       value: 
-      objectReference: {fileID: 11400000, guid: f8daed49e45f5e244bce030d50679dc9,
+      objectReference: {fileID: 11400000, guid: 68d75ef5133f22046847bfef3029d669,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[5]
       value: 
-      objectReference: {fileID: 11400000, guid: 3aa62e3b29fe2ca4b97a0c4006e7005a,
+      objectReference: {fileID: 11400000, guid: 059f4cc058ed850408e58eb62c9e474d,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[6]
       value: 
-      objectReference: {fileID: 11400000, guid: 577d8946603013d438fc43959cf4fdfd,
+      objectReference: {fileID: 11400000, guid: f0f49acf227d55343934617926459c08,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[7]
       value: 
-      objectReference: {fileID: 11400000, guid: 70fbc513348554147aa0dbc90d82bda1,
+      objectReference: {fileID: 11400000, guid: e72c604f81c9f68468aa98e97e851926,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[8]
       value: 
-      objectReference: {fileID: 11400000, guid: c19c3ec76e7b9a9408c1c7e0d605e04a,
+      objectReference: {fileID: 11400000, guid: 2eb0ec9ec83bd304c99f0d8efac8df09,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[9]
       value: 
-      objectReference: {fileID: 11400000, guid: 382ce8c002c062a4ba9cfb846ae14195,
+      objectReference: {fileID: 11400000, guid: f0f49acf227d55343934617926459c08,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[10]
       value: 
-      objectReference: {fileID: 11400000, guid: f8daed49e45f5e244bce030d50679dc9,
+      objectReference: {fileID: 11400000, guid: 68d75ef5133f22046847bfef3029d669,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[11]
       value: 
-      objectReference: {fileID: 11400000, guid: 3aa62e3b29fe2ca4b97a0c4006e7005a,
+      objectReference: {fileID: 11400000, guid: 4ba7a42069255dc4bba698c197b1c401,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}

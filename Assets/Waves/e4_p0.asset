@@ -9,12 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: Wave_1_1
-  m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
-  EnemyCount: 6
-  EnemyPrefab: {fileID: 3016259434842046940, guid: c0c34682b23e46f46b482935222023df,
+  m_Script: {fileID: 11500000, guid: ace935ad5e7660b43ab68f2680588006, type: 3}
+  m_Name: e4_p0
+  m_EditorClassIdentifier: 
+  EnemyCount: 5
+  EnemyPrefab: {fileID: 3016259434842046940, guid: adddb719a57ee764daf6438d753eacdf,
     type: 3}
-  PathPrefab: {fileID: 4762968482372563765, guid: 0c43f3374be1eb841bd9b3b5c85ae5e4,
+  PathPrefab: {fileID: 7851339022002563318, guid: e6038c4290b80434e919499ae8607e94,
     type: 3}
   SpawnDelay: 0.5

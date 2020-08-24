@@ -87,7 +87,7 @@ namespace Assets.Scripts
             }
 
             projectileBody.velocity =
-                    MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
+                MathHelper.Rotate(new Vector2(0, ProjectileSpeed), projectile.transform.rotation.eulerAngles.z * Mathf.Deg2Rad);
 
             if (ProjectileShootSFX != null)
             {

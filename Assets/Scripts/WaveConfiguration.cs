@@ -2,7 +2,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Enemy Wave Configuration")]
-public class WaveConfig : ScriptableObject
+public class WaveConfiguration : ScriptableObject
 {
     [Range(1, 20)]
     [SerializeField]
