@@ -760,6 +760,80 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0ada0fd00a6bf40458dc440c22f396aa, type: 3}
+--- !u!1001 &6939047033040992409
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288151916138748018, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944423402961485887, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_Name
+      value: MusicPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8741402480657433389, guid: 6f9b070062f69a04aa9f2880e534a0cd,
+        type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6f9b070062f69a04aa9f2880e534a0cd, type: 3}
 --- !u!1001 &6955479866623709582
 PrefabInstance:
   m_ObjectHideFlags: 0
