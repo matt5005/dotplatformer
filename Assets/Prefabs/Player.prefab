@@ -174,7 +174,7 @@ MonoBehaviour:
   ProjectileShootSFX: {fileID: 8300000, guid: a5c1bd186a500a94d9a8d6026b5e7153, type: 3}
   ProjectileShootVolume: 0.02
   DeathExplosionMaxDuration: 1
-  DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
+  DeathExplosionVFX: {fileID: 4072167114384500600, guid: 9c70c080c0840c042bd2d14378ed8ce3,
     type: 3}
   Health: 200
   Speed: 14
