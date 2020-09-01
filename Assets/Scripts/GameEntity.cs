@@ -108,7 +108,7 @@ namespace Assets.Scripts
             AudioSource.PlayClipAtPoint(DeathExplosionSFX[randomSoundIndex], Camera.main.transform.position, DeathExplosionVolume);
         }
 
-        private void ProcessDeath()
+        protected virtual void ProcessDeath()
         {
             Destroy(gameObject);
 

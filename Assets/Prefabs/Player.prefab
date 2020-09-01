@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2766725905908236235}
   - component: {fileID: 2766725905908236236}
   - component: {fileID: 1402903996721714571}
+  - component: {fileID: 1560032193486877464}
   - component: {fileID: 2766725905908236234}
   m_Layer: 8
   m_Name: Player
@@ -130,6 +131,27 @@ PolygonCollider2D:
       - {x: 0.15007281, y: -0.28014183}
       - {x: 0.32598543, y: -0.32612276}
       - {x: 0.37802917, y: -0.3321042}
+--- !u!50 &1560032193486877464
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2766725905908236237}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!114 &2766725905908236234
 MonoBehaviour:
   m_ObjectHideFlags: 0

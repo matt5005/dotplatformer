@@ -52,6 +52,13 @@ public class Player : GameEntity
         transform.position = new Vector2(nextXPosition, nextYPosition);
     }
 
+    protected override void ProcessDeath()
+    {
+        base.ProcessDeath();
+
+        FindObjectOfType<SceneLoader>().LoadGameOver();
+    }
+
     private void CheckForShooting()
     {
         if (Input.GetButtonDown(ActionButtonShoot))

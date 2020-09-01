@@ -1,8 +1,12 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
+    private const int EndGameDelay = 2;
+
     public void LoadGame()
     {
         SceneManager.LoadScene("Game");
@@ -10,7 +14,9 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadGameOver()
     {
-        SceneManager.LoadScene("GameOver");
+        StartCoroutine(WaitAndLoad(EndGameDelay, () => {
+            SceneManager.LoadScene("GameOver");
+        }));
     }
 
     public void LoadMainMenu()
@@ -22,4 +28,14 @@ public class SceneLoader : MonoBehaviour
     {
         Application.Quit();
     }
+
+    #region Coroutines
+
+    private IEnumerator WaitAndLoad(int delayInSeconds, Action sceneLoaderDelegate)
+    {
+        yield return new WaitForSeconds(delayInSeconds);
+        sceneLoaderDelegate();
+    }
+
+    #endregion
 }

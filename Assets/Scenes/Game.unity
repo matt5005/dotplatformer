@@ -209,13 +209,13 @@ PrefabInstance:
         type: 3}
       propertyPath: WaveConfigurations.Array.data[2]
       value: 
-      objectReference: {fileID: 11400000, guid: 8fe919bf7aa42ca4ea7521a0bbbd3bb5,
+      objectReference: {fileID: 11400000, guid: 2eb0ec9ec83bd304c99f0d8efac8df09,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[3]
       value: 
-      objectReference: {fileID: 11400000, guid: 171c8f342f87a254db20ebcc1da49be5,
+      objectReference: {fileID: 11400000, guid: 1750ffa6004425547a45b14903e08143,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
