@@ -133,6 +133,7 @@ MonoBehaviour:
   ProjectileSpeed: 3
   MaxTimeBetweenShots: 5
   MinTimeBetweenShots: 1.5
+  Score: 115
 --- !u!50 &-6839470543464229180
 Rigidbody2D:
   serializedVersion: 4

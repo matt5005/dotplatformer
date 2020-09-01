@@ -8,6 +8,8 @@ public class Enemy : GameEntity
 
     private WaveConfiguration _waveConfiguration;
 
+    private GameSession _gameSession;
+
     private int _waypointIndex = 0;
 
     private List<Transform> _waypoints;
@@ -20,6 +22,10 @@ public class Enemy : GameEntity
     [Range(0.01f, 10f)]
     [SerializeField]
     private float MinTimeBetweenShots = 0.2f;
+
+    [Header("In-Game Data")]
+    [SerializeField]
+    private int Score = 100;
 
     public Enemy() : base(0.75f, 0.2f, 10f, 100f, 3f)
     {
@@ -50,6 +56,13 @@ public class Enemy : GameEntity
         }
     }
 
+    protected override void ProcessDeath()
+    {
+        base.ProcessDeath();
+
+        _gameSession.AddScore(this.Score);
+    }
+
     private void CountDownAndShot()
     {
         _shotCounter -= Time.deltaTime;
@@ -71,6 +84,8 @@ public class Enemy : GameEntity
     {
         _waypoints = _waveConfiguration?.GetWaypoints() ?? new List<Transform>();
         transform.position = _waypoints[_waypointIndex].transform.position;
+
+        _gameSession = FindObjectOfType<GameSession>();
 
         ResetShotCounter();
     }
