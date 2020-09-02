@@ -121,6 +121,11 @@ namespace Assets.Scripts
             PlayDeathSFX();
         }
 
+        public float GetHealthPoints()
+        {
+            return Health;
+        }
+
         #region Events
 
         private void OnTriggerEnter2D(Collider2D other)
