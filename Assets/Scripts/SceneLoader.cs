@@ -10,6 +10,7 @@ public class SceneLoader : MonoBehaviour
     public void LoadGame()
     {
         SceneManager.LoadScene("Game");
+        FindObjectOfType<GameSession>()?.ClearGame();
     }
 
     public void LoadGameOver()

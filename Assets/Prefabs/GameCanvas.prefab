@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 2572149852586669575}
   - component: {fileID: 6689327104091175623}
   - component: {fileID: 8276262675099959583}
+  - component: {fileID: 1486448045}
   m_Layer: 5
   m_Name: TextScore
   m_TagString: Untagged
@@ -177,4 +178,16 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 0
+  m_Text: 0.00
+--- !u!114 &1486448045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7525098247138684231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f062a6841513b4c43bc5e3b7b90f79c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

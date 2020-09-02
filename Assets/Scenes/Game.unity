@@ -339,24 +339,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1486448041 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7525098247138684231, guid: b35dffbeb9fba794a951b7da50b34894,
-    type: 3}
-  m_PrefabInstance: {fileID: 442117941367069638}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1486448045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1486448041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f062a6841513b4c43bc5e3b7b90f79c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2049258563
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,11 +488,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Pivot.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8276262675099959583, guid: b35dffbeb9fba794a951b7da50b34894,
-        type: 3}
-      propertyPath: m_Text
-      value: 0.00
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b35dffbeb9fba794a951b7da50b34894, type: 3}
