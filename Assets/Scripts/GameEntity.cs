@@ -68,6 +68,14 @@ namespace Assets.Scripts
         protected void ProcessHit(DamageDealer damageDealer)
         {
             Health -= damageDealer.GetDamage();
+
+            var vfx = damageDealer.GetExplosionVFX();
+            if (vfx != null)
+            {
+                var explosion = Instantiate(vfx, transform.position, transform.rotation);
+                Destroy(explosion, damageDealer.GetExplosionDuration());
+            }
+
             damageDealer.SelfDestroy();
 
             if (Health <= 0)

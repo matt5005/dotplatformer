@@ -6,6 +6,12 @@ public class DamageDealer : MonoBehaviour
     [SerializeField]
     private int Damage = 100;
 
+    [SerializeField]
+    private GameObject ExplosionVFX;
+
+    [SerializeField]
+    private int ExplosionDuration = 1;
+
     public int GetDamage()
     {
         return Damage;
@@ -14,5 +20,15 @@ public class DamageDealer : MonoBehaviour
     public void SelfDestroy()
     {
         Destroy(gameObject);
+    }
+
+    public GameObject GetExplosionVFX()
+    {
+        return ExplosionVFX;
+    }
+
+    public int GetExplosionDuration()
+    {
+        return ExplosionDuration;
     }
 }

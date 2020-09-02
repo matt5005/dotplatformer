@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1242756591
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: -655757784164609137, guid: 87c3b817c0ba4424a9d62f0c7847f11e,
     type: 3}
@@ -135,3 +135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 100
+  ExplosionVFX: {fileID: 4072167114384500600, guid: 4089deb4feba9f643818b56532fa2893,
+    type: 3}
+  ExplosionDuration: 1

@@ -47,3 +47,6 @@ TagManager:
   - name: Projectiles
     uniqueID: 3052210705
     locked: 0
+  - name: Explosions
+    uniqueID: 3040266931
+    locked: 0

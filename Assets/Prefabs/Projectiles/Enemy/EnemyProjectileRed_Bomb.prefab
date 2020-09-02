@@ -136,6 +136,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 155
+  ExplosionVFX: {fileID: 4072167114384500600, guid: 6db428029c1e8be4ba2b587a33242e93,
+    type: 3}
+  ExplosionDuration: 1
 --- !u!114 &8445161156561744299
 MonoBehaviour:
   m_ObjectHideFlags: 0
