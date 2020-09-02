@@ -1,42 +1,36 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    private const int EndGameDelay = 2;
+    private int _currentSceneIndex;
 
-    public void LoadGame()
+    [Range(1, 10)]
+    [SerializeField]
+    private float DelayLoadNextScene = 2f;
+
+    private void LoadNextScene()
     {
-        SceneManager.LoadScene("Game");
-        FindObjectOfType<GameSession>()?.ClearGame();
+        SceneManager.LoadScene(++_currentSceneIndex);
     }
 
-    public void LoadGameOver()
+    private IEnumerator WaitForTimeAndLoadNextScene()
     {
-        StartCoroutine(WaitAndLoad(EndGameDelay, () => {
-            SceneManager.LoadScene("GameOver");
-        }));
+        yield return new WaitForSeconds(DelayLoadNextScene);
+        LoadNextScene();
     }
 
-    public void LoadMainMenu()
+    private void Start()
     {
-        SceneManager.LoadScene("MainMenu");
+        _currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        if (_currentSceneIndex == 0)
+        {
+            StartCoroutine(WaitForTimeAndLoadNextScene());
+        }
     }
 
-    public void QuitGame()
+    private void Update()
     {
-        Application.Quit();
     }
-
-    #region Coroutines
-
-    private IEnumerator WaitAndLoad(int delayInSeconds, Action sceneLoaderDelegate)
-    {
-        yield return new WaitForSeconds(delayInSeconds);
-        sceneLoaderDelegate();
-    }
-
-    #endregion
 }

@@ -13,10 +13,10 @@ TagManager:
   - UI
   - 
   - 
-  - Player
-  - Enemy
-  - PlayerProjectiles
-  - EnemyProjectiles
+  - 
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -40,13 +40,4 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: Entities
-    uniqueID: 3351812993
-    locked: 0
-  - name: Projectiles
-    uniqueID: 3052210705
-    locked: 0
-  - name: Explosions
-    uniqueID: 3040266931
     locked: 0
