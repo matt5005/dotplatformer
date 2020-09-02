@@ -71,8 +71,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -943154303
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: -8207336938414521328, guid: 3fc81623c895d0e4b908ac95599ac4cf,
     type: 3}
@@ -154,6 +154,7 @@ MonoBehaviour:
   ProjectileSpeed: 8
   MaxTimeBetweenShots: 3
   MinTimeBetweenShots: 0.6
+  Score: 100
 --- !u!114 &-4745067783627788607
 MonoBehaviour:
   m_ObjectHideFlags: 0
