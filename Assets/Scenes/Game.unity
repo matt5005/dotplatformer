@@ -191,13 +191,13 @@ PrefabInstance:
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.size
-      value: 12
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
       propertyPath: WaveConfigurations.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 306f2a8feb523f5408f7d4291de6370f,
+      objectReference: {fileID: 11400000, guid: 58bd2053d8ae0734a8e19dc57dc3535e,
         type: 2}
     - target: {fileID: 9121587270899216703, guid: 9c263aa899faa6f4eb880a60c04613b5,
         type: 3}
@@ -269,7 +269,7 @@ PrefabInstance:
         type: 3}
       propertyPath: WaveConfigurations.Array.data[12]
       value: 
-      objectReference: {fileID: 11400000, guid: 577d8946603013d438fc43959cf4fdfd,
+      objectReference: {fileID: 11400000, guid: 58bd2053d8ae0734a8e19dc57dc3535e,
         type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c263aa899faa6f4eb880a60c04613b5, type: 3}

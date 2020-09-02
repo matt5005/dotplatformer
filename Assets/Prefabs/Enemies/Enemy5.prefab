@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 3016259434842046940}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 3, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -943154303
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 3987732188304049861, guid: 3fc81623c895d0e4b908ac95599ac4cf,
     type: 3}
@@ -99,9 +99,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.01}
+  m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.3953835
+  m_Radius: 0.36
 --- !u!114 &-1342100646299587025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,14 +126,14 @@ MonoBehaviour:
   DeathExplosionMaxDuration: 1
   DeathExplosionVFX: {fileID: 4072167114384500600, guid: 79bf346e93991f4448bc0cb02709adb1,
     type: 3}
-  Health: 150
+  Health: 450
   Speed: 2.5
-  ProjectilePrefab: {fileID: 6314134041373507884, guid: 93ce0f07db395454f81f62037baf86eb,
+  ProjectilePrefab: {fileID: 6314134041373507884, guid: 7763f646303ae31478f7e0d249b77ffb,
     type: 3}
   ProjectileSpeed: 4
-  MaxTimeBetweenShots: 5
-  MinTimeBetweenShots: 3.1
-  Score: 180
+  MaxTimeBetweenShots: 3
+  MinTimeBetweenShots: 2
+  Score: 328
 --- !u!50 &6745728119793357484
 Rigidbody2D:
   serializedVersion: 4
@@ -167,4 +167,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b0c6ef63d2c354aaf6d5e7058c94e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Damage: 100
+  Damage: 200
