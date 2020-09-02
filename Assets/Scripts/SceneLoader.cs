@@ -4,11 +4,30 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
+    private const int IndexGame = 3;
+    private const int IndexMainMenu = 1;
+    private const int IndexShop = 2;
+
     private int _currentSceneIndex;
 
     [Range(1, 10)]
     [SerializeField]
     private float DelayLoadNextScene = 2f;
+
+    public void LoadMainMenu()
+    {
+        SceneManager.LoadScene(IndexMainMenu);
+    }
+
+    public void LoadNewGame()
+    {
+        SceneManager.LoadScene(IndexGame);
+    }
+
+    public void LoadShop()
+    {
+        SceneManager.LoadScene(IndexShop);
+    }
 
     private void LoadNextScene()
     {
@@ -20,6 +39,8 @@ public class SceneLoader : MonoBehaviour
         yield return new WaitForSeconds(DelayLoadNextScene);
         LoadNextScene();
     }
+
+    #region Events
 
     private void Start()
     {
@@ -33,4 +54,6 @@ public class SceneLoader : MonoBehaviour
     private void Update()
     {
     }
+
+    #endregion Events
 }
