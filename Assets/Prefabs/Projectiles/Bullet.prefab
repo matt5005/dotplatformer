@@ -4765,6 +4765,8 @@ GameObject:
   - component: {fileID: 7816556734677486099}
   - component: {fileID: 7816556734677486096}
   - component: {fileID: 8424278638312520095}
+  - component: {fileID: 5653400897379991837}
+  - component: {fileID: -7449902351284688805}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Untagged
@@ -4850,3 +4852,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8952b30d2e4bf644caa00397ca96051b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Speed: 10
+  Damage: 25
+--- !u!70 &5653400897379991837
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7816556734677486097}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.08000002, y: 0.20000005}
+  m_Direction: 0
+--- !u!50 &-7449902351284688805
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7816556734677486097}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

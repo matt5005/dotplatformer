@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using Assets.Scripts;
 using UnityEngine;
 
 public class Attacker : MonoBehaviour
@@ -9,13 +8,12 @@ public class Attacker : MonoBehaviour
     private float Speed = 1f;
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         transform.Translate(Vector2.down * Time.deltaTime * Speed);
     }

@@ -280,8 +280,82 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1356183610
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3521562013946526248, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: Speed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.953652
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.87962365
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526251, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521562013946526253, guid: 0d18bfa666ccec84ca88b28b89865ab5,
+        type: 3}
+      propertyPath: m_Name
+      value: Tank_Basic
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0d18bfa666ccec84ca88b28b89865ab5, type: 3}
 --- !u!20 &1811513509 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 1668844055015184431, guid: 881aeb82a8f87ec4b89074116db4e865,
@@ -349,7 +423,7 @@ PrefabInstance:
     - target: {fileID: 2487301761933051879, guid: c1033e38a94dde442b4bcb381770b684,
         type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2487301761933051879, guid: c1033e38a94dde442b4bcb381770b684,
         type: 3}
@@ -532,7 +606,7 @@ PrefabInstance:
     - target: {fileID: 7982629562837019511, guid: 336f351e03db1bf499e4cb5d49318564,
         type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7982629562837019511, guid: 336f351e03db1bf499e4cb5d49318564,
         type: 3}
@@ -606,7 +680,7 @@ PrefabInstance:
     - target: {fileID: 9000792001357291186, guid: e14499657760fca4da8d48024e6b8084,
         type: 3}
       propertyPath: m_RootOrder
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 9000792001357291186, guid: e14499657760fca4da8d48024e6b8084,
         type: 3}
