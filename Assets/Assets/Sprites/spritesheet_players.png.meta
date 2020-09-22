@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 499a60c3ec91cca45932cbe95da4f673
+guid: 03a1dce5052ed8147bd4a16d320692f1
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -218,6 +218,15 @@ TextureImporter:
   - first:
       213: -8039027487948776277
     second: playerRed_walk5.png
+  - first:
+      213: 5474988254186812699
+    second: playerRed_climb1.png
+  - first:
+      213: 6587168740171504953
+    second: playerRed_climb2.png
+  - first:
+      213: -1147509737963862412
+    second: playerRed_climb3.png
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -1798,6 +1807,69 @@ TextureImporter:
       bones: []
       spriteID: bac5631a713af6090800000000000000
       internalID: -8039027487948776277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerRed_climb1.png
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 474
+        width: 64
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15bd383fc01bfb40800000000000000
+      internalID: 5474988254186812699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerRed_climb2.png
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 435
+        width: 56
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93dda71a1135a6b50800000000000000
+      internalID: 6587168740171504953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerRed_climb3.png
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 396
+        width: 56
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476cc5c19f93310f0800000000000000
+      internalID: -1147509737963862412
       vertices: []
       indices: 
       edges: []

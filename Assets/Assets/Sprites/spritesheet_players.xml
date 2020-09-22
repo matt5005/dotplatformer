@@ -76,4 +76,7 @@
 	<SubTexture name="playerRed_walk3.png"	x="243"	y="299"	width="39"	height="45" frameX="-0" frameY="-0" frameWidth="39" frameHeight="45"/>
 	<SubTexture name="playerRed_walk4.png"	x="65"	y="83"	width="49"	height="42" frameX="-0" frameY="-0" frameWidth="49" frameHeight="42"/>
 	<SubTexture name="playerRed_walk5.png"	x="0"	y="0"	width="64"	height="38" frameX="-0" frameY="-0" frameWidth="64" frameHeight="38"/>
+	<SubTexture name="playerRed_climb1.png"	x="321"	y="0"	width="64"	height="38" frameX="-0" frameY="-0" frameWidth="64" frameHeight="38"/>
+	<SubTexture name="playerRed_climb2.png"	x="325"	y="39"	width="56"	height="38" frameX="-0" frameY="-0" frameWidth="56" frameHeight="38"/>
+	<SubTexture name="playerRed_climb3.png"	x="325"	y="78"	width="56"	height="38" frameX="-0" frameY="-0" frameWidth="56" frameHeight="38"/>
 </TextureAtlas>
