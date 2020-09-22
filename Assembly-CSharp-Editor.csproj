@@ -711,6 +711,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="Assembly-CSharp.csproj">
+      <Project>{D2B719C8-024A-0798-E6E7-A583B8356214}</Project>
+      <Name>Assembly-CSharp</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.2D.Tilemap.Extras.Editor.csproj">
       <Project>{D42B3E70-F5C8-3AF9-15D9-52505EDB6A46}</Project>
       <Name>Unity.2D.Tilemap.Extras.Editor</Name>
