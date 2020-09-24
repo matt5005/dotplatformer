@@ -62,7 +62,7 @@ public class Player : MonoBehaviour
     private void Move()
     {
         var isJumping = _playerAnimator.GetBool(IsJumpingStateName);
-        if (!isJumping)
+        if (!isJumping && !_isFalling)
         {
             Run(_movementVelocity);
         }
