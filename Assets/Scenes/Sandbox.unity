@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 1087572805}
   - component: {fileID: 1087572804}
   - component: {fileID: 1087572803}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Foreground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11258,14 +11258,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 153946520, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.0017299652
-      objectReference: {fileID: 0}
-    - target: {fileID: 153946520, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
-      propertyPath: m_Size.y
-      value: 0.47750068
-      objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -11274,7 +11266,7 @@ PrefabInstance:
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.58
+      value: 0.34
       objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}

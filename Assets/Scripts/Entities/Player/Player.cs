@@ -3,24 +3,42 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
-public class Player : MonoBehaviour
+public partial class Player : MonoBehaviour
 {
-    private const string IsJumpingStateName = "IsJumping";
-    private const string IsFallingStateName = "IsFalling";
-    private const string IsRunningStateName = "IsRunning";
-
     [SerializeField]
     private float RunSpeed = 3.2f;
 
     [SerializeField]
-    private float JumpPower = 8.75f;
+    private float JumpPower = 12f;
 
     private bool IsAlive = true;
 
+    #region Player Object Data
+
     private Rigidbody2D _playerRigidbody;
     private Animator _playerAnimator;
+    private Collider2D _playerCollider;
+
+    #endregion
+
     private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
+
+    private void Start()
+    {
+        _playerRigidbody = GetComponent<Rigidbody2D>();
+        _playerAnimator = GetComponent<Animator>();
+        _playerCollider = GetComponent<Collider2D>();
+    }
+
+    private void Update()
+    {
+        Move();
+        Animate();
+        FlipSprite();
+    }
+
+    #region Input Events
 
     public void OnMove(InputValue value)
     {
@@ -34,27 +52,7 @@ public class Player : MonoBehaviour
         _movementState = MovementState.Jumping;
     }
 
-    private void Start()
-    {
-        _playerRigidbody = GetComponent<Rigidbody2D>();
-        _playerAnimator = GetComponent<Animator>();
-    }
-
-    private void Update()
-    {
-        Move();
-        Animate();
-        FlipSprite();
-    }
-
-    private void FlipSprite()
-    {
-        bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
-        if (playerHasHorizontalSpeed)
-        {
-            transform.localScale = new Vector2(Mathf.Sign(_playerRigidbody.velocity.x), 1f);
-        }
-    }
+    #endregion
 
     #region Movement
 
@@ -65,6 +63,35 @@ public class Player : MonoBehaviour
             Run(_movementVelocity);
         }
         Jump(_movementVelocity);
+    }
+
+    private void Run(Vector2 movementVelocity)
+    {
+        var speed = movementVelocity.x * RunSpeed;
+        _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
+    }
+
+    private void Jump(Vector2 movementVelocity)
+    {
+        var isTouchingGround = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+        if (!isTouchingGround)
+        {
+            return;
+        }
+
+        _playerRigidbody.velocity += new Vector2(0, movementVelocity.y);
+        _movementVelocity = new Vector2(_movementVelocity.x, 0f);
+    }
+
+    #endregion
+
+    private void FlipSprite()
+    {
+        bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
+        if (playerHasHorizontalSpeed)
+        {
+            transform.localScale = new Vector2(Mathf.Sign(_playerRigidbody.velocity.x), 1f);
+        }
     }
 
     private void Animate()
@@ -89,22 +116,8 @@ public class Player : MonoBehaviour
             _movementState = MovementState.Jumping;
         }
 
-        _playerAnimator.SetBool(IsRunningStateName, _movementState == MovementState.Running);
-        _playerAnimator.SetBool(IsJumpingStateName, _movementState == MovementState.Jumping);
-        _playerAnimator.SetBool(IsFallingStateName, _movementState == MovementState.Falling);
+        _playerAnimator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);
+        _playerAnimator.SetBool(PlayerStateNames.Jumping, _movementState == MovementState.Jumping);
+        _playerAnimator.SetBool(PlayerStateNames.Falling, _movementState == MovementState.Falling);
     }
-
-    private void Run(Vector2 movementVelocity)
-    {
-        var speed = movementVelocity.x * RunSpeed;
-        _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
-    }
-
-    private void Jump(Vector2 movementVelocity)
-    {
-        _playerRigidbody.velocity += new Vector2(0, movementVelocity.y);
-        _movementVelocity = new Vector2(_movementVelocity.x, 0f);
-    }
-
-    #endregion
 }

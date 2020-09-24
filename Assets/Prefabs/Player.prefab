@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 153946520}
   - component: {fileID: 4888888779516697617}
   - component: {fileID: 6155157712950188983}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -140,8 +140,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.003999993, y: -0.0018291175}
-  m_Size: {x: 0.375, y: 0.46757215}
+  m_Offset: {x: 0.003999993, y: -0.0017299652}
+  m_Size: {x: 0.375, y: 0.47750068}
   m_Direction: 0
 --- !u!114 &4888888779516697617
 MonoBehaviour:
@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 3.2
-  JumpPower: 8.75
+  JumpPower: 12
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0
