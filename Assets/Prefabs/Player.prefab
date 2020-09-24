@@ -155,8 +155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2920efc9b2dc8b041892981fa32641b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RunSpeed: 5
-  JumpPower: 4
+  RunSpeed: 3.2
+  JumpPower: 4.5
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0
