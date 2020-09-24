@@ -11258,18 +11258,13 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 153946519, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
-      propertyPath: m_Mass
-      value: 1
+    - target: {fileID: 153946520, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.0017299652
       objectReference: {fileID: 0}
-    - target: {fileID: 153946519, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4888888779516697617, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
-        type: 3}
-      propertyPath: JumpPower
-      value: 8.75
+    - target: {fileID: 153946520, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
+      propertyPath: m_Size.y
+      value: 0.47750068
       objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}

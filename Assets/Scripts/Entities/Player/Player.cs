@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
-
 public class Player : MonoBehaviour
 {
     private const string IsJumpingStateName = "IsJumping";
@@ -21,8 +20,7 @@ public class Player : MonoBehaviour
     private Rigidbody2D _playerRigidbody;
     private Animator _playerAnimator;
     private Vector2 _movementVelocity = Vector2.zero;
-    private bool _isJumping = false;
-    private bool _isFalling = false;
+    private MovementState _movementState = MovementState.Idle;
 
     public void OnMove(InputValue value)
     {
@@ -33,7 +31,7 @@ public class Player : MonoBehaviour
     public void OnFire()
     {
         _movementVelocity = new Vector2(_movementVelocity.x, JumpPower);
-        _isJumping = true;
+        _movementState = MovementState.Jumping;
     }
 
     private void Start()
@@ -45,6 +43,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         Move();
+        Animate();
         FlipSprite();
     }
 
@@ -61,38 +60,50 @@ public class Player : MonoBehaviour
 
     private void Move()
     {
-        if (!_isFalling)
+        if (_movementState != MovementState.Falling)
         {
             Run(_movementVelocity);
         }
         Jump(_movementVelocity);
     }
 
+    private void Animate()
+    {
+        var SpeedThreshold = 0.025f;
+        var velocity = _playerRigidbody.velocity;
+
+        if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.x) < SpeedThreshold)
+        {
+            _movementState = MovementState.Idle;
+        }
+        else if (velocity.y < 0 && Mathf.Abs(velocity.x) < SpeedThreshold)
+        {
+            _movementState = MovementState.Falling;
+        }
+        else if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.y) < Mathf.Abs(velocity.x))
+        {
+            _movementState = MovementState.Running;
+        }
+        else
+        {
+            _movementState = MovementState.Jumping;
+        }
+
+        _playerAnimator.SetBool(IsRunningStateName, _movementState == MovementState.Running);
+        _playerAnimator.SetBool(IsJumpingStateName, _movementState == MovementState.Jumping);
+        _playerAnimator.SetBool(IsFallingStateName, _movementState == MovementState.Falling);
+    }
+
     private void Run(Vector2 movementVelocity)
     {
         var speed = movementVelocity.x * RunSpeed;
-        var totalVelocity = new Vector2(speed, _playerRigidbody.velocity.y);
-
-        _playerRigidbody.velocity = totalVelocity;
-
-        var isRunning = Mathf.Abs(_playerRigidbody.velocity.x) != 0;
-        _playerAnimator.SetBool(IsRunningStateName, isRunning);
+        _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
     }
 
     private void Jump(Vector2 movementVelocity)
     {
         _playerRigidbody.velocity += new Vector2(0, movementVelocity.y);
         _movementVelocity = new Vector2(_movementVelocity.x, 0f);
-
-        _isFalling = _playerRigidbody.velocity.x == 0 && _playerRigidbody.velocity.y < 0;
-        if (_isFalling || _playerRigidbody.velocity.y == 0)
-        {
-            _isJumping = false;
-        }
-
-        _playerAnimator.SetBool(IsJumpingStateName, _isJumping);
-        _playerAnimator.SetBool(IsFallingStateName, _isFalling);
-
     }
 
     #endregion
