@@ -14,7 +14,7 @@ public class Player : MonoBehaviour
     private float RunSpeed = 3.2f;
 
     [SerializeField]
-    private float JumpPower = 4.3f;
+    private float JumpPower = 8.75f;
 
     private bool IsAlive = true;
 
@@ -61,12 +61,10 @@ public class Player : MonoBehaviour
 
     private void Move()
     {
-        var isJumping = _playerAnimator.GetBool(IsJumpingStateName);
         if (!_isFalling)
         {
             Run(_movementVelocity);
         }
-
         Jump(_movementVelocity);
     }
 
@@ -87,7 +85,6 @@ public class Player : MonoBehaviour
         _movementVelocity = new Vector2(_movementVelocity.x, 0f);
 
         _isFalling = _playerRigidbody.velocity.x == 0 && _playerRigidbody.velocity.y < 0;
-
         if (_isFalling || _playerRigidbody.velocity.y == 0)
         {
             _isJumping = false;
