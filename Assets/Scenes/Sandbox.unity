@@ -11261,7 +11261,7 @@ PrefabInstance:
     - target: {fileID: 4888888779516697617, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: JumpPower
-      value: 5
+      value: 4.3
       objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}

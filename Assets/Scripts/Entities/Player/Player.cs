@@ -11,10 +11,10 @@ public class Player : MonoBehaviour
     private const string IsRunningStateName = "IsRunning";
 
     [SerializeField]
-    private float RunSpeed = 5f;
+    private float RunSpeed = 3.2f;
 
     [SerializeField]
-    private float JumpPower = 6f;
+    private float JumpPower = 4.3f;
 
     private bool IsAlive = true;
 
@@ -62,7 +62,7 @@ public class Player : MonoBehaviour
     private void Move()
     {
         var isJumping = _playerAnimator.GetBool(IsJumpingStateName);
-        if (!isJumping && !_isFalling)
+        if (!_isFalling)
         {
             Run(_movementVelocity);
         }
