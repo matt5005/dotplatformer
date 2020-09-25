@@ -149,5 +149,6 @@ public partial class Player : MonoBehaviour
         _playerAnimator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);
         _playerAnimator.SetBool(PlayerStateNames.Jumping, _movementState == MovementState.Jumping);
         _playerAnimator.SetBool(PlayerStateNames.Falling, _movementState == MovementState.Falling);
+        _playerAnimator.SetBool(PlayerStateNames.Climbing, _movementState == MovementState.Climbing);
     }
 }
