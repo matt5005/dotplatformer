@@ -20,7 +20,8 @@ public partial class Player : MonoBehaviour
 
     private Rigidbody2D _playerRigidbody;
     private Animator _playerAnimator;
-    private Collider2D _playerCollider;
+    private CapsuleCollider2D _playerCollider;
+    private BoxCollider2D _playerFeetCollider;
 
     #endregion
 
@@ -35,7 +36,8 @@ public partial class Player : MonoBehaviour
     {
         _playerRigidbody = GetComponent<Rigidbody2D>();
         _playerAnimator = GetComponent<Animator>();
-        _playerCollider = GetComponent<Collider2D>();
+        _playerCollider = GetComponent<CapsuleCollider2D>();
+        _playerFeetCollider = GetComponent<BoxCollider2D>();
 
         _gravityScale = _playerRigidbody.gravityScale;
     }
@@ -105,7 +107,7 @@ public partial class Player : MonoBehaviour
             return;
         }
 
-        var isTouchingGround = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
         if (!isTouchingGround)
         {
             return;
@@ -138,7 +140,7 @@ public partial class Player : MonoBehaviour
         var velocity = _playerRigidbody.velocity;
 
         var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
-        var isTouchingGround = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
 
         if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
@@ -146,11 +148,15 @@ public partial class Player : MonoBehaviour
         }
         else if (velocity.y < 0 && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Falling;
+            _movementState = isTouchingClimbing ? 
+                                MovementState.Climbing :
+                                isTouchingGround ? 
+                                    MovementState.Running :
+                                    MovementState.Falling;
         }
         else if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.y) < Mathf.Abs(velocity.x))
         {
-            _movementState = MovementState.Running;
+            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Running;
         }
         else
         {
