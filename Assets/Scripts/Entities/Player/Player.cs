@@ -28,12 +28,16 @@ public partial class Player : MonoBehaviour
     private MovementState _movementState = MovementState.Idle;
     private float _jumpCooldownLeft = 0f;
     private bool _isJumpTriggered = false;
+    private float _gravityScale;
+    private float _gravityOnLadderScale = 0.1f;
 
     private void Start()
     {
         _playerRigidbody = GetComponent<Rigidbody2D>();
         _playerAnimator = GetComponent<Animator>();
         _playerCollider = GetComponent<Collider2D>();
+
+        _gravityScale = _playerRigidbody.gravityScale;
     }
 
     private void Update()
@@ -77,8 +81,10 @@ public partial class Player : MonoBehaviour
         var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
         if (!isTouchingClimbing)
         {
+            _playerRigidbody.gravityScale = _gravityScale;
             return;
         }
+        _playerRigidbody.gravityScale = _gravityOnLadderScale;
 
         var speed = movement * RunSpeed;
         _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, speed);
