@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 3.2
-  JumpPower: 12
+  JumpPower: 10.5
   JumpCooldown: 0.1
 --- !u!114 &6155157712950188983
 MonoBehaviour:

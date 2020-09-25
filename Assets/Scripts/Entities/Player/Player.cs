@@ -121,9 +121,14 @@ public partial class Player : MonoBehaviour
     private void FlipSprite()
     {
         bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
+
         if (playerHasHorizontalSpeed)
         {
-            transform.localScale = new Vector2(Mathf.Sign(_playerRigidbody.velocity.x) * transform.localScale.x, transform.localScale.y);
+            bool isGoingLeft = Mathf.Sign(_playerRigidbody.velocity.x) < 0f;
+
+            transform.localScale = isGoingLeft ?
+                                    new Vector2(Mathf.Abs(transform.localScale.x) * -1, transform.localScale.y) :
+                                    new Vector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
         }
     }
 
