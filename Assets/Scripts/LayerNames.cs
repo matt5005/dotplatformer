@@ -1,4 +1,5 @@
 public static class LayerNames
 {
     public const string Ground = "Ground";
+    public const string Climbing = "Climbing";
 }

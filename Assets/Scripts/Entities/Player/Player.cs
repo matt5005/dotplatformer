@@ -10,6 +10,7 @@ public partial class Player : MonoBehaviour
 
     [SerializeField]
     private float JumpPower = 12f;
+
     [SerializeField]
     private float JumpCooldown = 0.1f;
 
@@ -26,6 +27,7 @@ public partial class Player : MonoBehaviour
     private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
     private float _jumpCooldownLeft = 0f;
+    private bool _isJumpTriggered = false;
 
     private void Start()
     {
@@ -46,7 +48,7 @@ public partial class Player : MonoBehaviour
     public void OnMove(InputValue value)
     {
         var velocity = value.Get<Vector2>();
-        _movementVelocity = new Vector2(velocity.x, _movementVelocity.y);
+        _movementVelocity = new Vector2(velocity.x, velocity.y);
     }
 
     public void OnFire()
@@ -56,7 +58,7 @@ public partial class Player : MonoBehaviour
             return;
         }
 
-        _movementVelocity = new Vector2(_movementVelocity.x, JumpPower);
+        _isJumpTriggered = true;
     }
 
     #endregion
@@ -65,24 +67,34 @@ public partial class Player : MonoBehaviour
 
     private void Move()
     {
-        if (_movementState != MovementState.Falling)
-        {
-            Run(_movementVelocity);
-        }
-        Jump(_movementVelocity);
+        Run(_movementVelocity.x);
+        Climb(_movementVelocity.y);
+        Jump();
     }
 
-    private void Run(Vector2 movementVelocity)
+    private void Climb(float movement)
     {
-        var speed = movementVelocity.x * RunSpeed;
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+        if (!isTouchingClimbing)
+        {
+            return;
+        }
+
+        var speed = movement * RunSpeed;
+        _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, speed);
+    }
+
+    private void Run(float movement)
+    {
+        var speed = movement * RunSpeed;
         _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
     }
 
-    private void Jump(Vector2 movementVelocity)
+    private void Jump()
     {
         _jumpCooldownLeft -= Time.deltaTime;
 
-        if ((int)movementVelocity.y == 0)
+        if (!_isJumpTriggered)
         {
             return;
         }
@@ -93,9 +105,9 @@ public partial class Player : MonoBehaviour
             return;
         }
 
-        _playerRigidbody.velocity += new Vector2(0, movementVelocity.y);
-        _movementVelocity = new Vector2(_movementVelocity.x, 0f);
+        _playerRigidbody.velocity += new Vector2(0, JumpPower);
         _jumpCooldownLeft = JumpCooldown;
+        _isJumpTriggered = false;
     }
 
     #endregion
@@ -105,7 +117,7 @@ public partial class Player : MonoBehaviour
         bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
         if (playerHasHorizontalSpeed)
         {
-            transform.localScale = new Vector2(Mathf.Sign(_playerRigidbody.velocity.x), 1f);
+            transform.localScale = new Vector2(Mathf.Sign(_playerRigidbody.velocity.x) * transform.localScale.x, transform.localScale.y);
         }
     }
 
@@ -114,13 +126,16 @@ public partial class Player : MonoBehaviour
         var SpeedThreshold = 0.025f;
         var velocity = _playerRigidbody.velocity;
 
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+        var isTouchingGround = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+
         if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = MovementState.Idle;
+            _movementState = isTouchingClimbing && !isTouchingGround ? MovementState.Climbing : MovementState.Idle;
         }
         else if (velocity.y < 0 && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = MovementState.Falling;
+            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Falling;
         }
         else if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.y) < Mathf.Abs(velocity.x))
         {
@@ -128,7 +143,7 @@ public partial class Player : MonoBehaviour
         }
         else
         {
-            _movementState = MovementState.Jumping;
+            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Jumping;
         }
 
         _playerAnimator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);

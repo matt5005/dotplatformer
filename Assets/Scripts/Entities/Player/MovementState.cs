@@ -2,5 +2,6 @@ public enum MovementState {
     Idle,
     Running,
     Jumping,
-    Falling
+    Falling,
+    Climbing
 }
