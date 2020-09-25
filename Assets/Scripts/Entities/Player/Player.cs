@@ -10,6 +10,8 @@ public partial class Player : MonoBehaviour
 
     [SerializeField]
     private float JumpPower = 12f;
+    [SerializeField]
+    private float JumpCooldown = 0.1f;
 
     private bool IsAlive = true;
 
@@ -23,6 +25,7 @@ public partial class Player : MonoBehaviour
 
     private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
+    private float _jumpCooldownLeft = 0f;
 
     private void Start()
     {
@@ -48,8 +51,12 @@ public partial class Player : MonoBehaviour
 
     public void OnFire()
     {
+        if (_jumpCooldownLeft > 0f)
+        {
+            return;
+        }
+
         _movementVelocity = new Vector2(_movementVelocity.x, JumpPower);
-        _movementState = MovementState.Jumping;
     }
 
     #endregion
@@ -73,6 +80,13 @@ public partial class Player : MonoBehaviour
 
     private void Jump(Vector2 movementVelocity)
     {
+        _jumpCooldownLeft -= Time.deltaTime;
+
+        if ((int)movementVelocity.y == 0)
+        {
+            return;
+        }
+
         var isTouchingGround = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
         if (!isTouchingGround)
         {
@@ -81,6 +95,7 @@ public partial class Player : MonoBehaviour
 
         _playerRigidbody.velocity += new Vector2(0, movementVelocity.y);
         _movementVelocity = new Vector2(_movementVelocity.x, 0f);
+        _jumpCooldownLeft = JumpCooldown;
     }
 
     #endregion

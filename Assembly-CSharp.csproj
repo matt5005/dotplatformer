@@ -37,10 +37,10 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Input\InputMaster.cs" />
-     <Compile Include="Assets\Scripts\Entities\Player\LayerNames.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\MovementState.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\PlayerStateNames.cs" />
+     <Compile Include="Assets\Scripts\LayerNames.cs" />
      <None Include="Assets\Assets\Sprites\spritesheet_other.xml" />
      <None Include="Assets\Assets\Sprites\spritesheet_players.xml" />
      <None Include="Assets\Assets\Sprites\spritesheet_items.xml" />
