@@ -159,7 +159,7 @@ MonoBehaviour:
   RunSpeed: 3.2
   JumpPower: 9.2
   JumpCooldown: 0.1
-  DeathKick: {x: 0, y: 5}
+  DeathKick: {x: 1, y: 7}
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0
