@@ -16,8 +16,13 @@ public partial class Player : MonoBehaviour
     [SerializeField]
     private float JumpCooldown = 0.1f;
 
+    [Range(1f, 20f)]
     [SerializeField]
-    private Vector2 DeathKick = new Vector2(0f, 5f);
+    private float DeathKickUp = 5f;
+
+    [Range(1f, 20f)]
+    [SerializeField]
+    private float DeathMaxKickSide = 2f;
 
     private bool IsAlive = true;
 
@@ -137,7 +142,9 @@ public partial class Player : MonoBehaviour
         if (isCollidingWithEnemy)
         {
             _playerAnimator.SetTrigger("Dying");
-            _playerRigidbody.velocity = DeathKick;
+
+            var randomDeathSideThrow = Random.Range(-DeathMaxKickSide, DeathMaxKickSide);
+            _playerRigidbody.velocity = new Vector2(randomDeathSideThrow, DeathKickUp);
 
             var randomDeathRotation = Random.Range(-90f, 90f);
             _playerRigidbody.SetRotation(randomDeathRotation);

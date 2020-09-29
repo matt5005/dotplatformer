@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3401126415748766647}
   - component: {fileID: 3401126415748766645}
   - component: {fileID: 3401126415748766644}
+  - component: {fileID: 2008101561}
   m_Layer: 12
   m_Name: Enemy
   m_TagString: Untagged
@@ -182,3 +183,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.02256918, y: 0.25734997}
   m_EdgeRadius: 0
+--- !u!58 &2008101561
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3401126415748766643}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.15, y: -0.173}
+  serializedVersion: 2
+  m_Radius: 0.05

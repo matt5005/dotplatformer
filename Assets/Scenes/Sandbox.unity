@@ -23870,11 +23870,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.0390291
+      objectReference: {fileID: 0}
+    - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0001411438
+      objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680892, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_BoundingShape2D
       value: 
       objectReference: {fileID: 1807713695}
+    - target: {fileID: 3193244441413680894, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000023841858
+      objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680895, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_Follow
@@ -23960,6 +23975,11 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 240437657}
+    - target: {fileID: 3193244442762965075, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000023841858
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 805f7c08a340fb44ba0f0060f44b2fe7, type: 3}
 --- !u!1001 &3401126417534429451
@@ -23972,12 +23992,12 @@ PrefabInstance:
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.14
+      value: -2.55
       objectReference: {fileID: 0}
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.15
+      value: 2.47
       objectReference: {fileID: 0}
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
