@@ -17,7 +17,7 @@ TagManager:
   - Player
   - Climbing
   - Background
-  - 
+  - Enemy
   - 
   - 
   - 
@@ -46,6 +46,9 @@ TagManager:
     locked: 0
   - name: Climbing
     uniqueID: 895143783
+    locked: 0
+  - name: Enemy
+    uniqueID: 2380753123
     locked: 0
   - name: Player
     uniqueID: 1518028843
