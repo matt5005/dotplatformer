@@ -138,7 +138,7 @@ public partial class Player : MonoBehaviour
 
     private void Die()
     {
-        var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy));
+        var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy, LayerNames.Hazards));
         if (isCollidingWithEnemy)
         {
             _playerAnimator.SetTrigger("Dying");

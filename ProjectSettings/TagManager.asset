@@ -18,7 +18,7 @@ TagManager:
   - Climbing
   - Background
   - Enemy
-  - 
+  - Hazards
   - 
   - 
   - 
@@ -55,4 +55,7 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 2925202989
+    locked: 0
+  - name: Hazards
+    uniqueID: 1138035375
     locked: 0
