@@ -23972,12 +23972,12 @@ PrefabInstance:
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2
+      value: -5.14
       objectReference: {fileID: 0}
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 3401126415748766642, guid: 96974258fc1579a42befb57c21d977ab,
         type: 3}
@@ -24038,6 +24038,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4888888779516697617, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
+        type: 3}
+      propertyPath: DeathKick.y
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4888888779516697617, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
+        type: 3}
+      propertyPath: DeathKick.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.x

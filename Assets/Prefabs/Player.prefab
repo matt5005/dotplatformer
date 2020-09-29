@@ -93,7 +93,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1518028843
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 3958775331381531713, guid: 03a1dce5052ed8147bd4a16d320692f1,
     type: 3}
@@ -159,6 +159,7 @@ MonoBehaviour:
   RunSpeed: 3.2
   JumpPower: 9.2
   JumpCooldown: 0.1
+  DeathKick: {x: 0, y: 5}
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,7 +264,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: -0.205}

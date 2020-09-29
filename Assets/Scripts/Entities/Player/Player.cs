@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 public partial class Player : MonoBehaviour
 {
+    private const string DyingTrigger = "Dying";
+
     [SerializeField]
     private float RunSpeed = 3.2f;
 
@@ -13,6 +15,9 @@ public partial class Player : MonoBehaviour
 
     [SerializeField]
     private float JumpCooldown = 0.1f;
+
+    [SerializeField]
+    private Vector2 DeathKick = new Vector2(0f, 5f);
 
     private bool IsAlive = true;
 
@@ -44,9 +49,15 @@ public partial class Player : MonoBehaviour
 
     private void Update()
     {
+        if (!IsAlive)
+        {
+            return;
+        }
+
         Move();
         Animate();
         FlipSprite();
+        Die();
     }
 
     #region Input Events
@@ -120,6 +131,21 @@ public partial class Player : MonoBehaviour
 
     #endregion
 
+    private void Die()
+    {
+        var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy));
+        if (isCollidingWithEnemy)
+        {
+            _playerAnimator.SetTrigger("Dying");
+            _playerRigidbody.velocity = DeathKick;
+
+            var randomDeathRotation = Random.Range(-90f, 90f);
+            _playerRigidbody.SetRotation(randomDeathRotation);
+
+            IsAlive = false;
+        }
+    }
+
     private void FlipSprite()
     {
         bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
@@ -148,9 +174,9 @@ public partial class Player : MonoBehaviour
         }
         else if (velocity.y < 0 && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = isTouchingClimbing ? 
+            _movementState = isTouchingClimbing ?
                                 MovementState.Climbing :
-                                isTouchingGround ? 
+                                isTouchingGround ?
                                     MovementState.Running :
                                     MovementState.Falling;
         }
