@@ -20,9 +20,9 @@ public partial class Player : MonoBehaviour
     [SerializeField]
     private float DeathKickUp = 5f;
 
-    [Range(1f, 20f)]
+    [Range(0f, 20f)]
     [SerializeField]
-    private float DeathMaxKickSide = 2f;
+    private float DeathMaxKickSide = 0f;
 
     private bool IsAlive = true;
 
