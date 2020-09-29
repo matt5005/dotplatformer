@@ -137,7 +137,7 @@ CapsuleCollider2D:
   m_GameObject: {fileID: 6155157712830976547}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 0fe24377fd458dd43a3331baf138d661, type: 2}
+  m_Material: {fileID: 6200000, guid: 612bde623dba4a948913836bcf4575e5, type: 2}
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
@@ -159,8 +159,7 @@ MonoBehaviour:
   RunSpeed: 3.2
   JumpPower: 9.2
   JumpCooldown: 0.1
-  DeathKickUp: 5
-  DeathMaxKickSide: 0
+  DeathKickUp: 10
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -19,7 +19,7 @@ TagManager:
   - Background
   - Enemy
   - Hazards
-  - 
+  - Decorations
   - 
   - 
   - 
@@ -43,6 +43,9 @@ TagManager:
     locked: 0
   - name: Background
     uniqueID: 3009584813
+    locked: 0
+  - name: Decorations
+    uniqueID: 848035417
     locked: 0
   - name: Climbing
     uniqueID: 895143783
