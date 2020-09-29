@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3193244440992370426}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.0390291, y: 0.0001411438, z: -10}
+  m_LocalPosition: {x: -3.0350952, y: 0.00014185905, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3193244441588167969}
@@ -303,6 +303,8 @@ MonoBehaviour:
   - m_Hash: 1316403944
     m_ParentHash: 756556552
   - m_Hash: -400923796
+    m_ParentHash: 756556552
+  - m_Hash: -1112813687
     m_ParentHash: 756556552
 --- !u!1 &3193244441588167968
 GameObject:
