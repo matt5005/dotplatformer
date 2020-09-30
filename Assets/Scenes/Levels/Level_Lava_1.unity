@@ -5486,6 +5486,25 @@ CompositeCollider2D:
       - {x: -9.854809, y: -6.5}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
+--- !u!1 &1731774319 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5359796019977560176, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+    type: 3}
+  m_PrefabInstance: {fileID: 5359796020398548767}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1731774320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731774319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b71606656d59dae4b8ef5f6828f1fed5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerLifes: 3
 --- !u!1 &1807713691
 GameObject:
   m_ObjectHideFlags: 0
@@ -7896,6 +7915,75 @@ PrefabInstance:
       objectReference: {fileID: 240437657}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 805f7c08a340fb44ba0f0060f44b2fe7, type: 3}
+--- !u!1001 &5359796020398548767
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5359796019977560176, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
+        type: 3}
+      propertyPath: m_Name
+      value: GameSession
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2c6542dbb73a3d8478fe1b6ba856c47a, type: 3}
 --- !u!1001 &6155157712950188981
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7903,6 +7991,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4888888779516697617, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
+        type: 3}
+      propertyPath: DeathDelay
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.x

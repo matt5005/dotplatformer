@@ -22,7 +22,12 @@ public partial class Player : MonoBehaviour
     private float DeathKickUp = 5f;
 
     [Range(1f, 10f)]
+    [SerializeField]
     private float WinJumpHeight = 5f;
+
+    [Range(1f, 5f)]
+    [SerializeField]
+    private float DeathDelay = 1f;
 
     private bool _isAlixe = true;
     private bool _isFrozen = false;
@@ -159,6 +164,9 @@ public partial class Player : MonoBehaviour
             _playerRigidbody.SetRotation(randomDeathRotation);
 
             _isAlixe = false;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
         }
     }
 

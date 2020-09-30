@@ -41,6 +41,7 @@
      <Compile Include="Assets\Scripts\Entities\Player\MovementState.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\PlayerStateNames.cs" />
+     <Compile Include="Assets\Scripts\GameSession.cs" />
      <Compile Include="Assets\Scripts\LayerNames.cs" />
      <Compile Include="Assets\Scripts\LevelExit.cs" />
      <Compile Include="Assets\Scripts\Menu.cs" />
