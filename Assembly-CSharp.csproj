@@ -36,18 +36,19 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
-     <Compile Include="Assets\Input\InputMaster.cs" />
+     <Compile Include="Assets\Externals\Input\InputMaster.cs" />
      <Compile Include="Assets\Scripts\Entities\Enemy\EnemyWalker.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\MovementState.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\PlayerStateNames.cs" />
      <Compile Include="Assets\Scripts\LayerNames.cs" />
      <Compile Include="Assets\Scripts\LevelExit.cs" />
-     <None Include="Assets\Assets\Sprites\spritesheet_other.xml" />
-     <None Include="Assets\Assets\Sprites\spritesheet_players.xml" />
-     <None Include="Assets\Assets\Sprites\spritesheet_items.xml" />
-     <None Include="Assets\Assets\Sprites\enemies.xml" />
-     <None Include="Assets\Assets\Sprites\spritesheet_enemies.xml" />
+     <Compile Include="Assets\Scripts\Menu.cs" />
+     <None Include="Assets\Resources\Sprites\spritesheet_other.xml" />
+     <None Include="Assets\Resources\Sprites\spritesheet_players.xml" />
+     <None Include="Assets\Resources\Sprites\spritesheet_items.xml" />
+     <None Include="Assets\Resources\Sprites\enemies.xml" />
+     <None Include="Assets\Resources\Sprites\spritesheet_enemies.xml" />
     <Reference Include="UnityEngine">
         <HintPath>C:/Program Files/Unity/Hub/Editor/2019.4.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll</HintPath>
     </Reference>

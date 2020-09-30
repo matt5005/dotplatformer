@@ -36,7 +36,7 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
-     <Compile Include="Assets\TextureAtlasSlicer\Editor\TextureAtlasSlicer.cs" />
+     <Compile Include="Assets\Externals\TextureAtlasSlicer\Editor\TextureAtlasSlicer.cs" />
     <Reference Include="UnityEngine">
         <HintPath>C:/Program Files/Unity/Hub/Editor/2019.4.0f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll</HintPath>
     </Reference>
@@ -601,6 +601,9 @@
     <Reference Include="Unity.Timeline.Editor">
         <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Unity.Timeline.Editor.dll</HintPath>
     </Reference>
+    <Reference Include="Cinemachine">
+        <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Cinemachine.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.2D.Animation.Runtime">
         <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Unity.2D.Animation.Runtime.dll</HintPath>
     </Reference>
@@ -667,6 +670,9 @@
     <Reference Include="Unity.2D.Animation.Editor">
         <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Unity.2D.Animation.Editor.dll</HintPath>
     </Reference>
+    <Reference Include="com.unity.cinemachine.editor">
+        <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/com.unity.cinemachine.editor.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.Mathematics.Editor">
         <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Unity.Mathematics.Editor.dll</HintPath>
     </Reference>
@@ -681,12 +687,6 @@
     </Reference>
     <Reference Include="UnityEditor.UI">
         <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="Cinemachine">
-        <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/Cinemachine.dll</HintPath>
-    </Reference>
-    <Reference Include="com.unity.cinemachine.editor">
-        <HintPath>C:/Dev/Games/Unity/PlatformRush/Library/ScriptAssemblies/com.unity.cinemachine.editor.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
