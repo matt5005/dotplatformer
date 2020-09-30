@@ -6,6 +6,7 @@ using static UnityEngine.InputSystem.InputAction;
 public partial class Player : MonoBehaviour
 {
     private const string DyingTrigger = "Dying";
+    private const string WinningTrigger = "Winning";
 
     [SerializeField]
     private float RunSpeed = 3.2f;
@@ -20,7 +21,11 @@ public partial class Player : MonoBehaviour
     [SerializeField]
     private float DeathKickUp = 5f;
 
-    private bool IsAlive = true;
+    [Range(1f, 10f)]
+    private float WinJumpHeight = 5f;
+
+    private bool _isAlixe = true;
+    private bool _isFrozen = false;
 
     #region Player Object Data
 
@@ -33,6 +38,7 @@ public partial class Player : MonoBehaviour
 
     private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
+
     private float _jumpCooldownLeft = 0f;
     private bool _isJumpTriggered = false;
     private float _gravityScale;
@@ -46,11 +52,13 @@ public partial class Player : MonoBehaviour
         _playerFeetCollider = GetComponent<BoxCollider2D>();
 
         _gravityScale = _playerRigidbody.gravityScale;
+        _isFrozen = false;
+        _isAlixe = true;
     }
 
     private void Update()
     {
-        if (!IsAlive)
+        if (!_isAlixe || _isFrozen)
         {
             return;
         }
@@ -59,6 +67,13 @@ public partial class Player : MonoBehaviour
         Animate();
         FlipSprite();
         Die();
+    }
+
+    internal void Win()
+    {
+        _isFrozen = true;
+        _playerRigidbody.velocity = new Vector2(0f, WinJumpHeight);
+        _playerAnimator.SetTrigger(WinningTrigger);
     }
 
     #region Input Events
@@ -137,13 +152,13 @@ public partial class Player : MonoBehaviour
         var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy, LayerNames.Hazards));
         if (isCollidingWithEnemy)
         {
-            _playerAnimator.SetTrigger("Dying");
+            _playerAnimator.SetTrigger(DyingTrigger);
             _playerRigidbody.velocity = new Vector2(0f, DeathKickUp);
 
             var randomDeathRotation = Random.Range(-90f, 90f);
             _playerRigidbody.SetRotation(randomDeathRotation);
 
-            IsAlive = false;
+            _isAlixe = false;
         }
     }
 
