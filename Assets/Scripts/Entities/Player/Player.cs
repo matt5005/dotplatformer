@@ -1,8 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.InputSystem.InputAction;
 public partial class Player : MonoBehaviour
 {
     private const string DyingTrigger = "Dying";
@@ -12,10 +9,10 @@ public partial class Player : MonoBehaviour
     private float RunSpeed = 3.2f;
 
     [SerializeField]
-    private float JumpPower = 12f;
+    private float ClimbSpeed = 0.2f;
 
     [SerializeField]
-    private float JumpCooldown = 0.1f;
+    private float JumpPower = 12f;
 
     [Range(1f, 20f)]
     [SerializeField]
@@ -44,7 +41,7 @@ public partial class Player : MonoBehaviour
     private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
 
-    private float _jumpCooldownLeft = 0f;
+    private bool _isFireTriggered = false;
     private bool _isJumpTriggered = false;
     private float _gravityScale;
     private float _gravityOnLadderScale = 0.1f;
@@ -91,12 +88,7 @@ public partial class Player : MonoBehaviour
 
     public void OnFire()
     {
-        if (_jumpCooldownLeft > 0f)
-        {
-            return;
-        }
-
-        _isJumpTriggered = true;
+        _isFireTriggered = !_isFireTriggered;
     }
 
     #endregion
@@ -106,22 +98,29 @@ public partial class Player : MonoBehaviour
     private void Move()
     {
         Run(_movementVelocity.x);
-        Climb(_movementVelocity.y);
-        Jump();
-    }
 
-    private void Climb(float movement)
-    {
-        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
-        if (!isTouchingClimbing)
+        if (_isFireTriggered)
         {
-            _playerRigidbody.gravityScale = _gravityScale;
-            return;
-        }
-        _playerRigidbody.gravityScale = _gravityOnLadderScale;
+            var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+            if (isTouchingClimbing)
+            {
+                Climb();
+            }
+            else
+            {
+                _playerRigidbody.gravityScale = _gravityScale;
 
-        var speed = movement * RunSpeed;
-        _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, speed);
+                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+                if (isTouchingGround)
+                {
+                    Jump();
+                }
+            }
+        }
+        else
+        {
+            _isJumpTriggered = false;
+        }
     }
 
     private void Run(float movement)
@@ -130,24 +129,22 @@ public partial class Player : MonoBehaviour
         _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
     }
 
+    private void Climb()
+    {
+        _playerRigidbody.gravityScale = _gravityOnLadderScale;
+
+        _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, ClimbSpeed);
+    }
+
     private void Jump()
     {
-        _jumpCooldownLeft -= Time.deltaTime;
-
-        if (!_isJumpTriggered)
-        {
-            return;
-        }
-
-        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
-        if (!isTouchingGround)
+        if (_isJumpTriggered)
         {
             return;
         }
 
         _playerRigidbody.velocity += new Vector2(0, JumpPower);
-        _jumpCooldownLeft = JumpCooldown;
-        _isJumpTriggered = false;
+        _isJumpTriggered = true;
     }
 
     #endregion
