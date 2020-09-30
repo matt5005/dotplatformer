@@ -122,5 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b72af0e7ab53f541b0a3b95859ae758, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  LoadLevelDelay: 2
+  SlowmotionFactor: 0.4
   Player: {fileID: 0}
   PlayerFreezeDelay: 0.5

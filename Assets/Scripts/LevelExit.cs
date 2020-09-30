@@ -7,10 +7,16 @@ using UnityEngine.SceneManagement;
 public class LevelExit : MonoBehaviour
 {
     [Range(1f, 5f)]
+    [SerializeField]
     private float LoadLevelDelay = 2f;
 
+    [Range(0.1f, 1f)]
     [SerializeField]
-    private Player Player;
+    private float SlowmotionFactor = 0.9f;
+
+    [Header("Player")]
+    [SerializeField]
+    private Player Player = null;
 
     [Range(0f, 3f)]
     [SerializeField]
@@ -24,8 +30,10 @@ public class LevelExit : MonoBehaviour
 
     private IEnumerator LoadNextLevel()
     {
+        EnableSlowmotion();
         yield return new WaitForSecondsRealtime(LoadLevelDelay);
-
+        DisableSlowmotion();
+        
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(++currentSceneIndex);
     }
@@ -35,5 +43,15 @@ public class LevelExit : MonoBehaviour
         yield return new WaitForSecondsRealtime(PlayerFreezeDelay);
 
         Player?.Win();
+    }
+
+    private void EnableSlowmotion()
+    {
+        Time.timeScale = SlowmotionFactor;
+    }
+
+    private void DisableSlowmotion()
+    {
+        Time.timeScale = 1f;
     }
 }
