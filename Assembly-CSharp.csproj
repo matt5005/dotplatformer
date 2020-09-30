@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+     <Compile Include="Assets\Scripts\CoinPickup.cs" />
      <Compile Include="Assets\Scripts\Entities\Enemy\EnemyWalker.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\MovementState.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
