@@ -26,6 +26,10 @@ public partial class Player : MonoBehaviour
     [SerializeField]
     private float DeathDelay = 1f;
 
+    [Range(0.01f, 1f)]
+    [SerializeField]
+    private float GravityOnLadderScale = 0.1f;
+
     private bool _isAlixe = true;
     private bool _isFrozen = false;
 
@@ -44,7 +48,6 @@ public partial class Player : MonoBehaviour
     private bool _isFireTriggered = false;
     private bool _isJumpTriggered = false;
     private float _gravityScale;
-    private float _gravityOnLadderScale = 0.1f;
 
     private void Start()
     {
@@ -65,9 +68,10 @@ public partial class Player : MonoBehaviour
             return;
         }
 
+        AdjustGravity();
         Move();
-        Animate();
         FlipSprite();
+        Animate();
         Die();
     }
 
@@ -93,11 +97,19 @@ public partial class Player : MonoBehaviour
 
     #endregion
 
+    private void AdjustGravity()
+    {
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+
+        _playerRigidbody.gravityScale = isTouchingClimbing ?
+                                            GravityOnLadderScale :
+                                            _gravityScale;
+    }
+
     #region Movement
 
     private void Move()
     {
-        _playerRigidbody.gravityScale = _gravityScale;
         Run(_movementVelocity.x);
 
         if (_isFireTriggered)
@@ -130,8 +142,6 @@ public partial class Player : MonoBehaviour
 
     private void Climb()
     {
-        _playerRigidbody.gravityScale = _gravityOnLadderScale;
-
         _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, ClimbSpeed);
     }
 
