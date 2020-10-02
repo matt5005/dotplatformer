@@ -5258,7 +5258,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -24, y: -31}
+        - {x: -24, y: -24}
+        - {x: -21, y: -21}
+        - {x: -21, y: -8}
+        - {x: -9, y: -3}
+        - {x: 9, y: -3}
+        - {x: 21, y: -8}
+        - {x: 21, y: -21}
+        - {x: 25, y: -24}
+        - {x: 25, y: -31}
       tessellationDetail: 0
       bones: []
       spriteID: 4280e6bd8e82a60e0800000000000000
@@ -5279,7 +5289,15 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -23, y: -31}
+        - {x: -23, y: -23}
+        - {x: -16, y: -18}
+        - {x: -5, y: -15}
+        - {x: 8, y: -15}
+        - {x: 18, y: -18}
+        - {x: 26, y: -23}
+        - {x: 26, y: -31}
       tessellationDetail: 0
       bones: []
       spriteID: 0633f05363bc0f300800000000000000
@@ -5300,7 +5318,19 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -25, y: -31}
+        - {x: -24, y: -23}
+        - {x: -21, y: -22}
+        - {x: -21, y: -10}
+        - {x: -14, y: -5}
+        - {x: -4, y: -3}
+        - {x: 5, y: -3}
+        - {x: 15, y: -6}
+        - {x: 21, y: -11}
+        - {x: 21, y: -22}
+        - {x: 24, y: -23}
+        - {x: 25, y: -31}
       tessellationDetail: 0
       bones: []
       spriteID: 99339013483208ca0800000000000000
@@ -5321,7 +5351,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -24, y: -31}
+        - {x: -24, y: -24}
+        - {x: -20, y: -22}
+        - {x: -14, y: -17}
+        - {x: -4, y: -15}
+        - {x: 9, y: -15}
+        - {x: 17, y: -17}
+        - {x: 22, y: -22}
+        - {x: 25, y: -24}
+        - {x: 26, y: -31}
       tessellationDetail: 0
       bones: []
       spriteID: 831062f30569f4c70800000000000000

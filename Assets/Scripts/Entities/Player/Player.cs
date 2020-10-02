@@ -97,6 +97,7 @@ public partial class Player : MonoBehaviour
 
     private void Move()
     {
+        _playerRigidbody.gravityScale = _gravityScale;
         Run(_movementVelocity.x);
 
         if (_isFireTriggered)
@@ -108,8 +109,6 @@ public partial class Player : MonoBehaviour
             }
             else
             {
-                _playerRigidbody.gravityScale = _gravityScale;
-
                 var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
                 if (isTouchingGround)
                 {
