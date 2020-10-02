@@ -46,6 +46,7 @@
      <Compile Include="Assets\Scripts\LayerNames.cs" />
      <Compile Include="Assets\Scripts\LevelExit.cs" />
      <Compile Include="Assets\Scripts\Menu.cs" />
+     <Compile Include="Assets\Scripts\ScenePersist.cs" />
      <None Include="Assets\Resources\Sprites\spritesheet_other.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_players.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_items.xml" />
