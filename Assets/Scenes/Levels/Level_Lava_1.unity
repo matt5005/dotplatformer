@@ -8303,12 +8303,12 @@ PrefabInstance:
     - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.5767384
+      value: -6.5751
       objectReference: {fileID: 0}
     - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.7568853
+      value: -2.756883
       objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680892, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
