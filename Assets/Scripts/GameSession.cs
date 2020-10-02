@@ -1,26 +1,23 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameSession : MonoBehaviour
 {
+    [SerializeField]
+    private Text TextScore = null;
+
+    [SerializeField]
+    private Text TextLives = null;
+
     [Range(1, 6)]
     [SerializeField]
     private int PlayerLifes = 3;
 
-    private void Awake()
-    {
-        var gameSessionsCount = FindObjectsOfType<GameSession>().Length;
-        if (gameSessionsCount > 1)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            DontDestroyOnLoad(gameObject);
-        }
-    }
+    private int _playerScore = 0;
+
+    #region Public
 
     public IEnumerator ProcessPlayerInjury(float delay)
     {
@@ -34,6 +31,32 @@ public class GameSession : MonoBehaviour
         {
             ResetGameSession();
         }
+
+        TextLives.text = PlayerLifes.ToString();
+    }
+
+    public void GainScore(int score)
+    {
+        _playerScore += score;
+        TextScore.text = _playerScore.ToString();
+    }
+
+    #endregion
+
+    private void Awake()
+    {
+        var gameSessionsCount = FindObjectsOfType<GameSession>().Length;
+        if (gameSessionsCount > 1)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            DontDestroyOnLoad(gameObject);
+        }
+
+        TextLives.text = PlayerLifes.ToString();
+        TextScore.text = _playerScore.ToString();
     }
 
     private void ResetGameSession()
