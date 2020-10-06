@@ -4,37 +4,43 @@ using UnityEngine.SceneManagement;
 
 public class ScenePersist : MonoBehaviour
 {
-    private int _startingSceneIndex;
+    private static int _startingIndex = -1;
+    private static ScenePersist _instance;
 
-    public void Invalidate()
+    public static ScenePersist Instance
     {
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        if (currentSceneIndex != _startingSceneIndex)
+        get
         {
-            DestroyImmediate(gameObject);
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType<ScenePersist>();
+                DontDestroyOnLoad(_instance.gameObject);
+            }
+            return _instance;
         }
     }
 
     private void Awake()
     {
-        var persistsCount = FindObjectsOfType<ScenePersist>().Length;
-        if (persistsCount > 1)
+        if (_instance == null)
         {
-            Destroy(gameObject);
+            _instance = this;
         }
-        else
+        else if (_instance != this)
         {
-            DontDestroyOnLoad(gameObject);
+            int currentIndex = SceneManager.GetActiveScene().buildIndex;
+            if (currentIndex == _startingIndex)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            else
+            {
+                Destroy(_instance.gameObject);
+                _instance = this;
+            }
         }
-    }
-
-    private void Start()
-    {
-        _startingSceneIndex = SceneManager.GetActiveScene().buildIndex;
-    }
-
-    private void Update()
-    {
-        Invalidate();
+        _startingIndex = SceneManager.GetActiveScene().buildIndex;
+        DontDestroyOnLoad(gameObject);
     }
 }
