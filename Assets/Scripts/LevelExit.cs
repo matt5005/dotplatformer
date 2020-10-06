@@ -22,8 +22,18 @@ public class LevelExit : MonoBehaviour
     [SerializeField]
     private float PlayerFreezeDelay = 1f;
 
+    [Header("SFX")]
+    [SerializeField]
+    private AudioClip[] WinLevelSoundEffects = null;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (WinLevelSoundEffects != null && WinLevelSoundEffects.Length > 0)
+        {
+            var clip = WinLevelSoundEffects[UnityEngine.Random.Range(0, WinLevelSoundEffects.Length)];
+            AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
+        }
+
         StartCoroutine(LoadNextLevel());
         StartCoroutine(FreezePlayerAndWin());
     }

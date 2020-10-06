@@ -7,6 +7,12 @@ public abstract class Pickup : MonoBehaviour
 
     protected virtual void Pick()
     {
+        PlaySoundEffect();
+        Destroy(gameObject);
+    }
+
+    private void PlaySoundEffect()
+    {
         if (SoundEffects != null && SoundEffects.Length > 0)
         {
             var clipIndex = Random.Range(0, SoundEffects.Length - 1);
@@ -17,7 +23,5 @@ public abstract class Pickup : MonoBehaviour
                 AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
             }
         }
-
-        Destroy(gameObject);
     }
 }

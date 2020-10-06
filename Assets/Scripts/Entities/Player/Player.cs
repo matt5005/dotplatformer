@@ -16,6 +16,10 @@ public class Player : Entity
     [SerializeField]
     private float DeathDelay = 1f;
 
+    [Header("SFX")]
+    [SerializeField]
+    private AudioClip[] JumpSoundEffects = null;
+
     private bool _isFrozen = false;
 
     #region Player Object Data
@@ -141,6 +145,12 @@ public class Player : Entity
         if (_isJumpTriggered)
         {
             return;
+        }
+
+        if (JumpSoundEffects != null && JumpSoundEffects.Length > 0)
+        {
+            var clip = JumpSoundEffects[Random.Range(0, JumpSoundEffects.Length)];
+            AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
         }
 
         Rigidbody.velocity += new Vector2(0, JumpPower);

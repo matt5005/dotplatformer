@@ -5,12 +5,24 @@ using UnityEngine.UI;
 
 public class GameSession : MonoBehaviour
 {
+    [Header("SFX")]
+    [SerializeField]
+    private AudioClip[] PlayerDeathSoundEffects = null;
+
+    [SerializeField]
+    private AudioClip[] PlayerLoseSoundEffects = null;
+
+    [SerializeField]
+    private AudioClip MusicLoop = null;
+
+    [Header("HUB")]
     [SerializeField]
     private Text TextScore = null;
 
     [SerializeField]
     private Text TextLives = null;
 
+    [Header("Player")]
     [Range(1, 6)]
     [SerializeField]
     private int PlayerLifes = 3;
@@ -21,6 +33,15 @@ public class GameSession : MonoBehaviour
 
     public IEnumerator ProcessPlayerInjury(float delay)
     {
+        if (PlayerLifes > 1)
+        {
+            PlayInjurySoundEffect();
+        }
+        else
+        {
+            PlayDeathSoundEffect();
+        }
+
         yield return new WaitForSecondsRealtime(delay);
 
         if (PlayerLifes > 1)
@@ -41,6 +62,28 @@ public class GameSession : MonoBehaviour
         TextScore.text = _playerScore.ToString();
     }
 
+    public void PlayInjurySoundEffect()
+    {
+        if (PlayerDeathSoundEffects == null || PlayerDeathSoundEffects.Length == 0)
+        {
+            return;
+        }
+
+        var clip = PlayerDeathSoundEffects[Random.Range(0, PlayerDeathSoundEffects.Length)];
+        AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
+    }
+
+    public void PlayDeathSoundEffect()
+    {
+        if (PlayerLoseSoundEffects == null || PlayerLoseSoundEffects.Length == 0)
+        {
+            return;
+        }
+        
+        var clip = PlayerLoseSoundEffects[Random.Range(0, PlayerLoseSoundEffects.Length)];
+        AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
+    }
+
     #endregion
 
     private void Awake()
@@ -57,6 +100,8 @@ public class GameSession : MonoBehaviour
 
         TextLives.text = PlayerLifes.ToString();
         TextScore.text = _playerScore.ToString();
+
+        AudioSource.PlayClipAtPoint(MusicLoop, Camera.main.transform.position, 0.1f);
     }
 
     private void ResetGameSession()
