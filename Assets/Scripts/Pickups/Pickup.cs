@@ -13,15 +13,20 @@ public abstract class Pickup : MonoBehaviour
 
     private void PlaySoundEffect()
     {
-        if (SoundEffects != null && SoundEffects.Length > 0)
-        {
-            var clipIndex = Random.Range(0, SoundEffects.Length - 1);
-            var clip = SoundEffects[clipIndex];
+        var gameSession = FindObjectOfType<GameSession>();
+        var isMute = gameSession?.AreSoundEffectsMute ?? false;
 
-            if (clip != null)
-            {
-                AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
-            }
+        if (isMute || SoundEffects == null || SoundEffects.Length == 0)
+        {
+            return;
+        }
+        
+        var clipIndex = Random.Range(0, SoundEffects.Length - 1);
+        var clip = SoundEffects[clipIndex];
+
+        if (clip != null)
+        {
+            AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
         }
     }
 }

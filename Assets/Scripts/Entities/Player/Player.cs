@@ -147,7 +147,10 @@ public class Player : Entity
             return;
         }
 
-        if (JumpSoundEffects != null && JumpSoundEffects.Length > 0)
+        var gameSession = FindObjectOfType<GameSession>();
+        var isMute = gameSession?.AreSoundEffectsMute ?? false;
+
+        if (!isMute && JumpSoundEffects != null && JumpSoundEffects.Length > 0)
         {
             var clip = JumpSoundEffects[Random.Range(0, JumpSoundEffects.Length)];
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);

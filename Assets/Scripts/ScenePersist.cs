@@ -1,11 +1,19 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ScenePersist : MonoBehaviour
 {
     private int _startingSceneIndex;
+
+    public void Invalidate()
+    {
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        if (currentSceneIndex != _startingSceneIndex)
+        {
+            DestroyImmediate(gameObject);
+        }
+    }
 
     private void Awake()
     {
@@ -27,11 +35,6 @@ public class ScenePersist : MonoBehaviour
 
     private void Update()
     {
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-
-        if (currentSceneIndex != _startingSceneIndex)
-        {
-            Destroy(gameObject);
-        }
+        Invalidate();
     }
 }

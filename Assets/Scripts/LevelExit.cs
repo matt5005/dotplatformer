@@ -28,7 +28,10 @@ public class LevelExit : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (WinLevelSoundEffects != null && WinLevelSoundEffects.Length > 0)
+        var gameSession = FindObjectOfType<GameSession>();
+        var isMute = gameSession?.AreSoundEffectsMute ?? false;
+
+        if (!isMute && WinLevelSoundEffects != null && WinLevelSoundEffects.Length > 0)
         {
             var clip = WinLevelSoundEffects[UnityEngine.Random.Range(0, WinLevelSoundEffects.Length)];
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
@@ -43,7 +46,7 @@ public class LevelExit : MonoBehaviour
         EnableSlowmotion();
         yield return new WaitForSecondsRealtime(LoadLevelDelay);
         DisableSlowmotion();
-        
+
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(++currentSceneIndex);
     }

@@ -5,6 +5,13 @@ using UnityEngine.UI;
 
 public class GameSession : MonoBehaviour
 {
+    [Header("Options")]
+    [SerializeField]
+    public bool IsMusicMute = true;
+
+    [SerializeField]
+    public bool AreSoundEffectsMute = true;
+
     [Header("SFX")]
     [SerializeField]
     private AudioClip[] PlayerDeathSoundEffects = null;
@@ -64,7 +71,7 @@ public class GameSession : MonoBehaviour
 
     public void PlayInjurySoundEffect()
     {
-        if (PlayerDeathSoundEffects == null || PlayerDeathSoundEffects.Length == 0)
+        if (AreSoundEffectsMute || PlayerDeathSoundEffects == null || PlayerDeathSoundEffects.Length == 0)
         {
             return;
         }
@@ -75,11 +82,11 @@ public class GameSession : MonoBehaviour
 
     public void PlayDeathSoundEffect()
     {
-        if (PlayerLoseSoundEffects == null || PlayerLoseSoundEffects.Length == 0)
+        if (AreSoundEffectsMute || PlayerLoseSoundEffects == null || PlayerLoseSoundEffects.Length == 0)
         {
             return;
         }
-        
+
         var clip = PlayerLoseSoundEffects[Random.Range(0, PlayerLoseSoundEffects.Length)];
         AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
     }
@@ -101,7 +108,10 @@ public class GameSession : MonoBehaviour
         TextLives.text = PlayerLifes.ToString();
         TextScore.text = _playerScore.ToString();
 
-        AudioSource.PlayClipAtPoint(MusicLoop, Camera.main.transform.position, 0.1f);
+        if (!IsMusicMute)
+        {
+            AudioSource.PlayClipAtPoint(MusicLoop, Camera.main.transform.position, 0.1f);
+        }
     }
 
     private void ResetGameSession()
