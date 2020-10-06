@@ -113,7 +113,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd6fcea8a7938c54a9fd4fa5da2b0d90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SoundEffect: {fileID: 8300000, guid: f71860a5db854364aafaa9a55f26deeb, type: 3}
+  SoundEffects:
+  - {fileID: 8300000, guid: 9bba1ea60d326074da1734ca46e63089, type: 3}
+  - {fileID: 8300000, guid: ef3b63027fa514144b9e44de3e5e75ab, type: 3}
+  - {fileID: 8300000, guid: 82f85fc6af039bc468346928e954320c, type: 3}
   Amount: 100
 --- !u!82 &4708770641018335373
 AudioSource:

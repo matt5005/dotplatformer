@@ -3,15 +3,21 @@ using UnityEngine;
 public abstract class Pickup : MonoBehaviour
 {
     [SerializeField]
-    private AudioClip SoundEffect = null;
+    private AudioClip[] SoundEffects = null;
 
     protected virtual void Pick()
     {
-        if (SoundEffect != null)
+        if (SoundEffects != null && SoundEffects.Length > 0)
         {
-            AudioSource.PlayClipAtPoint(SoundEffect, Camera.main.transform.position);
+            var clipIndex = Random.Range(0, SoundEffects.Length - 1);
+            var clip = SoundEffects[clipIndex];
+
+            if (clip != null)
+            {
+                AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
+            }
         }
-        
+
         Destroy(gameObject);
     }
 }
