@@ -2,27 +2,40 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyWalker : MonoBehaviour
+public class EnemyWalker : Entity
 {
-    [SerializeField]
-    private float Speed = 1f;
-
-    private Rigidbody2D _rigidbody;
     private CircleCollider2D _groundScannerCollider;
+
+    #region Engine
 
     void Start()
     {
-        _rigidbody = GetComponent<Rigidbody2D>();
+        Rigidbody = GetComponent<Rigidbody2D>();
         _groundScannerCollider = GetComponent<CircleCollider2D>();
     }
 
     void Update()
     {
-        var isMovingRight = IsMovingRight();
-        _rigidbody.velocity = new Vector2(isMovingRight ? Speed : -Speed, 0f);
-
+        Move();
         AdjustDirection();
     }
+
+    #endregion
+
+    #region Entity overrides
+
+    protected override void Flip()
+    {
+        transform.localScale = new Vector2(-(Mathf.Sign(Rigidbody.velocity.x)), 1f);
+    }
+
+    protected override void Move()
+    {
+        var isMovingRight = IsMovingRight();
+        Rigidbody.velocity = new Vector2(isMovingRight ? RunSpeed : -RunSpeed, 0f);
+    }
+
+    #endregion
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -32,11 +45,6 @@ public class EnemyWalker : MonoBehaviour
     private bool IsMovingRight()
     {
         return transform.localScale.x > 0;
-    }
-
-    private void Flip()
-    {
-        transform.localScale = new Vector2(-(Mathf.Sign(_rigidbody.velocity.x)), 1f);
     }
 
     private void AdjustDirection()

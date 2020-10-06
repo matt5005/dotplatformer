@@ -1,19 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
-public partial class Player : MonoBehaviour
+
+public class Player : Entity
 {
-    private const string DyingTrigger = "Dying";
-    private const string WinningTrigger = "Winning";
-
-    [SerializeField]
-    private float RunSpeed = 3.2f;
-
-    [SerializeField]
-    private float ClimbSpeed = 0.2f;
-
-    [SerializeField]
-    private float JumpPower = 12f;
-
+    [Header("Animation parameters")]
     [Range(1f, 20f)]
     [SerializeField]
     private float DeathKickUp = 5f;
@@ -26,68 +16,62 @@ public partial class Player : MonoBehaviour
     [SerializeField]
     private float DeathDelay = 1f;
 
-    [Range(0.01f, 1f)]
-    [SerializeField]
-    private float GravityOnLadderScale = 0.1f;
-
-    private bool _isAlixe = true;
     private bool _isFrozen = false;
 
     #region Player Object Data
 
-    private Rigidbody2D _playerRigidbody;
-    private Animator _playerAnimator;
     private CapsuleCollider2D _playerCollider;
     private BoxCollider2D _playerFeetCollider;
 
     #endregion
 
-    private Vector2 _movementVelocity = Vector2.zero;
     private MovementState _movementState = MovementState.Idle;
+
+    private float _movementHorizontal;
+    private float _initialGravityScale;
 
     private bool _isFireTriggered = false;
     private bool _isJumpTriggered = false;
-    private float _gravityScale;
+
+    #region Engine
 
     private void Start()
     {
-        _playerRigidbody = GetComponent<Rigidbody2D>();
-        _playerAnimator = GetComponent<Animator>();
+        Rigidbody = GetComponent<Rigidbody2D>();
+        Animator = GetComponent<Animator>();
+
+        IsAlixe = true;
+
         _playerCollider = GetComponent<CapsuleCollider2D>();
         _playerFeetCollider = GetComponent<BoxCollider2D>();
 
-        _gravityScale = _playerRigidbody.gravityScale;
+        _initialGravityScale = Rigidbody.gravityScale;
+
         _isFrozen = false;
-        _isAlixe = true;
     }
 
     private void Update()
     {
-        if (!_isAlixe || _isFrozen)
+        if (!IsAlixe || _isFrozen)
         {
             return;
         }
 
         AdjustGravity();
         Move();
-        FlipSprite();
+        Flip();
         Animate();
         Die();
     }
 
-    internal void Win()
-    {
-        _isFrozen = true;
-        _playerRigidbody.velocity = new Vector2(0f, WinJumpHeight);
-        _playerAnimator.SetTrigger(WinningTrigger);
-    }
+    #endregion
 
     #region Input Events
 
     public void OnMove(InputValue value)
     {
         var velocity = value.Get<Vector2>();
-        _movementVelocity = new Vector2(velocity.x, velocity.y);
+        _movementHorizontal = velocity.x;
     }
 
     public void OnFire()
@@ -97,20 +81,27 @@ public partial class Player : MonoBehaviour
 
     #endregion
 
-    private void AdjustGravity()
-    {
-        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+    #region Entity overrides
 
-        _playerRigidbody.gravityScale = isTouchingClimbing ?
-                                            GravityOnLadderScale :
-                                            _gravityScale;
+    protected override void Flip()
+    {
+        bool playerHasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
+
+        if (playerHasHorizontalSpeed)
+        {
+            bool isGoingLeft = Mathf.Sign(Rigidbody.velocity.x) < 0f;
+
+            transform.localScale = isGoingLeft ?
+                                    new Vector2(Mathf.Abs(transform.localScale.x) * -1, transform.localScale.y) :
+                                    new Vector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
+        }
     }
 
     #region Movement
 
-    private void Move()
+    protected override void Move()
     {
-        Run(_movementVelocity.x);
+        Run();
 
         if (_isFireTriggered)
         {
@@ -134,15 +125,15 @@ public partial class Player : MonoBehaviour
         }
     }
 
-    private void Run(float movement)
+    private void Run()
     {
-        var speed = movement * RunSpeed;
-        _playerRigidbody.velocity = new Vector2(speed, _playerRigidbody.velocity.y);
+        var speed = _movementHorizontal * RunSpeed;
+        Rigidbody.velocity = new Vector2(speed, Rigidbody.velocity.y);
     }
 
     private void Climb()
     {
-        _playerRigidbody.velocity = new Vector2(_playerRigidbody.velocity.x, ClimbSpeed);
+        Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, ClimbSpeed);
     }
 
     private void Jump()
@@ -152,48 +143,52 @@ public partial class Player : MonoBehaviour
             return;
         }
 
-        _playerRigidbody.velocity += new Vector2(0, JumpPower);
+        Rigidbody.velocity += new Vector2(0, JumpPower);
         _isJumpTriggered = true;
     }
 
     #endregion
+
+    #endregion
+
+    internal void Win()
+    {
+        _isFrozen = true;
+        Rigidbody.velocity = new Vector2(0f, WinJumpHeight);
+        Animator.SetTrigger("Winning");
+    }
 
     private void Die()
     {
         var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy, LayerNames.Hazards));
         if (isCollidingWithEnemy)
         {
-            _playerAnimator.SetTrigger(DyingTrigger);
-            _playerRigidbody.velocity = new Vector2(0f, DeathKickUp);
+            Animator.SetTrigger("Dying");
+            Rigidbody.velocity = new Vector2(0f, DeathKickUp);
 
             var randomDeathRotation = Random.Range(-90f, 90f);
-            _playerRigidbody.SetRotation(randomDeathRotation);
+            Rigidbody.SetRotation(randomDeathRotation);
 
-            _isAlixe = false;
+            IsAlixe = false;
 
             var gameSession = FindObjectOfType<GameSession>();
             StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
         }
     }
 
-    private void FlipSprite()
+    private void AdjustGravity()
     {
-        bool playerHasHorizontalSpeed = Mathf.Abs(_playerRigidbody.velocity.x) > Mathf.Epsilon;
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
 
-        if (playerHasHorizontalSpeed)
-        {
-            bool isGoingLeft = Mathf.Sign(_playerRigidbody.velocity.x) < 0f;
-
-            transform.localScale = isGoingLeft ?
-                                    new Vector2(Mathf.Abs(transform.localScale.x) * -1, transform.localScale.y) :
-                                    new Vector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
-        }
+        Rigidbody.gravityScale = isTouchingClimbing ?
+                                            GravityOnLadderScale :
+                                            _initialGravityScale;
     }
 
     private void Animate()
     {
         var SpeedThreshold = 0.025f;
-        var velocity = _playerRigidbody.velocity;
+        var velocity = Rigidbody.velocity;
 
         var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
         var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
@@ -219,9 +214,9 @@ public partial class Player : MonoBehaviour
             _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Jumping;
         }
 
-        _playerAnimator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);
-        _playerAnimator.SetBool(PlayerStateNames.Jumping, _movementState == MovementState.Jumping);
-        _playerAnimator.SetBool(PlayerStateNames.Falling, _movementState == MovementState.Falling);
-        _playerAnimator.SetBool(PlayerStateNames.Climbing, _movementState == MovementState.Climbing);
+        Animator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);
+        Animator.SetBool(PlayerStateNames.Jumping, _movementState == MovementState.Jumping);
+        Animator.SetBool(PlayerStateNames.Falling, _movementState == MovementState.Falling);
+        Animator.SetBool(PlayerStateNames.Climbing, _movementState == MovementState.Climbing);
     }
 }
