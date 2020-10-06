@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class EnemyWalker : Entity
 {
-    private CircleCollider2D _groundScannerCollider;
+    private BoxCollider2D _groundScannerCollider;
 
     #region Engine
 
     void Start()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
-        _groundScannerCollider = GetComponent<CircleCollider2D>();
+        _groundScannerCollider = GetComponent<BoxCollider2D>();
     }
 
     void Update()
@@ -32,7 +32,7 @@ public class EnemyWalker : Entity
     protected override void Move()
     {
         var isMovingRight = IsMovingRight();
-        Rigidbody.velocity = new Vector2(isMovingRight ? RunSpeed : -RunSpeed, 0f);
+        Rigidbody.velocity = new Vector2(isMovingRight ? RunSpeed : -RunSpeed, Rigidbody.velocity.y);
     }
 
     #endregion
