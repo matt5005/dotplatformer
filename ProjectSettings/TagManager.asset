@@ -44,6 +44,9 @@ TagManager:
   - name: Background
     uniqueID: 3009584813
     locked: 0
+  - name: BackgroundParticles
+    uniqueID: 3020280441
+    locked: 0
   - name: Decorations
     uniqueID: 848035417
     locked: 0
@@ -62,11 +65,11 @@ TagManager:
   - name: Hazards
     uniqueID: 1138035375
     locked: 0
-  - name: RisingWaterHazards
-    uniqueID: 4071397301
-    locked: 0
   - name: Foreground
     uniqueID: 2925202989
+    locked: 0
+  - name: RisingWaterHazards
+    uniqueID: 4071397301
     locked: 0
   - name: UI
     uniqueID: 1468693215
