@@ -38,6 +38,8 @@
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
      <Compile Include="Assets\Scripts\Common\LayerNames.cs" />
+     <Compile Include="Assets\Scripts\Common\SceneAnimationLoader.cs" />
+     <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
      <Compile Include="Assets\Scripts\Entities\Enemies\EnemyWalker.cs" />
      <Compile Include="Assets\Scripts\Entities\Entity.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Enums\MovementState.cs" />

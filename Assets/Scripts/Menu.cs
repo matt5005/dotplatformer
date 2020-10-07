@@ -6,14 +6,20 @@ using UnityEngine.SceneManagement;
 
 public class Menu : MonoBehaviour
 {
+    private SceneAnimationLoader _animationLoader;
+    
+    private void Start()
+    {
+        _animationLoader = FindObjectOfType<SceneAnimationLoader>();
+    }
     public void StartFirstLevel()
     {
-        SceneManager.LoadScene(1);
+        _animationLoader.LoadAnimated(1);
     }
 
     public void MainMenu()
     {
-        SceneManager.LoadScene(0);
+        _animationLoader.LoadAnimated(0);
     }
 
     public void Options()

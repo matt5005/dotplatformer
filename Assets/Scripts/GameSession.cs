@@ -35,6 +35,7 @@ public class GameSession : MonoBehaviour
     private int PlayerLifes = 3;
 
     private int _playerScore = 0;
+    private SceneAnimationLoader _animationLoader;
 
     #region Public
 
@@ -114,9 +115,14 @@ public class GameSession : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        _animationLoader = FindObjectOfType<SceneAnimationLoader>();
+    }
+
     private void ResetGameSession()
     {
-        SceneManager.LoadScene(0);
+        _animationLoader.LoadAnimated(0);
         Destroy(gameObject);
     }
 
@@ -124,6 +130,6 @@ public class GameSession : MonoBehaviour
     {
         PlayerLifes--;
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex);
+        _animationLoader.LoadAnimated(currentSceneIndex);
     }
 }
