@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: tilesheet_complete_263
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: 359390396740822440, guid: 62f26277f6c371f4a83b911ca59e6775, type: 3}
-  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+  m_Color: {r: 0.754, g: 0.754, b: 0.754, a: 1}
   m_Transform:
     e00: 1
     e01: 0

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: tilesheet_complete_264
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -4455880134364322785, guid: 62f26277f6c371f4a83b911ca59e6775,
+  m_Sprite: {fileID: -8502976743028233097, guid: 62f26277f6c371f4a83b911ca59e6775,
     type: 3}
-  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+  m_Color: {r: 0.754, g: 0.754, b: 0.754, a: 1}
   m_Transform:
     e00: 1
     e01: 0
