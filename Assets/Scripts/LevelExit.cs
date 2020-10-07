@@ -26,8 +26,6 @@ public class LevelExit : MonoBehaviour
     [SerializeField]
     private AudioClip[] WinLevelSoundEffects = null;
 
-    private SceneAnimationLoader _animationLoader;
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         var gameSession = FindObjectOfType<GameSession>();
@@ -50,7 +48,7 @@ public class LevelExit : MonoBehaviour
         DisableSlowmotion();
 
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        _animationLoader.LoadAnimated(++currentSceneIndex);
+        SceneAnimationLoader.Instance.LoadAnimated(++currentSceneIndex);
     }
 
     private IEnumerator FreezePlayerAndWin()
@@ -68,10 +66,5 @@ public class LevelExit : MonoBehaviour
     private void DisableSlowmotion()
     {
         Time.timeScale = 1f;
-    }
-
-    private void Start()
-    {
-        _animationLoader = FindObjectOfType<SceneAnimationLoader>();
     }
 }

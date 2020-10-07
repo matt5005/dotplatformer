@@ -35,8 +35,7 @@ public class GameSession : MonoBehaviour
     private int PlayerLifes = 3;
 
     private int _playerScore = 0;
-    private SceneAnimationLoader _animationLoader;
-
+    
     #region Public
 
     public IEnumerator ProcessPlayerInjury(float delay)
@@ -115,14 +114,9 @@ public class GameSession : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        _animationLoader = FindObjectOfType<SceneAnimationLoader>();
-    }
-
     private void ResetGameSession()
     {
-        _animationLoader.LoadAnimated(0);
+        SceneAnimationLoader.Instance.LoadAnimated(0);
         Destroy(gameObject);
     }
 
@@ -130,6 +124,6 @@ public class GameSession : MonoBehaviour
     {
         PlayerLifes--;
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        _animationLoader.LoadAnimated(currentSceneIndex);
+        SceneAnimationLoader.Instance.LoadAnimated(currentSceneIndex);
     }
 }

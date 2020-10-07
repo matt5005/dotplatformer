@@ -11,6 +11,24 @@ public class SceneAnimationLoader : MonoBehaviour
     [SerializeField]
     private float TransitionTime = 1f;
 
+    #region Singleton Instance
+
+    private static SceneAnimationLoader _instance;
+
+    public static SceneAnimationLoader Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType<SceneAnimationLoader>();
+            }
+            return _instance;
+        }
+    }
+
+    #endregion
+
     #region Public
 
     public void Load(int sceneIndex)
