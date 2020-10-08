@@ -26,6 +26,10 @@ public class LevelExit : MonoBehaviour
     [SerializeField]
     private AudioClip[] WinLevelSoundEffects = null;
 
+    [Header("VFX")]
+    [SerializeField]
+    private GameObject WinLevelParticleEffect = null;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         var gameSession = FindObjectOfType<GameSession>();
@@ -37,8 +41,15 @@ public class LevelExit : MonoBehaviour
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
         }
 
+        SpawnParticleEffect();
         StartCoroutine(LoadNextLevel());
         StartCoroutine(FreezePlayerAndWin());
+    }
+
+    private void SpawnParticleEffect()
+    {
+        var particles = Instantiate(WinLevelParticleEffect, transform.position, Quaternion.identity);
+        Destroy(particles, 5f);
     }
 
     private IEnumerator LoadNextLevel()
