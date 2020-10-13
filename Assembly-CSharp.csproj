@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+     <Compile Include="Assets\Scripts\Common\Direction.cs" />
      <Compile Include="Assets\Scripts\Common\LayerNames.cs" />
      <Compile Include="Assets\Scripts\Common\SceneAnimationLoader.cs" />
      <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
@@ -47,6 +48,7 @@
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\PlayerTypes\IFighter.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\PlayerTypes\RedPlayer.cs" />
+     <Compile Include="Assets\Scripts\Entities\ScriptedRunnerEntity.cs" />
      <Compile Include="Assets\Scripts\Entities\VerticalScroller.cs" />
      <Compile Include="Assets\Scripts\GameSession.cs" />
      <Compile Include="Assets\Scripts\LevelExit.cs" />

@@ -29,8 +29,6 @@ public class Player : Entity
 
     #endregion
 
-    private MovementState _movementState = MovementState.Idle;
-
     private float _movementHorizontal;
     private float _initialGravityScale;
 
@@ -226,13 +224,15 @@ public class Player : Entity
         var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
         var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
 
+        var movementState = MovementState.Idle;
+
         if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = isTouchingClimbing && !isTouchingGround ? MovementState.Climbing : MovementState.Idle;
+            movementState = isTouchingClimbing && !isTouchingGround ? MovementState.Climbing : MovementState.Idle;
         }
         else if (velocity.y < 0 && Mathf.Abs(velocity.x) < SpeedThreshold)
         {
-            _movementState = isTouchingClimbing ?
+            movementState = isTouchingClimbing ?
                                 MovementState.Climbing :
                                 isTouchingGround ?
                                     MovementState.Running :
@@ -240,16 +240,16 @@ public class Player : Entity
         }
         else if (Mathf.Abs(velocity.y) < SpeedThreshold && Mathf.Abs(velocity.y) < Mathf.Abs(velocity.x))
         {
-            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Running;
+            movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Running;
         }
         else
         {
-            _movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Jumping;
+            movementState = isTouchingClimbing ? MovementState.Climbing : MovementState.Jumping;
         }
 
-        Animator.SetBool(PlayerStateNames.Running, _movementState == MovementState.Running);
-        Animator.SetBool(PlayerStateNames.Jumping, _movementState == MovementState.Jumping);
-        Animator.SetBool(PlayerStateNames.Falling, _movementState == MovementState.Falling);
-        Animator.SetBool(PlayerStateNames.Climbing, _movementState == MovementState.Climbing);
+        Animator.SetBool(PlayerStateNames.Running, movementState == MovementState.Running);
+        Animator.SetBool(PlayerStateNames.Jumping, movementState == MovementState.Jumping);
+        Animator.SetBool(PlayerStateNames.Falling, movementState == MovementState.Falling);
+        Animator.SetBool(PlayerStateNames.Climbing, movementState == MovementState.Climbing);
     }
 }
