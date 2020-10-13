@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+     <Compile Include="Assets\Scripts\Animation\AnimationManager.cs" />
      <Compile Include="Assets\Scripts\Common\Direction.cs" />
      <Compile Include="Assets\Scripts\Common\LayerNames.cs" />
      <Compile Include="Assets\Scripts\Common\SceneAnimationLoader.cs" />
