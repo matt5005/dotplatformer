@@ -35,7 +35,7 @@ public class GameSession : MonoBehaviour
     private int PlayerLifes = 3;
 
     private int _playerScore = 0;
-    
+
     #region Public
 
     public IEnumerator ProcessPlayerInjury(float delay)
@@ -110,7 +110,11 @@ public class GameSession : MonoBehaviour
 
         if (!IsMusicMute)
         {
-            AudioSource.PlayClipAtPoint(MusicLoop, Camera.main.transform.position, 0.1f);
+            var audioSource = transform.GetComponent<AudioSource>();
+            audioSource.clip = MusicLoop;
+            audioSource.volume = 0.1f;
+            audioSource.loop = true;
+            audioSource.Play();
         }
     }
 

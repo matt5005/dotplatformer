@@ -13343,7 +13343,7 @@ PrefabInstance:
     - target: {fileID: 3193244441413680894, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.9599998
+      value: -2.96
       objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680895, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
@@ -13572,6 +13572,14 @@ PrefabInstance:
       propertyPath: MusicLoop
       value: 
       objectReference: {fileID: 8300000, guid: de1e96becf5ab534f8e51261e625e417, type: 3}
+    - target: {fileID: 1731774320, guid: 2c6542dbb73a3d8478fe1b6ba856c47a, type: 3}
+      propertyPath: AreSoundEffectsMute
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1731774320, guid: 2c6542dbb73a3d8478fe1b6ba856c47a, type: 3}
+      propertyPath: IsMusicMute
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
         type: 3}
       propertyPath: m_LocalPosition.x
