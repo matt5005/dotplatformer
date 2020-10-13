@@ -94,7 +94,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1518028843
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 3958775331381531713, guid: 03a1dce5052ed8147bd4a16d320692f1,
     type: 3}
@@ -158,9 +158,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 3.2
-  ClimbSpeed: 1.75
   JumpPower: 9.2
-  GravityOnLadderScale: 0.1
+  ClimbSpeedVertical: 1
+  ClimbSpeedHorizontal: 1
+  GravityOnLadderScale: 0.005
   DeathKickUp: 10
   WinJumpHeight: 5
   DeathDelay: 1

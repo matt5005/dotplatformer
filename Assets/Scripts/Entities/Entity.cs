@@ -9,15 +9,18 @@ public abstract class Entity : MonoBehaviour
     protected float RunSpeed = 3.2f;
 
     [SerializeField]
-    protected float ClimbSpeed = 0.2f;
-
-    [SerializeField]
     protected float JumpPower = 12f;
 
-    [Header("Physics interactions")]
-    [Range(0.01f, 1f)]
     [SerializeField]
-    protected float GravityOnLadderScale = 0.1f;
+    protected float ClimbSpeedVertical = 1f;
+
+    [SerializeField]
+    protected float ClimbSpeedHorizontal = 1f;
+
+    [Header("Physics interactions")]
+    [Range(0f, 1f)]
+    [SerializeField]
+    protected float GravityOnLadderScale = 0.005f;
 
     #endregion
 

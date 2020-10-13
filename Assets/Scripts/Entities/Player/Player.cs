@@ -81,6 +81,15 @@ public class Player : Entity
     public void OnFire()
     {
         _isFireTriggered = !_isFireTriggered;
+
+        if (!_isFireTriggered)
+        {
+            var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+            if (isTouchingClimbing)
+            {
+                Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, 0f);
+            }
+        }
     }
 
     #endregion
@@ -131,13 +140,24 @@ public class Player : Entity
 
     private void Run()
     {
-        var speed = _movementHorizontal * RunSpeed;
+        float speed;
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+
+        if (isTouchingClimbing)
+        {
+            speed = _movementHorizontal * ClimbSpeedHorizontal;
+        }
+        else
+        {
+            speed = _movementHorizontal * RunSpeed;
+        }
+
         Rigidbody.velocity = new Vector2(speed, Rigidbody.velocity.y);
     }
 
     private void Climb()
     {
-        Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, ClimbSpeed);
+        Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, ClimbSpeedVertical);
     }
 
     private void Jump()
