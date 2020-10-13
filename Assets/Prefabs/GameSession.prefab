@@ -131,6 +131,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b71606656d59dae4b8ef5f6828f1fed5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsMusicMute: 1
+  AreSoundEffectsMute: 1
   PlayerDeathSoundEffects:
   - {fileID: 8300000, guid: 930fa3c2a077b83439ebc5c3928fd382, type: 3}
   - {fileID: 8300000, guid: f71f522b2906c1842bf98e92ac76bf2c, type: 3}
@@ -152,11 +154,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: de1e96becf5ab534f8e51261e625e417, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

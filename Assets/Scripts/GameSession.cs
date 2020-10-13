@@ -19,9 +19,6 @@ public class GameSession : MonoBehaviour
     [SerializeField]
     private AudioClip[] PlayerLoseSoundEffects = null;
 
-    [SerializeField]
-    private AudioClip MusicLoop = null;
-
     [Header("HUB")]
     [SerializeField]
     private Text TextScore = null;
@@ -111,9 +108,7 @@ public class GameSession : MonoBehaviour
         if (!IsMusicMute)
         {
             var audioSource = transform.GetComponent<AudioSource>();
-            audioSource.clip = MusicLoop;
-            audioSource.volume = 0.1f;
-            audioSource.loop = true;
+            audioSource.volume = 0.075f;
             audioSource.Play();
         }
     }
