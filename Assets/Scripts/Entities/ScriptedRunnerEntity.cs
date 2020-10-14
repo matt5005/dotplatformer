@@ -15,7 +15,8 @@ public class ScriptedRunnerEntity : Entity
     private CapsuleCollider2D _playerCollider;
     private int _currentWaypointIndex = 0;
 
-    #region Override
+    #region Overrides
+
     protected override void Flip()
     {
         bool hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;

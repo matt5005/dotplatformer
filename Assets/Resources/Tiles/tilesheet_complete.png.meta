@@ -1729,7 +1729,7 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -24, y: 31}
+      - - {x: -29, y: 31}
         - {x: -31, y: 24}
         - {x: -31, y: -31}
         - {x: 31, y: -31}
@@ -1780,7 +1780,7 @@ TextureImporter:
         - {x: -31, y: -31}
         - {x: 31, y: -31}
         - {x: 31, y: 24}
-        - {x: 24, y: 31}
+        - {x: 28, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: e0a1827540f74a2f0800000000000000
@@ -1802,12 +1802,12 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -24, y: 31}
+      - - {x: -28, y: 31}
         - {x: -31, y: 24}
         - {x: -31, y: -31}
         - {x: 31, y: -31}
         - {x: 31, y: 24}
-        - {x: 24, y: 31}
+        - {x: 28, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: 475457b045c6c5420800000000000000
@@ -1829,7 +1829,7 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -25, y: 31}
+      - - {x: -28, y: 31}
         - {x: -31, y: 24}
         - {x: -31, y: -14}
         - {x: -7, y: -20}
@@ -1890,7 +1890,7 @@ TextureImporter:
         - {x: 8, y: -20}
         - {x: 31, y: -14}
         - {x: 31, y: 24}
-        - {x: 24, y: 31}
+        - {x: 28, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: a8e2513a83715c030800000000000000
@@ -1912,14 +1912,14 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -24, y: 31}
+      - - {x: -28, y: 31}
         - {x: -31, y: 24}
         - {x: -31, y: -14}
         - {x: -9, y: -20}
         - {x: 8, y: -20}
         - {x: 31, y: -14}
         - {x: 31, y: 24}
-        - {x: 24, y: 31}
+        - {x: 28, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: fcfe5e1a5df664300800000000000000
@@ -2393,7 +2393,7 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -24, y: 31}
+      - - {x: -29, y: 31}
         - {x: -31, y: 23}
         - {x: -31, y: 5}
         - {x: -16, y: 3}
@@ -2431,7 +2431,7 @@ TextureImporter:
         - {x: 16, y: 3}
         - {x: 31, y: 6}
         - {x: 31, y: 23}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: 06b3dd5cca0dd7a90800000000000000
@@ -2898,7 +2898,7 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -24, y: 31}
+      - - {x: -28, y: 31}
         - {x: -31, y: 23}
         - {x: -31, y: 6}
         - {x: -16, y: 2}
@@ -2930,7 +2930,7 @@ TextureImporter:
         - {x: 14, y: 1}
         - {x: 31, y: 6}
         - {x: 31, y: 24}
-        - {x: 23, y: 31}
+        - {x: 28, y: 31}
       tessellationDetail: 0
       bones: []
       spriteID: 63499702e050f4c60800000000000000
@@ -3296,7 +3296,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 23}
-        - {x: -24, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -3343,7 +3343,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 24, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 23}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -3369,8 +3369,8 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
-        - {x: 23, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -3401,7 +3401,7 @@ TextureImporter:
         - {x: -19, y: -20}
         - {x: -31, y: -14}
         - {x: -31, y: 23}
-        - {x: -24, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -14}
       tessellationDetail: 0
@@ -3462,7 +3462,7 @@ TextureImporter:
         - {x: -19, y: -20}
         - {x: -31, y: -14}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -14}
       tessellationDetail: 0
@@ -3493,8 +3493,8 @@ TextureImporter:
         - {x: -19, y: -21}
         - {x: -31, y: -14}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
-        - {x: 23, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -14}
       tessellationDetail: 0
@@ -4016,7 +4016,7 @@ TextureImporter:
         - {x: -25, y: 4}
         - {x: -31, y: 6}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -27, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -4047,7 +4047,7 @@ TextureImporter:
         - {x: -17, y: -30}
         - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 24, y: 31}
+        - {x: 28, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: 6}
       tessellationDetail: 0
@@ -4859,7 +4859,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -4910,7 +4910,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 28, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -4936,8 +4936,8 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
-        - {x: 24, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -4962,7 +4962,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -31, y: 23}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -14}
         - {x: 27, y: -11}
@@ -5033,7 +5033,7 @@ TextureImporter:
         - {x: -27, y: -17}
         - {x: -31, y: -15}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 23}
       tessellationDetail: 0
       bones: []
@@ -5064,8 +5064,8 @@ TextureImporter:
         - {x: -27, y: -17}
         - {x: -31, y: -15}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
-        - {x: 23, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -14}
       tessellationDetail: 0
@@ -5526,7 +5526,7 @@ TextureImporter:
         - {x: -25, y: -13}
         - {x: -31, y: -1}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -5552,7 +5552,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 23}
         - {x: 31, y: 3}
         - {x: 28, y: -9}
@@ -6041,7 +6041,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: 4}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -28, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -6067,7 +6067,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 28, y: 31}
         - {x: 31, y: 21}
         - {x: 31, y: 5}
       tessellationDetail: 0
@@ -6387,7 +6387,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -6434,7 +6434,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -6460,8 +6460,8 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 22}
-        - {x: -23, y: 31}
-        - {x: 23, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -6486,7 +6486,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -31, y: 22}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -14}
         - {x: 21, y: -17}
@@ -6548,7 +6548,7 @@ TextureImporter:
         - {x: -21, y: -17}
         - {x: -31, y: -15}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 22}
       tessellationDetail: 0
       bones: []
@@ -6576,8 +6576,8 @@ TextureImporter:
         - {x: -21, y: -17}
         - {x: -31, y: -15}
         - {x: -31, y: 21}
-        - {x: -23, y: 31}
-        - {x: 23, y: 31}
+        - {x: -29, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 21}
         - {x: 31, y: -15}
       tessellationDetail: 0
@@ -7060,7 +7060,7 @@ TextureImporter:
         - {x: -25, y: -12}
         - {x: -31, y: -1}
         - {x: -31, y: 21}
-        - {x: -23, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -7087,7 +7087,7 @@ TextureImporter:
       - - {x: -1, y: -29}
         - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 23, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 21}
         - {x: 31, y: 2}
         - {x: 27, y: -9}
@@ -7567,7 +7567,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: 4}
         - {x: -31, y: 20}
-        - {x: -22, y: 31}
+        - {x: -29, y: 31}
         - {x: 31, y: 31}
         - {x: 31, y: -31}
       tessellationDetail: 0
@@ -7593,7 +7593,7 @@ TextureImporter:
       physicsShape:
       - - {x: -31, y: -31}
         - {x: -31, y: 31}
-        - {x: 22, y: 31}
+        - {x: 29, y: 31}
         - {x: 31, y: 21}
         - {x: 31, y: 4}
       tessellationDetail: 0

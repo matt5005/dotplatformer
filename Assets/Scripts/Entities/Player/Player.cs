@@ -33,7 +33,6 @@ public class Player : Entity
     private float _initialGravityScale;
 
     private bool _isFireTriggered = false;
-    private bool _isJumpTriggered = false;
 
     #region Engine
 
@@ -80,31 +79,33 @@ public class Player : Entity
     {
         _isFireTriggered = !_isFireTriggered;
 
-        if (!_isFireTriggered)
+        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+        var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
+        
+        if (_isFireTriggered && !isTouchingClimbing)
         {
-            var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
-            if (isTouchingClimbing)
+            if (isTouchingGround)
             {
-                Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, 0f);
+                Jump();
             }
+        }
+        else if (isTouchingClimbing)
+        {
+            Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, 0f);
         }
     }
 
     #endregion
 
-    #region Entity overrides
+    #region Overrides
 
     protected override void Flip()
     {
-        bool playerHasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
-
-        if (playerHasHorizontalSpeed)
+        bool hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
+        if (hasHorizontalSpeed)
         {
-            bool isGoingLeft = Mathf.Sign(Rigidbody.velocity.x) < 0f;
-
-            transform.localScale = isGoingLeft ?
-                                    new Vector2(Mathf.Abs(transform.localScale.x) * -1, transform.localScale.y) :
-                                    new Vector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
+            var directionSign = Mathf.Sign(Rigidbody.velocity.x);
+            transform.localScale = new Vector2(Mathf.Abs(transform.localScale.x) * directionSign, transform.localScale.y);
         }
     }
 
@@ -112,8 +113,6 @@ public class Player : Entity
 
     protected override void Move()
     {
-        Run();
-
         if (_isFireTriggered)
         {
             var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
@@ -121,19 +120,9 @@ public class Player : Entity
             {
                 Climb();
             }
-            else
-            {
-                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
-                if (isTouchingGround)
-                {
-                    Jump();
-                }
-            }
         }
-        else
-        {
-            _isJumpTriggered = false;
-        }
+
+        Run();
     }
 
     private void Run()
@@ -160,11 +149,6 @@ public class Player : Entity
 
     private void Jump()
     {
-        if (_isJumpTriggered)
-        {
-            return;
-        }
-
         var gameSession = FindObjectOfType<GameSession>();
         var isMute = gameSession?.AreSoundEffectsMute ?? false;
 
@@ -175,7 +159,6 @@ public class Player : Entity
         }
 
         Rigidbody.velocity += new Vector2(0, JumpPower);
-        _isJumpTriggered = true;
     }
 
     #endregion

@@ -104,13 +104,18 @@ public class GameSession : MonoBehaviour
 
         TextLives.text = PlayerLifes.ToString();
         TextScore.text = _playerScore.ToString();
+    }
 
-        if (!IsMusicMute)
+    private void Start()
+    {
+        if (IsMusicMute)
         {
-            var audioSource = transform.GetComponent<AudioSource>();
-            audioSource.volume = 0.075f;
-            audioSource.Play();
+            return;
         }
+        
+        var audioSource = transform.GetComponent<AudioSource>();
+        audioSource.volume = 0.075f;
+        audioSource.Play();
     }
 
     private void ResetGameSession()
