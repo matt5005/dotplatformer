@@ -257,6 +257,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3401126415748766643, guid: 96974258fc1579a42befb57c21d977ab,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96974258fc1579a42befb57c21d977ab, type: 3}
 --- !u!4 &165247491 stripped
@@ -1048,6 +1053,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneAnimationLoader
       objectReference: {fileID: 0}
+    - target: {fileID: 7058862220599091579, guid: 2159e536a7195234b9c02e567d29e531,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7058862220599091580, guid: 2159e536a7195234b9c02e567d29e531,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1171,6 +1181,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 3401126415748766643, guid: 96974258fc1579a42befb57c21d977ab,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96974258fc1579a42befb57c21d977ab, type: 3}
@@ -1780,7 +1795,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -223569995
-  m_SortingLayer: 10
+  m_SortingLayer: 11
   m_SortingOrder: 1
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -17472,6 +17487,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3401126415748766643, guid: 96974258fc1579a42befb57c21d977ab,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96974258fc1579a42befb57c21d977ab, type: 3}
 --- !u!4 &933392609 stripped
@@ -17672,7 +17692,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1369764307
-  m_SortingLayer: 9
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -33685,7 +33705,7 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1138035375
-  m_SortingLayer: 8
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -33945,12 +33965,12 @@ PrefabInstance:
     - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.586563
+      value: -3.59935
       objectReference: {fileID: 0}
     - target: {fileID: 3193244440992370425, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.59688
+      value: 7.9157805
       objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680892, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
@@ -33960,12 +33980,12 @@ PrefabInstance:
     - target: {fileID: 3193244441413680894, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.6842804
+      value: -4.914528
       objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680894, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.6
+      value: 9.49
       objectReference: {fileID: 0}
     - target: {fileID: 3193244441413680895, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
@@ -34055,12 +34075,12 @@ PrefabInstance:
     - target: {fileID: 3193244442762965075, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.6842804
+      value: -4.914528
       objectReference: {fileID: 0}
     - target: {fileID: 3193244442762965075, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.6
+      value: 9.49
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 805f7c08a340fb44ba0f0060f44b2fe7, type: 3}
@@ -34105,12 +34125,12 @@ PrefabInstance:
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 75.5
+      value: 77.27
       objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: 10.09
       objectReference: {fileID: 0}
     - target: {fileID: 6155157712830976546, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
