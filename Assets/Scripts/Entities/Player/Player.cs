@@ -81,7 +81,7 @@ public class Player : Entity
 
         var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
         var isTouchingClimbing = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Climbing));
-        
+
         if (_isFireTriggered && !isTouchingClimbing)
         {
             if (isTouchingGround)
@@ -158,7 +158,7 @@ public class Player : Entity
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
         }
 
-        Rigidbody.velocity += new Vector2(0, JumpPower);
+        Rigidbody.velocity += new Vector2(0f, JumpPower);
     }
 
     #endregion
