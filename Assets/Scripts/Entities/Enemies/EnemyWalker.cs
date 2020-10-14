@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class EnemyWalker : Entity
 {
-    private BoxCollider2D _groundScannerCollider;
+    private Collider2D _groundScannerCollider;
+    private Collider2D _wallScannerCollider;
 
     #region Engine
 
@@ -12,6 +13,7 @@ public class EnemyWalker : Entity
     {
         Rigidbody = GetComponent<Rigidbody2D>();
         _groundScannerCollider = GetComponent<BoxCollider2D>();
+        _wallScannerCollider = GetComponent<CircleCollider2D>();
     }
 
     void Update()
@@ -26,21 +28,19 @@ public class EnemyWalker : Entity
 
     protected override void Flip()
     {
-        transform.localScale = new Vector2(-(Mathf.Sign(Rigidbody.velocity.x)), 1f);
+        transform.localScale = new Vector2(-(Mathf.Sign(transform.localScale.x)), 1f);
+        Rigidbody.velocity = new Vector2(0f, Rigidbody.velocity.y);
     }
 
     protected override void Move()
     {
-        var isMovingRight = IsMovingRight();
-        Rigidbody.velocity = new Vector2(isMovingRight ? RunSpeed : -RunSpeed, Rigidbody.velocity.y);
+        var directionSign = Mathf.Sign(transform.localScale.x);
+        var speed = directionSign * RunSpeed;
+
+        Rigidbody.velocity = new Vector2(speed, Rigidbody.velocity.y);
     }
 
     #endregion
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        Flip();
-    }
 
     private bool IsMovingRight()
     {
@@ -49,8 +49,12 @@ public class EnemyWalker : Entity
 
     private void AdjustDirection()
     {
-        var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
-        if (!isGroundInFront)
+        var isWallOrEnemyInFront =
+            _wallScannerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground, LayerNames.Enemy, LayerNames.Player));
+        var isGroundInFront =
+            _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
+
+        if (!isGroundInFront || isWallOrEnemyInFront)
         {
             Flip();
         }

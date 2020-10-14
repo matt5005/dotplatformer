@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 3.2
-  JumpPower: 9.2
+  JumpPower: 8.2
   ClimbSpeedVertical: 1
   ClimbSpeedHorizontal: 1
   GravityOnLadderScale: 0.005
