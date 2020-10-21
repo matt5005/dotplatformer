@@ -120,7 +120,7 @@ public class GameSession : MonoBehaviour
 
     private void ResetGameSession()
     {
-        SceneAnimationLoader.Instance.LoadAnimated(0);
+        SceneAnimationLoader.Instance.LoadAnimated(0, TransitionAnimationType.Crossfade);
         Destroy(gameObject);
     }
 
@@ -128,6 +128,6 @@ public class GameSession : MonoBehaviour
     {
         PlayerLifes--;
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneAnimationLoader.Instance.LoadAnimated(currentSceneIndex);
+        SceneAnimationLoader.Instance.LoadAnimated(currentSceneIndex, TransitionAnimationType.CircleWipe);
     }
 }

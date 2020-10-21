@@ -1,4 +1,6 @@
 public enum TransitionAnimationType
 {
-    Crossfade
+    Undefined,
+    Crossfade,
+    CircleWipe
 }

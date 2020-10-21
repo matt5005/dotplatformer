@@ -8,12 +8,12 @@ public class Menu : MonoBehaviour
 {
     public void StartFirstLevel()
     {
-        SceneAnimationLoader.Instance.LoadAnimated(1);
+        SceneAnimationLoader.Instance.LoadAnimated(1, TransitionAnimationType.Crossfade);
     }
 
     public void MainMenu()
     {
-        SceneAnimationLoader.Instance.LoadAnimated(0);
+        SceneAnimationLoader.Instance.LoadAnimated(0, TransitionAnimationType.Crossfade);
     }
 
     public void Options()

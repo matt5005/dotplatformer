@@ -9,7 +9,12 @@ public class SceneAnimationLoader : MonoBehaviour
     private Animator CrossfadeTransition = null;
 
     [SerializeField]
+    private Animator CircleWipeTransition = null;
+
+    [SerializeField]
     private float TransitionTime = 1f;
+
+    private Animator[] _animators = null;
 
     #region Singleton Instance
 
@@ -29,6 +34,15 @@ public class SceneAnimationLoader : MonoBehaviour
 
     #endregion
 
+    private void Start()
+    {
+        _animators = new Animator[]
+            {
+                CrossfadeTransition,
+                CircleWipeTransition
+            };
+    }
+
     #region Public
 
     public void Load(int sceneIndex)
@@ -36,7 +50,7 @@ public class SceneAnimationLoader : MonoBehaviour
         SceneManager.LoadScene(sceneIndex);
     }
 
-    public void LoadAnimated(int sceneIndex, TransitionAnimationType animationType = TransitionAnimationType.Crossfade)
+    public void LoadAnimated(int sceneIndex, TransitionAnimationType animationType = TransitionAnimationType.Undefined)
     {
         var animator = GetAnimator(animationType);
         StartCoroutine(LoadAnimatedScene(sceneIndex, animator));
@@ -49,9 +63,18 @@ public class SceneAnimationLoader : MonoBehaviour
         switch (animationType)
         {
             case TransitionAnimationType.Crossfade:
+                return CrossfadeTransition;
+            case TransitionAnimationType.CircleWipe:
+                return CircleWipeTransition;
             default:
                 {
-                    return CrossfadeTransition;
+                    if (_animators == null || _animators.Length == 0)
+                    {
+                        return CrossfadeTransition;
+                    }
+
+                    var fadeIndex = Random.Range(0, _animators.Length);
+                    return _animators[fadeIndex];
                 }
         }
     }

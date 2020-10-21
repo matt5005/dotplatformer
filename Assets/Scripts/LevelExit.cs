@@ -59,7 +59,7 @@ public class LevelExit : MonoBehaviour
         DisableSlowmotion();
 
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneAnimationLoader.Instance.LoadAnimated(++currentSceneIndex);
+        SceneAnimationLoader.Instance.LoadAnimated(++currentSceneIndex, TransitionAnimationType.CircleWipe);
     }
 
     private IEnumerator FreezePlayerAndWin()
