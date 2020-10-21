@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,12 +13,15 @@ public class SceneAnimationLoader : MonoBehaviour
     private Animator CircleWipeTransition = null;
 
     [SerializeField]
+    private Animator SwipeFromTopTransition = null;
+
+    [SerializeField]
     private Animator UveilSceneTransition = null;
 
     [SerializeField]
     private float TransitionTime = 1f;
 
-    private Animator[] _animators = null;
+    private Dictionary<TransitionAnimationType, Animator> _animators;
 
     #region Singleton Instance
 
@@ -39,15 +43,16 @@ public class SceneAnimationLoader : MonoBehaviour
 
     private void Start()
     {
-        _animators = new Animator[]
-            {
-                CrossfadeTransition,
-                CircleWipeTransition
-            };
+        _animators = new Dictionary<TransitionAnimationType, Animator>
+        {
+            { TransitionAnimationType.Crossfade, CrossfadeTransition },
+            { TransitionAnimationType.CircleWipe, CircleWipeTransition },
+            { TransitionAnimationType.SwipeFromTop, SwipeFromTopTransition },
+        };
 
         if (UveilSceneTransition == null)
         {
-            UnvailAnimatedScene(CircleWipeTransition);
+            UnvailAnimatedScene(GetAnimator());
         }
         else
         {
@@ -70,24 +75,12 @@ public class SceneAnimationLoader : MonoBehaviour
 
     #endregion
 
-    private Animator GetAnimator(TransitionAnimationType animationType)
+    private Animator GetAnimator(TransitionAnimationType animationType = TransitionAnimationType.Undefined)
     {
-        switch (animationType)
-        {
-            case TransitionAnimationType.Crossfade:
-                return CrossfadeTransition;
-            case TransitionAnimationType.CircleWipe:
-                return CircleWipeTransition;
-            default:
-                {
-                    if (_animators == null || _animators.Length == 0)
-                    {
-                        return CrossfadeTransition;
-                    }
-                    var fadeIndex = Random.Range(0, _animators.Length);
-                    return _animators[fadeIndex];
-                }
-        }
+        var animator = _animators.ContainsKey(animationType) ?
+                            _animators[animationType] :
+                            _animators.Values.FirstOrDefault(x => x != null);
+        return animator;
     }
 
     private IEnumerator LoadAnimatedScene(int sceneIndex, Animator animator)

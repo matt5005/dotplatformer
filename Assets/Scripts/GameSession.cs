@@ -128,6 +128,6 @@ public class GameSession : MonoBehaviour
     {
         PlayerLifes--;
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneAnimationLoader.Instance.LoadAnimated(currentSceneIndex, TransitionAnimationType.CircleWipe);
+        SceneAnimationLoader.Instance.LoadAnimated(currentSceneIndex, TransitionAnimationType.SwipeFromTop);
     }
 }

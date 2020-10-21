@@ -1369,6 +1369,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3416603615271989732, guid: 2159e536a7195234b9c02e567d29e531,
+        type: 3}
+      propertyPath: UveilSceneTransition
+      value: 
+      objectReference: {fileID: 1219507397}
     - target: {fileID: 7058862220599091579, guid: 2159e536a7195234b9c02e567d29e531,
         type: 3}
       propertyPath: m_Name
@@ -1436,6 +1441,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2159e536a7195234b9c02e567d29e531, type: 3}
+--- !u!95 &1219507397 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7058862219855782191, guid: 2159e536a7195234b9c02e567d29e531,
+    type: 3}
+  m_PrefabInstance: {fileID: 1219507396}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1241725912
 GameObject:
   m_ObjectHideFlags: 0
