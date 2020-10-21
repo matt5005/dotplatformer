@@ -12,6 +12,9 @@ public class SceneAnimationLoader : MonoBehaviour
     private Animator CircleWipeTransition = null;
 
     [SerializeField]
+    private Animator UveilSceneTransition = null;
+
+    [SerializeField]
     private float TransitionTime = 1f;
 
     private Animator[] _animators = null;
@@ -41,6 +44,15 @@ public class SceneAnimationLoader : MonoBehaviour
                 CrossfadeTransition,
                 CircleWipeTransition
             };
+
+        if (UveilSceneTransition == null)
+        {
+            UnvailAnimatedScene(CircleWipeTransition);
+        }
+        else
+        {
+            UnvailAnimatedScene(UveilSceneTransition);
+        }
     }
 
     #region Public
@@ -72,7 +84,6 @@ public class SceneAnimationLoader : MonoBehaviour
                     {
                         return CrossfadeTransition;
                     }
-
                     var fadeIndex = Random.Range(0, _animators.Length);
                     return _animators[fadeIndex];
                 }
@@ -81,8 +92,19 @@ public class SceneAnimationLoader : MonoBehaviour
 
     private IEnumerator LoadAnimatedScene(int sceneIndex, Animator animator)
     {
-        animator.SetTrigger("Start");
+        HideAnimatedScene(animator);
+
         yield return new WaitForSeconds(TransitionTime);
         SceneManager.LoadScene(sceneIndex);
+    }
+
+    private void HideAnimatedScene(Animator animator)
+    {
+        animator.SetTrigger("Start");
+    }
+
+    private void UnvailAnimatedScene(Animator animator)
+    {
+        animator.SetTrigger("End");
     }
 }

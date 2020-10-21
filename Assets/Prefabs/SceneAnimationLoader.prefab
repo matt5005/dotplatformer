@@ -359,7 +359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CrossfadeTransition: {fileID: 7058862219855782191}
   CircleWipeTransition: {fileID: 1200031632095153362}
-  TransitionTime: 1
+  TransitionTime: 2
 --- !u!1 &7058862221019262047
 GameObject:
   m_ObjectHideFlags: 0
@@ -443,7 +443,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7058862221019262047}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
