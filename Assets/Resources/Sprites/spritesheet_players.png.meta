@@ -227,6 +227,33 @@ TextureImporter:
   - first:
       213: -1147509737963862412
     second: playerRed_climb3.png
+  - first:
+      213: 2717368588955937086
+    second: playerGreen_climb1.png
+  - first:
+      213: 197154045685031878
+    second: playerGreen_climb2.png
+  - first:
+      213: 2603056205172201701
+    second: playerGreen_climb3.png
+  - first:
+      213: 109303107997441861
+    second: playerGrey_climb1.png
+  - first:
+      213: -6380092269278960469
+    second: playerGrey_climb2.png
+  - first:
+      213: 3632320659509244130
+    second: playerGrey_climb3.png
+  - first:
+      213: 5584799980099558952
+    second: playerBlue_climb1.png
+  - first:
+      213: -8796746779068045065
+    second: playerBlue_climb2.png
+  - first:
+      213: 807331066507481408
+    second: playerBlue_climb3.png
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -1870,6 +1897,195 @@ TextureImporter:
       bones: []
       spriteID: 476cc5c19f93310f0800000000000000
       internalID: -1147509737963862412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGreen_climb1.png
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 473
+        width: 64
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39e58c955806b520800000000000000
+      internalID: 2717368588955937086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGreen_climb2.png
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 434
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3661b5f8e6cb200800000000000000
+      internalID: 197154045685031878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGreen_climb3.png
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 393
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e85aa7b3d9ef1420800000000000000
+      internalID: 2603056205172201701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGrey_climb1.png
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 357
+        width: 64
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f980df892548100800000000000000
+      internalID: 109303107997441861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGrey_climb2.png
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 320
+        width: 44
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4696f52eb5577a0800000000000000
+      internalID: -6380092269278960469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerGrey_climb3.png
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 279
+        width: 49
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e07c5c1568986230800000000000000
+      internalID: 3632320659509244130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerBlue_climb1.png
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 356
+        width: 64
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e517b0ef1318d40800000000000000
+      internalID: 5584799980099558952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerBlue_climb2.png
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 313
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8669e596dabe580800000000000000
+      internalID: -8796746779068045065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerBlue_climb3.png
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 271
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041d05bd357343b00800000000000000
+      internalID: 807331066507481408
       vertices: []
       indices: 
       edges: []

@@ -79,4 +79,13 @@
 	<SubTexture name="playerRed_climb1.png"	x="321"	y="0"	width="64"	height="38" frameX="-0" frameY="-0" frameWidth="64" frameHeight="38"/>
 	<SubTexture name="playerRed_climb2.png"	x="325"	y="39"	width="56"	height="38" frameX="-0" frameY="-0" frameWidth="56" frameHeight="38"/>
 	<SubTexture name="playerRed_climb3.png"	x="325"	y="78"	width="56"	height="38" frameX="-0" frameY="-0" frameWidth="56" frameHeight="38"/>
+	<SubTexture name="playerGreen_climb1.png"	x="390"	y="0"	width="64"	height="39" frameX="-0" frameY="-0" frameWidth="64" frameHeight="39"/>
+	<SubTexture name="playerGreen_climb2.png"	x="401"	y="39"	width="40"	height="39" frameX="-0" frameY="-0" frameWidth="40" frameHeight="39"/>
+	<SubTexture name="playerGreen_climb3.png"	x="398"	y="79"	width="46"	height="40" frameX="-0" frameY="-0" frameWidth="46" frameHeight="40"/>
+	<SubTexture name="playerGrey_climb1.png"	x="390"	y="119"	width="64"	height="36" frameX="-0" frameY="-0" frameWidth="64" frameHeight="36"/>
+	<SubTexture name="playerGrey_climb2.png"	x="400"	y="156"	width="44"	height="36" frameX="-0" frameY="-0" frameWidth="44" frameHeight="36"/>
+	<SubTexture name="playerGrey_climb3.png"	x="409"	y="197"	width="49"	height="36" frameX="-0" frameY="-0" frameWidth="49" frameHeight="36"/>
+	<SubTexture name="playerBlue_climb1.png"	x="324"	y="118"	width="64"	height="38" frameX="-0" frameY="-0" frameWidth="64" frameHeight="38"/>
+	<SubTexture name="playerBlue_climb2.png"	x="327"	y="159"	width="46"	height="40" frameX="-0" frameY="-0" frameWidth="46" frameHeight="40"/>
+	<SubTexture name="playerBlue_climb3.png"	x="358"	y="201"	width="46"	height="40" frameX="-0" frameY="-0" frameWidth="46" frameHeight="40"/>
 </TextureAtlas>
