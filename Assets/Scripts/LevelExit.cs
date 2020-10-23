@@ -64,9 +64,13 @@ public class LevelExit : MonoBehaviour
 
     private IEnumerator FreezePlayerAndWin()
     {
-        yield return new WaitForSecondsRealtime(PlayerFreezeDelay);
+        if (Player == null)
+        {
+            throw new System.ArgumentNullException(nameof(Player));
+        }
 
-        Player?.Win();
+        yield return new WaitForSecondsRealtime(PlayerFreezeDelay);
+        Player.Win();
     }
 
     private void EnableSlowmotion()

@@ -36,7 +36,7 @@ public class Player : Entity
 
     #region Engine
 
-    private void Start()
+    protected void Initialize()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
@@ -51,7 +51,7 @@ public class Player : Entity
         _isFrozen = false;
     }
 
-    private void Update()
+    protected void MobilityUpdate()
     {
         if (!IsAlixe || _isFrozen)
         {

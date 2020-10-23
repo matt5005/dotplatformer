@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 153946519}
   - component: {fileID: 153946520}
   - component: {fileID: 240437651}
-  - component: {fileID: 4888888779516697617}
   - component: {fileID: 6155157712950188983}
   - component: {fileID: 4487545833972286157}
+  - component: {fileID: 6526153679204528571}
   m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
@@ -171,28 +171,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.12594223, y: 0.055876225}
   m_EdgeRadius: 0
---- !u!114 &4888888779516697617
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6155157712830976547}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2920efc9b2dc8b041892981fa32641b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RunSpeed: 3.2
-  JumpPower: 8.2
-  ClimbSpeedVertical: 1
-  ClimbSpeedHorizontal: 1
-  GravityOnLadderScale: 0.005
-  DeathKickUp: 10
-  WinJumpHeight: 5
-  DeathDelay: 1
-  JumpSoundEffects:
-  - {fileID: 8300000, guid: a0e8da418f6228d4faa0dfabd8e4a9d1, type: 3}
 --- !u!114 &6155157712950188983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,7 +199,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4888888779516697617}
+      - m_Target: {fileID: 0}
         m_MethodName: OnMove
         m_Mode: 0
         m_Arguments:
@@ -383,3 +361,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6526153679204528571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6155157712830976547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5417b5355e60b84aa8c63ae0f23c1f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RunSpeed: 3.2
+  JumpPower: 8.2
+  ClimbSpeedVertical: 1
+  ClimbSpeedHorizontal: 1
+  GravityOnLadderScale: 0.005
+  DeathKickUp: 5
+  WinJumpHeight: 5
+  DeathDelay: 1
+  JumpSoundEffects: []
+  Red: {fileID: 9100000, guid: 55918633614597f47b09a5cde376850a, type: 2}
+  Green: {fileID: 22100000, guid: b320465b3644c5f49b2bc083f73af877, type: 2}
+  Grey: {fileID: 22100000, guid: b38b983acb9223444bbedfd3a9f26d96, type: 2}
+  Blue: {fileID: 22100000, guid: 4d186e1566bbd1d4fa0bf20da6f387e9, type: 2}
