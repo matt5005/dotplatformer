@@ -8,14 +8,30 @@ public abstract class Entity : MonoBehaviour
     [SerializeField]
     protected float RunSpeed = 3.2f;
 
+    public float RunSpeedBoost = 0f;
+
+    public float RunSpeedTotal => (RunSpeed + RunSpeedBoost);
+
     [SerializeField]
     protected float JumpPower = 12f;
+
+    public float JumpPowerBoost = 0f;
+
+    public float JumpPowerBoostTotal => (JumpPower + JumpPowerBoost);
 
     [SerializeField]
     protected float ClimbSpeedVertical = 1f;
 
+    public float ClimbSpeedVerticalBoost = 0f;
+
+    public float ClimbSpeedVerticalTotal => (ClimbSpeedVertical + ClimbSpeedVerticalBoost);
+
     [SerializeField]
     protected float ClimbSpeedHorizontal = 1f;
+
+    public float ClimbSpeedHorizontalBoost = 0f;
+
+    public float ClimbSpeedHorizontalTotal => (ClimbSpeedHorizontal + ClimbSpeedHorizontalBoost);
 
     [Header("Physics interactions")]
     [Range(0f, 1f)]

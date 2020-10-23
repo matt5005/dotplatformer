@@ -5,7 +5,7 @@ using UnityEngine;
 public class PersistentTransmutant : MonoBehaviour, ITransmutant
 {
     [SerializeField]
-    private PlayerType TransformationTargetType;
+    private PlayerType TransformationTargetType = PlayerType.Red;
 
     public void Transform(IMutableEntity player)
     {

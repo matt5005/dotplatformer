@@ -5,10 +5,44 @@ using static UnityEngine.ParticleSystem;
 public class TransformationPickup : Pickup, ITransmutant
 {
     [SerializeField]
-    private PlayerType TransformationTargetType;
+    private PlayerType TransformationTargetType = PlayerType.Red;
 
     [SerializeField]
     private GameObject PickupVFX = null;
+
+    [Range(0.05f, 2f)]
+    [SerializeField]
+    private float PickupDecayVFX = 0.25f;
+
+    [Range(0.5f, 20f)]
+    [SerializeField]
+    private float PickupScaleVFX = 10f;
+
+    [SerializeField]
+    private GameObject DecorationVFX = null;
+
+    [Header("Sprites for skin types")]
+    [SerializeField]
+    private Sprite IntoRed;
+
+    [SerializeField]
+    private Sprite IntoGreen;
+
+    [SerializeField]
+    private Sprite IntoGrey;
+
+    [SerializeField]
+    private Sprite IntoBlue;
+
+    private void Start()
+    {
+        var system = DecorationVFX.GetComponent<ParticleSystem>();
+        var mainModule = system.main;
+        mainModule.startColor = GetColorByType(TransformationTargetType);
+
+        var spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.sprite = GetSpriteByType(TransformationTargetType);
+    }
 
     public void Transform(IMutableEntity player)
     {
@@ -31,23 +65,24 @@ public class TransformationPickup : Pickup, ITransmutant
             return;
         }
 
-        PickupVFX.transform.localScale = new Vector3(10, 10, 10);
+        PickupVFX.transform.localScale = new Vector3(PickupScaleVFX, PickupScaleVFX, PickupScaleVFX);
 
         var system = PickupVFX.GetComponent<ParticleSystem>();
         var mainModule = system.main;
-        mainModule.startColor = GetColorVFX();
+        mainModule.startColor = GetColorByType(TransformationTargetType);
 
         var renderer = PickupVFX.GetComponent<ParticleSystemRenderer>();
         renderer.sortingLayerName = "Foreground";
 
         var effect = Instantiate(PickupVFX, transform.position, Quaternion.identity);
-        Destroy(effect, .5f);
+        Destroy(effect, PickupDecayVFX);
     }
 
-    private MinMaxGradient GetColorVFX()
+    private MinMaxGradient GetColorByType(PlayerType type)
     {
-        Color latterColor = Color.black;
-        switch (TransformationTargetType)
+        Color latterColor;
+
+        switch (type)
         {
             case PlayerType.Red:
                 {
@@ -69,9 +104,28 @@ public class TransformationPickup : Pickup, ITransmutant
                     latterColor = Color.blue;
                     break;
                 }
+            default:
+                throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
         }
 
         var gradient = new MinMaxGradient(Color.white, latterColor);
         return gradient;
+    }
+
+    private Sprite GetSpriteByType(PlayerType type)
+    {
+        switch (type)
+        {
+            case PlayerType.Red:
+                return IntoRed;
+            case PlayerType.Green:
+                return IntoGreen;
+            case PlayerType.Grey:
+                return IntoGrey;
+            case PlayerType.Blue:
+                return IntoBlue;
+        }
+
+        throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
     }
 }

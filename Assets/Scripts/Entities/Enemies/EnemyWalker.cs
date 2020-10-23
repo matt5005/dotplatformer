@@ -36,7 +36,7 @@ public class EnemyWalker : Entity
     protected override void Move()
     {
         var directionSign = Mathf.Sign(transform.localScale.x);
-        var speed = directionSign * RunSpeed;
+        var speed = directionSign * RunSpeedTotal;
 
         Rigidbody.velocity = new Vector2(speed, Rigidbody.velocity.y);
     }

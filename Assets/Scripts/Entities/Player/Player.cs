@@ -20,6 +20,12 @@ public class Player : Entity
     [SerializeField]
     private AudioClip[] JumpSoundEffects = null;
 
+    public float GravityScale => (_initialGravityScale * GravityScaleModifier);
+    public float GravityScaleModifier = 1f;
+
+    private float _movementHorizontal;
+    private float _initialGravityScale;
+    private bool _isFireTriggered = false;
     private bool _isFrozen = false;
 
     #region Player Object Data
@@ -28,11 +34,6 @@ public class Player : Entity
     private BoxCollider2D _playerFeetCollider;
 
     #endregion
-
-    private float _movementHorizontal;
-    private float _initialGravityScale;
-
-    private bool _isFireTriggered = false;
 
     #region Engine
 
@@ -132,11 +133,11 @@ public class Player : Entity
 
         if (isTouchingClimbing)
         {
-            speed = _movementHorizontal * ClimbSpeedHorizontal;
+            speed = _movementHorizontal * ClimbSpeedHorizontalTotal;
         }
         else
         {
-            speed = _movementHorizontal * RunSpeed;
+            speed = _movementHorizontal * RunSpeedTotal;
         }
 
         Rigidbody.velocity = new Vector2(speed, Rigidbody.velocity.y);
@@ -144,7 +145,7 @@ public class Player : Entity
 
     private void Climb()
     {
-        Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, ClimbSpeedVertical);
+        Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, ClimbSpeedVerticalTotal);
     }
 
     private void Jump()
@@ -158,7 +159,7 @@ public class Player : Entity
             AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
         }
 
-        Rigidbody.velocity += new Vector2(0f, JumpPower);
+        Rigidbody.velocity += new Vector2(0f, JumpPowerBoostTotal);
     }
 
     #endregion
@@ -196,6 +197,6 @@ public class Player : Entity
 
         Rigidbody.gravityScale = isTouchingClimbing ?
                                             GravityOnLadderScale :
-                                            _initialGravityScale;
+                                            GravityScale;
     }
 }

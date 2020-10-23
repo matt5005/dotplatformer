@@ -90,12 +90,12 @@ public class ScriptedRunnerEntity : Entity, IMutableEntity
         }
 
         var directionSign = runDirection == Direction.Right ? 1 : -1;
-        Rigidbody.velocity = new Vector2(directionSign * RunSpeed, Rigidbody.velocity.y);
+        Rigidbody.velocity = new Vector2(directionSign * RunSpeedTotal, Rigidbody.velocity.y);
     }
 
     private void Jump()
     {
-        Rigidbody.velocity += new Vector2(0, JumpPower);
+        Rigidbody.velocity += new Vector2(0, JumpPowerBoostTotal);
     }
 
     private bool IsOnGround()

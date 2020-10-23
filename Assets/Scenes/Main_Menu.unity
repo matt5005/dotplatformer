@@ -520,9 +520,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 2.75
+  RunSpeedBoost: 0
   JumpPower: 9.75
+  JumpPowerBoost: 0
   ClimbSpeedVertical: 1
+  ClimbSpeedVerticalBoost: 0
   ClimbSpeedHorizontal: 1
+  ClimbSpeedHorizontalBoost: 0
   GravityOnLadderScale: 0.005
   Waypoints:
   - {fileID: 33909393}

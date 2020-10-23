@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class TransformingPlayer : Player, IMutableEntity
 {
+    [SerializeField]
+    private PlayerType InitialPlayerType = PlayerType.Red;
+
     [Header("Player skin animators")]
     [SerializeField]
     private RuntimeAnimatorController Red = null;
@@ -16,6 +19,8 @@ public class TransformingPlayer : Player, IMutableEntity
     private void Start()
     {
         base.Initialize();
+
+        Transform(InitialPlayerType);
     }
 
     private void Update()
@@ -44,13 +49,13 @@ public class TransformingPlayer : Player, IMutableEntity
         switch (type)
         {
             case PlayerType.Red:
-                return new PassiveAttributesModifiers(-.4f, -.2f, 0f, 1);
+                return new PassiveAttributesModifiers(-.4f, -.2f, 1f, 1, 0f);
             case PlayerType.Green:
-                return new PassiveAttributesModifiers(.3f, -.1f, .95f, 0);
+                return new PassiveAttributesModifiers(.3f, -.1f, .95f, 0, 0f);
             case PlayerType.Grey:
-                return new PassiveAttributesModifiers(.4f, .3f, 1f, -1);
+                return new PassiveAttributesModifiers(.4f, .3f, 1f, -1, .1f);
             case PlayerType.Blue:
-                return new PassiveAttributesModifiers(-.5f, -1f, 1f, 1);
+                return new PassiveAttributesModifiers(-.5f, -1f, 1f, 1, 0f);
         }
         throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
     }
@@ -59,5 +64,18 @@ public class TransformingPlayer : Player, IMutableEntity
     {
         var animator = GetComponent<Animator>();
         animator.runtimeAnimatorController = GetAnimatorController(type);
+
+        var modifiers = GetModifiers(type);
+        UpdateStats(modifiers);
+    }
+
+    private void UpdateStats(PassiveAttributesModifiers modifiers)
+    {
+        this.RunSpeedBoost = modifiers.Speed;
+        this.JumpPowerBoost = modifiers.JumpPower;
+        this.ClimbSpeedVerticalBoost = modifiers.ClimbSpeed;
+        this.GravityScaleModifier = modifiers.GravityScale;
+
+        //TODO: consider health modification
     }
 }
