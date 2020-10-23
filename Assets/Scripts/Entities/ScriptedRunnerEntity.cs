@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ScriptedRunnerEntity : Entity
+public class ScriptedRunnerEntity : Entity, IMutableEntity
 {
     private const string TagJump = "Jump";
     private const float WaypointDistanceTolerance = 0.1f;
@@ -103,4 +103,45 @@ public class ScriptedRunnerEntity : Entity
         var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Ground));
         return isTouchingGround;
     }
+
+    #region PLARYER hack - ugly and hacky but live with it!
+
+    [Header("Player skin animators")]
+    [SerializeField]
+    private RuntimeAnimatorController Red = null;
+    [SerializeField]
+    private RuntimeAnimatorController Green = null;
+    [SerializeField]
+    private RuntimeAnimatorController Grey = null;
+    [SerializeField]
+    private RuntimeAnimatorController Blue = null;
+
+    public RuntimeAnimatorController GetAnimatorController(PlayerType type)
+    {
+        switch (type)
+        {
+            case PlayerType.Red:
+                return Red;
+            case PlayerType.Green:
+                return Green;
+            case PlayerType.Grey:
+                return Grey;
+            case PlayerType.Blue:
+                return Blue;
+        }
+        throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
+    }
+
+    public PassiveAttributesModifiers GetModifiers(PlayerType type)
+    {
+        return null;
+    }
+
+    public void Transform(PlayerType type)
+    {
+        var animator = GetComponent<Animator>();
+        animator.runtimeAnimatorController = GetAnimatorController(type);
+    }
+
+    #endregion
 }

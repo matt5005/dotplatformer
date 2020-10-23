@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using static UnityEngine.ParticleSystem;
 
-public class TransformationPickup : Pickup
+public class TransformationPickup : Pickup, ITransmutant
 {
     [SerializeField]
     private PlayerType TransformationTargetType;
@@ -10,19 +10,18 @@ public class TransformationPickup : Pickup
     [SerializeField]
     private GameObject PickupVFX = null;
 
+    public void Transform(IMutableEntity player)
+    {
+        SpawnVFX();
+        player.Transform(TransformationTargetType);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         base.Pick();
 
-        var player = other.GetComponent<TransformingPlayer>();
+        var player = other.GetComponent<IMutableEntity>();
         Transform(player);
-    }
-
-    private void Transform(TransformingPlayer player)
-    {
-        SpawnVFX();
-
-        player.Transform(TransformationTargetType);
     }
 
     private void SpawnVFX()
