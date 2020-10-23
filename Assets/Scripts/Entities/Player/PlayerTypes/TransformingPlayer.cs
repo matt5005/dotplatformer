@@ -49,11 +49,11 @@ public class TransformingPlayer : Player, IMutableEntity
         switch (type)
         {
             case PlayerType.Red:
-                return new PassiveAttributesModifiers(-.4f, -.2f, 1f, 1, 0f);
+                return new PassiveAttributesModifiers(-.25f, -.1f, 1f, 1, 0f);
             case PlayerType.Green:
-                return new PassiveAttributesModifiers(.3f, -.1f, .95f, 0, 0f);
+                return new PassiveAttributesModifiers(.2f, -.8f, .9f, 0, 0f);
             case PlayerType.Grey:
-                return new PassiveAttributesModifiers(.4f, .3f, 1f, -1, .1f);
+                return new PassiveAttributesModifiers(.3f, .3f, 1f, -1, .1f);
             case PlayerType.Blue:
                 return new PassiveAttributesModifiers(-.5f, -1f, 1f, 1, 0f);
         }

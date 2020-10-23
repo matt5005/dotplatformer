@@ -23,16 +23,16 @@ public class TransformationPickup : Pickup, ITransmutant
 
     [Header("Sprites for skin types")]
     [SerializeField]
-    private Sprite IntoRed;
+    private Sprite IntoRed = null;
 
     [SerializeField]
-    private Sprite IntoGreen;
+    private Sprite IntoGreen = null;
 
     [SerializeField]
-    private Sprite IntoGrey;
+    private Sprite IntoGrey = null;
 
     [SerializeField]
-    private Sprite IntoBlue;
+    private Sprite IntoBlue = null;
 
     private void Start()
     {
