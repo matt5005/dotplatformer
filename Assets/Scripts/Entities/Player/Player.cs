@@ -76,7 +76,7 @@ public class Player : Entity
         _movementHorizontal = velocity.x;
     }
 
-    public void OnFire()
+    public void OnJump()
     {
         _isFireTriggered = !_isFireTriggered;
 
@@ -94,6 +94,11 @@ public class Player : Entity
         {
             Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, 0f);
         }
+    }
+
+    public void OnFire()
+    {
+        UseSkill();
     }
 
     #endregion
@@ -165,6 +170,11 @@ public class Player : Entity
     #endregion
 
     #endregion
+
+    protected void UseSkill()
+    {
+        //TODO: use skill, manage cooldown etc.
+    }
 
     internal void Win()
     {
