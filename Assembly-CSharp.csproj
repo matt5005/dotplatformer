@@ -62,9 +62,11 @@
      <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
      <Compile Include="Assets\Scripts\Pickups\TransformationPickup.cs" />
      <Compile Include="Assets\Scripts\ScenePersist.cs" />
+     <None Include="Assets\Resources\Sprites\Emotes\vector_style4.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_other.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_players.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_items.xml" />
+     <None Include="Assets\Resources\Sprites\Emotes\vector_style2.xml" />
      <None Include="Assets\Resources\Sprites\enemies.xml" />
      <None Include="Assets\Resources\Sprites\spritesheet_enemies.xml" />
     <Reference Include="UnityEngine">
