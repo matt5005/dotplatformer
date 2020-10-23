@@ -54,4 +54,10 @@ public class TransformingPlayer : Player, IMutableEntity
         }
         throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
     }
+
+    public void Transform(PlayerType type)
+    {
+        var animator = GetComponent<Animator>();
+        animator.runtimeAnimatorController = GetAnimatorController(type);
+    }
 }
