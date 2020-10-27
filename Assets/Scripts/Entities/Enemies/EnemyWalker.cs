@@ -19,6 +19,11 @@ public class EnemyWalker : Entity
 
     void Update()
     {
+        if (!IsAlixe)
+        {
+            return;
+        }
+        
         Move();
         AdjustDirection();
     }
@@ -60,4 +65,22 @@ public class EnemyWalker : Entity
             Flip();
         }
     }
+
+    #region Damage handling
+
+    protected override void Die()
+    {
+        IsAlixe = false;
+
+        //TODO: animate death
+    }
+
+    public override void GetDamage(float damage)
+    {
+        base.GetDamage(damage);
+
+        //TODO: animate damage dealt
+    }
+
+    #endregion
 }

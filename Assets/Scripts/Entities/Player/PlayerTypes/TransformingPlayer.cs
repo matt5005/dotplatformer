@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEditor.Animations;
 using UnityEngine;
 
@@ -16,16 +17,40 @@ public class TransformingPlayer : Player, IMutableEntity
     [SerializeField]
     private RuntimeAnimatorController Blue = null;
 
+    [Header("Skill")]
+    [Range(1f, 30f)]
+    private float SkillDistance = 5f;
+
+    private PlayerType _currentPlayerType;
+
+    #region Engine
+
     private void Start()
     {
         base.Initialize();
 
         Transform(InitialPlayerType);
+        _currentPlayerType = InitialPlayerType;
     }
 
     private void Update()
     {
         base.MobilityUpdate();
+    }
+
+    #endregion
+
+    #region Transform
+
+    public void Transform(PlayerType type)
+    {
+        _currentPlayerType = type;
+
+        var animator = GetComponent<Animator>();
+        animator.runtimeAnimatorController = GetAnimatorController(_currentPlayerType);
+
+        var modifiers = GetModifiers(_currentPlayerType);
+        UpdateStats(modifiers);
     }
 
     public RuntimeAnimatorController GetAnimatorController(PlayerType type)
@@ -49,24 +74,15 @@ public class TransformingPlayer : Player, IMutableEntity
         switch (type)
         {
             case PlayerType.Red:
-                return new PassiveAttributesModifiers(-.25f, -.1f, 1f, 1, 0f);
+                return new PassiveAttributesModifiers(-.25f, 0f, -.1f, 1f, 10f, 20f);
             case PlayerType.Green:
-                return new PassiveAttributesModifiers(.2f, -.8f, .9f, 0, 0f);
+                return new PassiveAttributesModifiers(.2f, 0f, -.8f, .9f, 0f, 0f);
             case PlayerType.Grey:
-                return new PassiveAttributesModifiers(.3f, .3f, 1f, -1, .1f);
+                return new PassiveAttributesModifiers(.3f, .1f, .3f, 1f, -20f, 0f);
             case PlayerType.Blue:
-                return new PassiveAttributesModifiers(-.5f, -1f, 1f, 1, 0f);
+                return new PassiveAttributesModifiers(-.5f, 0f, -1f, 1f, 20f, 10f);
         }
         throw new System.ArgumentException($"Unsupported player type: {nameof(type)}");
-    }
-
-    public void Transform(PlayerType type)
-    {
-        var animator = GetComponent<Animator>();
-        animator.runtimeAnimatorController = GetAnimatorController(type);
-
-        var modifiers = GetModifiers(type);
-        UpdateStats(modifiers);
     }
 
     private void UpdateStats(PassiveAttributesModifiers modifiers)
@@ -75,12 +91,73 @@ public class TransformingPlayer : Player, IMutableEntity
         this.JumpPowerBoost = modifiers.JumpPower;
         this.ClimbSpeedVerticalBoost = modifiers.ClimbSpeed;
         this.GravityScaleModifier = modifiers.GravityScale;
+        this.DurabilityBoost += modifiers.Durability;
+        this.StrengthBoost += modifiers.Strength;
 
         //TODO: consider health modification
     }
 
+    #endregion
+
+    #region Skill
+
     protected override void UseSkill()
     {
-        throw new System.NotImplementedException();
+        switch (_currentPlayerType)
+        {
+            case PlayerType.Red:
+                {
+                    //TODO: Attack
+                    break;
+                }
+            case PlayerType.Green:
+                {
+                    //TODO: Invisible
+                    break;
+                }
+            case PlayerType.Grey:
+                {
+                    //TODO: Teleport
+                    break;
+                }
+            case PlayerType.Blue:
+                {
+                    //TODO: Freeze
+                    break;
+                }
+            default:
+                break;
+        }
     }
+
+    private void Attack()
+    {
+        var enemyLayerIndex = LayerMask.GetMask("Enemy");
+        var enemiesInRange = FindObjectsOfType<GameObject>()
+            .Where(x => x.layer == enemyLayerIndex && Vector2.Distance(gameObject.transform.position, x.transform.position) <= SkillDistance)
+            .ToList();
+        foreach (var enemy in enemiesInRange)
+        {
+            enemy.GetComponent<Entity>()?.GetDamage(this.TotalStrength);
+        }
+
+        //TODO: animate fire attack
+    }
+
+    private void Freeze()
+    {
+
+    }
+
+    private void MakeInvisible()
+    {
+
+    }
+
+    private void StartTeleport()
+    {
+
+    }
+
+    #endregion
 }

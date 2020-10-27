@@ -62,8 +62,9 @@ public abstract class Player : Entity
         AdjustGravity();
         Move();
         Flip();
+        CollisionWithEnemyHandler();
+
         AnimationManager.AnimatePlayerCharacter(Animator, Rigidbody, _playerCollider, _playerFeetCollider);
-        Die();
     }
 
     #endregion
@@ -180,7 +181,18 @@ public abstract class Player : Entity
         Animator.SetTrigger("Winning");
     }
 
-    private void Die()
+    private void CollisionWithEnemyHandler()
+    {
+        var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy, LayerNames.Hazards));
+        if (!isCollidingWithEnemy)
+        {
+            return;
+        }
+
+        Die();
+    }
+
+    protected override void Die()
     {
         var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(LayerNames.Enemy, LayerNames.Hazards));
         if (isCollidingWithEnemy)

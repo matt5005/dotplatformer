@@ -38,6 +38,18 @@ public abstract class Entity : MonoBehaviour
     [SerializeField]
     protected float GravityOnLadderScale = 0.005f;
 
+    [Header("Fighting attributes")]
+    [SerializeField]
+    protected float Durability = 100f;
+    protected float DurabilityBoost = 0f;
+    protected float DamageSustained = 0f;
+    protected float TotalDurability => Durability + DurabilityBoost - DamageSustained;
+
+    [SerializeField]
+    protected float Strength = 80f;
+    protected float StrengthBoost = 0f;
+    protected float TotalStrength => Strength + StrengthBoost;
+
     #endregion
 
     protected Animator Animator;
@@ -48,4 +60,15 @@ public abstract class Entity : MonoBehaviour
     protected abstract void Flip();
 
     protected abstract void Move();
+
+    protected abstract void Die();
+
+    public virtual void GetDamage(float damage)
+    {
+        DamageSustained += damage;
+        if (TotalDurability <= 0)
+        {
+            Die();
+        }
+    }
 }

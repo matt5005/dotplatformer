@@ -143,5 +143,10 @@ public class ScriptedRunnerEntity : Entity, IMutableEntity
         animator.runtimeAnimatorController = GetAnimatorController(type);
     }
 
+    protected override void Die()
+    {
+        //The runner never dies
+    }
+
     #endregion
 }
