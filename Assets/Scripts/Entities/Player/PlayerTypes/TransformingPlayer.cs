@@ -18,8 +18,11 @@ public class TransformingPlayer : Player, IMutableEntity
     private RuntimeAnimatorController Blue = null;
 
     [Header("Skill")]
-    [Range(1f, 30f)]
-    private float SkillDistance = 5f;
+    [Range(0.5f, 3f)]
+    [SerializeField]
+    private float SkillDistance = 1f;
+    [SerializeField]
+    private GameObject FireAttackEffect = null;
 
     private PlayerType _currentPlayerType;
 
@@ -107,7 +110,7 @@ public class TransformingPlayer : Player, IMutableEntity
         {
             case PlayerType.Red:
                 {
-                    //TODO: Attack
+                    Attack();
                     break;
                 }
             case PlayerType.Green:
@@ -141,7 +144,8 @@ public class TransformingPlayer : Player, IMutableEntity
             enemy.GetComponent<Entity>()?.GetDamage(this.TotalStrength);
         }
 
-        //TODO: animate fire attack
+        var vfx = Instantiate(FireAttackEffect, gameObject.transform.position, FireAttackEffect.transform.rotation);
+        Destroy(vfx, 2f);
     }
 
     private void Freeze()

@@ -374,15 +374,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RunSpeed: 3.2
+  RunSpeedBoost: 0
   JumpPower: 8.2
+  JumpPowerBoost: 0
   ClimbSpeedVertical: 1
+  ClimbSpeedVerticalBoost: 0
   ClimbSpeedHorizontal: 1
+  ClimbSpeedHorizontalBoost: 0
   GravityOnLadderScale: 0.005
+  Durability: 100
+  Strength: 80
   DeathKickUp: 5
   WinJumpHeight: 5
   DeathDelay: 1
   JumpSoundEffects: []
+  GravityScaleModifier: 1
+  InitialPlayerType: 0
   Red: {fileID: 9100000, guid: 55918633614597f47b09a5cde376850a, type: 2}
   Green: {fileID: 22100000, guid: b320465b3644c5f49b2bc083f73af877, type: 2}
   Grey: {fileID: 22100000, guid: b38b983acb9223444bbedfd3a9f26d96, type: 2}
   Blue: {fileID: 22100000, guid: 4d186e1566bbd1d4fa0bf20da6f387e9, type: 2}
+  SkillDistance: 1
+  FireAttackEffect: {fileID: 1372040286346358, guid: 2538d2b36db44b943b6a3746a4604c38,
+    type: 3}
