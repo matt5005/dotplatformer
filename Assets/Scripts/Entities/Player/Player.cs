@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : Entity
+public abstract class Player : Entity
 {
     [Header("Animation parameters")]
     [Range(1f, 20f)]
@@ -171,10 +171,7 @@ public class Player : Entity
 
     #endregion
 
-    protected void UseSkill()
-    {
-        //TODO: use skill, manage cooldown etc.
-    }
+    protected abstract void UseSkill();
 
     internal void Win()
     {

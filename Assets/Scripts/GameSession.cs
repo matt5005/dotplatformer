@@ -114,7 +114,7 @@ public class GameSession : MonoBehaviour
         }
 
         var audioSource = transform.GetComponent<AudioSource>();
-        audioSource.volume = 0.075f;
+        audioSource.volume = 0.15f;
         audioSource.Play();
     }
 

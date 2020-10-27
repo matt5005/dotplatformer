@@ -78,4 +78,9 @@ public class TransformingPlayer : Player, IMutableEntity
 
         //TODO: consider health modification
     }
+
+    protected override void UseSkill()
+    {
+        throw new System.NotImplementedException();
+    }
 }
