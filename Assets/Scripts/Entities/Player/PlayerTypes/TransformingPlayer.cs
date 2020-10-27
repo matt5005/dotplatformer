@@ -54,6 +54,8 @@ public class TransformingPlayer : Player, IMutableEntity
 
         var modifiers = GetModifiers(_currentPlayerType);
         UpdateStats(modifiers);
+
+        Debug.Log($"Player transformed into: {_currentPlayerType.ToString()}. S:{TotalStrength}, D:{TotalDurability}");
     }
 
     public RuntimeAnimatorController GetAnimatorController(PlayerType type)
@@ -136,8 +138,8 @@ public class TransformingPlayer : Player, IMutableEntity
     private void Attack()
     {
         var enemyLayerIndex = LayerMask.GetMask("Enemy");
-        var enemiesInRange = FindObjectsOfType<GameObject>()
-            .Where(x => x.layer == enemyLayerIndex && Vector2.Distance(gameObject.transform.position, x.transform.position) <= SkillDistance)
+        var enemiesInRange = FindObjectsOfType<EnemyWalker>()
+            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SkillDistance)
             .ToList();
         foreach (var enemy in enemiesInRange)
         {
