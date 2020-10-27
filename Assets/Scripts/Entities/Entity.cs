@@ -4,6 +4,10 @@ public abstract class Entity : MonoBehaviour
 {
     #region Serialized
 
+    [Range(1f, 20f)]
+    [SerializeField]
+    protected float DeathKickUp = 5f;
+
     [Header("Movement attributes")]
     [SerializeField]
     protected float RunSpeed = 3.2f;

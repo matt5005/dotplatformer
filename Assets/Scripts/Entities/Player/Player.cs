@@ -4,10 +4,6 @@ using UnityEngine.InputSystem;
 public abstract class Player : Entity
 {
     [Header("Animation parameters")]
-    [Range(1f, 20f)]
-    [SerializeField]
-    private float DeathKickUp = 5f;
-
     [Range(1f, 10f)]
     [SerializeField]
     private float WinJumpHeight = 5f;

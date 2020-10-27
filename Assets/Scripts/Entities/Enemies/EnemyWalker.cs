@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class EnemyWalker : Entity
 {
@@ -13,6 +14,8 @@ public class EnemyWalker : Entity
     void Start()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
+        Animator = GetComponent<Animator>();
+
         _groundScannerCollider = GetComponent<BoxCollider2D>();
         _wallScannerCollider = GetComponent<CircleCollider2D>();
     }
@@ -23,7 +26,7 @@ public class EnemyWalker : Entity
         {
             return;
         }
-        
+
         Move();
         AdjustDirection();
     }
@@ -71,15 +74,24 @@ public class EnemyWalker : Entity
     protected override void Die()
     {
         IsAlixe = false;
+        Animator.SetTrigger("Dying");
+        this.gameObject.layer = 0;
 
-        //TODO: animate death
+        Rigidbody.velocity = new Vector2(0f, DeathKickUp);
+
+        var randomDeathRotation = Random.Range(-90f, 90f);
+        Rigidbody.SetRotation(randomDeathRotation);
+
+        Destroy(gameObject, 3f);
     }
 
     public override void GetDamage(float damage)
     {
         base.GetDamage(damage);
-
-        //TODO: animate damage dealt
+        if (IsAlixe)
+        {
+            Rigidbody.velocity = new Vector2(0f, 3f);
+        }
     }
 
     #endregion
