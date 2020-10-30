@@ -146,6 +146,7 @@ public class TransformingPlayer : Player, IMutableEntity
             enemy.GetComponent<Entity>()?.GetDamage(this.TotalStrength);
         }
 
+        Animator.SetTrigger("Cast");
         var vfx = Instantiate(FireAttackEffect, gameObject.transform.position, FireAttackEffect.transform.rotation);
         Destroy(vfx, 2f);
     }
