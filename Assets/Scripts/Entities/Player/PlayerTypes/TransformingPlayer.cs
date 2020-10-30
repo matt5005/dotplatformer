@@ -23,6 +23,8 @@ public class TransformingPlayer : Player, IMutableEntity
     private float SkillDistance = 1f;
     [SerializeField]
     private GameObject FireAttackEffect = null;
+    [SerializeField]
+    private GameObject FrostAttackEffect = null;
 
     private PlayerType _currentPlayerType;
 

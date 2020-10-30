@@ -373,6 +373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5417b5355e60b84aa8c63ae0f23c1f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DeathKickUp: 5
   RunSpeed: 3.2
   RunSpeedBoost: 0
   JumpPower: 8.2
@@ -384,7 +385,6 @@ MonoBehaviour:
   GravityOnLadderScale: 0.005
   Durability: 100
   Strength: 80
-  DeathKickUp: 5
   WinJumpHeight: 5
   DeathDelay: 1
   JumpSoundEffects: []
@@ -396,4 +396,6 @@ MonoBehaviour:
   Blue: {fileID: 22100000, guid: 4d186e1566bbd1d4fa0bf20da6f387e9, type: 2}
   SkillDistance: 1
   FireAttackEffect: {fileID: 1372040286346358, guid: 2538d2b36db44b943b6a3746a4604c38,
+    type: 3}
+  FrostAttackEffect: {fileID: 1985655064596568, guid: 68e87e9b7d69bbb44bfec3770f955ac7,
     type: 3}
