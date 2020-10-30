@@ -399,3 +399,7 @@ MonoBehaviour:
     type: 3}
   FrostAttackEffect: {fileID: 1985655064596568, guid: 68e87e9b7d69bbb44bfec3770f955ac7,
     type: 3}
+  SpeedBoostModifier: 10
+  ThunderBoostEffect: {fileID: 1058325498707994, guid: 37399fc6a5b63e743ae70e7856228cbf,
+    type: 3}
+  ThunderBoostEffectTime: 0.25

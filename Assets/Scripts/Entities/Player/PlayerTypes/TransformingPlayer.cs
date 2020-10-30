@@ -1,20 +1,25 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
-using UnityEditor.Animations;
 using UnityEngine;
 
 public class TransformingPlayer : Player, IMutableEntity
 {
+    private PlayerType _currentPlayerType;
+
     [SerializeField]
     private PlayerType InitialPlayerType = PlayerType.Red;
 
     [Header("Player skin animators")]
     [SerializeField]
     private RuntimeAnimatorController Red = null;
+
     [SerializeField]
     private RuntimeAnimatorController Green = null;
+
     [SerializeField]
     private RuntimeAnimatorController Grey = null;
+
     [SerializeField]
     private RuntimeAnimatorController Blue = null;
 
@@ -22,12 +27,25 @@ public class TransformingPlayer : Player, IMutableEntity
     [Range(0.5f, 3f)]
     [SerializeField]
     private float SkillDistance = 1f;
+
     [SerializeField]
     private GameObject FireAttackEffect = null;
+
     [SerializeField]
     private GameObject FrostAttackEffect = null;
 
-    private PlayerType _currentPlayerType;
+    [SerializeField]
+    private float SpeedBoostModifier = 30f;
+
+    [SerializeField]
+    private GameObject ThunderBoostEffect = null;
+
+    [SerializeField]
+    private float ThunderBoostEffectTime = 0.5f;
+
+    private readonly Stopwatch _zapStopwatch = new Stopwatch();
+
+    private float ZapTimeInMilliseconds => ThunderBoostEffectTime * 1000f;
 
     #region Engine
 
@@ -42,9 +60,10 @@ public class TransformingPlayer : Player, IMutableEntity
     private void Update()
     {
         base.MobilityUpdate();
+        UpdateZapping();
     }
 
-    #endregion
+    #endregion Engine
 
     #region Transform
 
@@ -58,7 +77,7 @@ public class TransformingPlayer : Player, IMutableEntity
         var modifiers = GetModifiers(_currentPlayerType);
         UpdateStats(modifiers);
 
-        Debug.Log($"Player transformed into: {_currentPlayerType.ToString()}. S:{TotalStrength}, D:{TotalDurability}");
+        UnityEngine.Debug.Log($"Player transformed into: {_currentPlayerType.ToString()}. S:{TotalStrength}, D:{TotalDurability}");
     }
 
     public RuntimeAnimatorController GetAnimatorController(PlayerType type)
@@ -67,10 +86,13 @@ public class TransformingPlayer : Player, IMutableEntity
         {
             case PlayerType.Red:
                 return Red;
+
             case PlayerType.Green:
                 return Green;
+
             case PlayerType.Grey:
                 return Grey;
+
             case PlayerType.Blue:
                 return Blue;
         }
@@ -83,10 +105,13 @@ public class TransformingPlayer : Player, IMutableEntity
         {
             case PlayerType.Red:
                 return new PassiveAttributesModifiers(-.25f, 0f, -.1f, 1f, 10f, 20f);
+
             case PlayerType.Green:
                 return new PassiveAttributesModifiers(.2f, 0f, -.8f, .9f, 0f, 0f);
+
             case PlayerType.Grey:
                 return new PassiveAttributesModifiers(.3f, .1f, .3f, 1f, -20f, 0f);
+
             case PlayerType.Blue:
                 return new PassiveAttributesModifiers(-.5f, 0f, -1f, 1f, 20f, 10f);
         }
@@ -105,7 +130,7 @@ public class TransformingPlayer : Player, IMutableEntity
         //TODO: consider health modification
     }
 
-    #endregion
+    #endregion Transform
 
     #region Skill
 
@@ -125,7 +150,7 @@ public class TransformingPlayer : Player, IMutableEntity
                 }
             case PlayerType.Grey:
                 {
-                    //TODO: Zap into direction of movement
+                    Zap();
                     break;
                 }
             case PlayerType.Blue:
@@ -162,15 +187,38 @@ public class TransformingPlayer : Player, IMutableEntity
 
     private void MakeInvisible()
     {
-
     }
 
-    private void StartTeleport()
+    private void Zap()
     {
-
+        Rigidbody.velocity = new Vector2(Mathf.Sign(Rigidbody.velocity.x), Mathf.Sign(Rigidbody.velocity.y)) * SpeedBoostModifier;
+        _zapStopwatch.Start();
     }
 
-    #endregion
+    private void SpawnZap(float scale = 0.35f)
+    {
+        var vfx = Instantiate(ThunderBoostEffect, gameObject.transform.position, FrostAttackEffect.transform.rotation);
+        vfx.transform.localScale = new Vector3(scale, scale, scale);
+        Destroy(vfx, 2f);
+    }
+
+    private void UpdateZapping()
+    {
+        if (!_zapStopwatch.IsRunning)
+        {
+            return;
+        }
+
+        if (_zapStopwatch.ElapsedMilliseconds > ZapTimeInMilliseconds)
+        {
+            _zapStopwatch.Stop();
+            _zapStopwatch.Reset();
+        }
+
+        SpawnZap();
+    }
+
+    #endregion Skill
 
     private List<EnemyWalker> GetEnemiesInRange(float range)
     {
