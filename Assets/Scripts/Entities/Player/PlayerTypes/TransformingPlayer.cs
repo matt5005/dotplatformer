@@ -125,7 +125,7 @@ public class TransformingPlayer : Player, IMutableEntity
                 }
             case PlayerType.Grey:
                 {
-                    //TODO: Teleport
+                    //TODO: Zap into direction of movement
                     break;
                 }
             case PlayerType.Blue:
