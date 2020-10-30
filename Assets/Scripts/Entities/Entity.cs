@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class Entity : MonoBehaviour
@@ -61,11 +63,22 @@ public abstract class Entity : MonoBehaviour
 
     protected bool IsAlixe = true;
 
+    protected List<IEffect> Effects = new List<IEffect>();
+
     protected abstract void Flip();
 
     protected abstract void Move();
 
     protected abstract void Die();
+
+    protected void UpdateEffects()
+    {
+        Effects.Where(e => !e.IsValid())
+            .ToList()
+            .ForEach(x => x.CleanUp(this));
+
+        Effects.RemoveAll(e => !e.IsValid());
+    }
 
     public virtual void GetDamage(float damage)
     {
@@ -74,5 +87,12 @@ public abstract class Entity : MonoBehaviour
         {
             Die();
         }
+    }
+
+    public void ApplyEffect(IEffect effect)
+    {
+        Effects.Add(effect);
+        effect.Affect(this);
+        effect.Decorate(this);
     }
 }

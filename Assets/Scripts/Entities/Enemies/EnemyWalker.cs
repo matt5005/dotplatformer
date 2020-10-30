@@ -11,7 +11,7 @@ public class EnemyWalker : Entity
 
     #region Engine
 
-    void Start()
+    private void Start()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
@@ -20,7 +20,7 @@ public class EnemyWalker : Entity
         _wallScannerCollider = GetComponent<CircleCollider2D>();
     }
 
-    void Update()
+    private void Update()
     {
         if (!IsAlixe)
         {
@@ -29,6 +29,7 @@ public class EnemyWalker : Entity
 
         Move();
         AdjustDirection();
+        UpdateEffects();
     }
 
     #endregion

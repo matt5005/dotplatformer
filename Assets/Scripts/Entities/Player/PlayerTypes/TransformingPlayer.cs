@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -129,23 +130,17 @@ public class TransformingPlayer : Player, IMutableEntity
                 }
             case PlayerType.Blue:
                 {
-                    //TODO: Freeze
+                    Freeze();
                     break;
                 }
-            default:
-                break;
         }
     }
 
     private void Attack()
     {
-        var enemyLayerIndex = LayerMask.GetMask("Enemy");
-        var enemiesInRange = FindObjectsOfType<EnemyWalker>()
-            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SkillDistance)
-            .ToList();
-        foreach (var enemy in enemiesInRange)
+        foreach (var enemy in GetEnemiesInRange(SkillDistance))
         {
-            enemy.GetComponent<Entity>()?.GetDamage(this.TotalStrength);
+            enemy.GetComponent<Entity>()?.GetDamage(TotalStrength);
         }
 
         Animator.SetTrigger("Cast");
@@ -155,7 +150,14 @@ public class TransformingPlayer : Player, IMutableEntity
 
     private void Freeze()
     {
+        foreach (var enemy in GetEnemiesInRange(SkillDistance))
+        {
+            enemy.GetComponent<Entity>()?.ApplyEffect(new FrostEffect());
+        }
 
+        Animator.SetTrigger("Cast");
+        var vfx = Instantiate(FrostAttackEffect, gameObject.transform.position, FrostAttackEffect.transform.rotation);
+        Destroy(vfx, 2f);
     }
 
     private void MakeInvisible()
@@ -169,4 +171,11 @@ public class TransformingPlayer : Player, IMutableEntity
     }
 
     #endregion
+
+    private List<EnemyWalker> GetEnemiesInRange(float range)
+    {
+        return FindObjectsOfType<EnemyWalker>()
+            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= range)
+            .ToList();
+    }
 }

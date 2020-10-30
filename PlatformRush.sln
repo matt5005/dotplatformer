@@ -1,7 +1,9 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{D2B719C8-024A-0798-E6E7-A583B8356214}"
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30517.126
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{C819B7D2-4A02-9807-E6E7-A583B8356214}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.2D.Tilemap.Extras", "Unity.2D.Tilemap.Extras.csproj", "{36DBBC32-4F6C-8415-FABE-2337690EF34E}"
 EndProject
@@ -17,10 +19,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{D2B719C8-024A-0798-E6E7-A583B8356214}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D2B719C8-024A-0798-E6E7-A583B8356214}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D2B719C8-024A-0798-E6E7-A583B8356214}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D2B719C8-024A-0798-E6E7-A583B8356214}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C819B7D2-4A02-9807-E6E7-A583B8356214}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C819B7D2-4A02-9807-E6E7-A583B8356214}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C819B7D2-4A02-9807-E6E7-A583B8356214}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C819B7D2-4A02-9807-E6E7-A583B8356214}.Release|Any CPU.Build.0 = Release|Any CPU
 		{36DBBC32-4F6C-8415-FABE-2337690EF34E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{36DBBC32-4F6C-8415-FABE-2337690EF34E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{36DBBC32-4F6C-8415-FABE-2337690EF34E}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -40,5 +42,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {164BDA99-820B-48AE-B58D-5F9B7F1C7905}
 	EndGlobalSection
 EndGlobal
