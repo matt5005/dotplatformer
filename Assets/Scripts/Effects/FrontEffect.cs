@@ -3,28 +3,28 @@ using UnityEngine;
 
 public class FrostEffect : IEffect
 {
-    private const float SpeedDecrease = 2f;
     private const float EffectDurationInMilliseconds = 5000f;
 
     private readonly Stopwatch _stopWatch = new Stopwatch();
-
     private readonly Color _effectHue;
     private readonly Color _initialHue = Color.white;
+    private readonly float _speedDecrease;
 
-    public FrostEffect()
+    public FrostEffect(float speedDecrease = 1.2f)
     {
         _effectHue = new Color(0.7f, 0.83f, 1f);
+        _speedDecrease = speedDecrease;
     }
 
     public void Affect(Entity entity)
     {
-        entity.RunSpeedBoost -= SpeedDecrease;
+        entity.RunSpeedBoost -= _speedDecrease;
         _stopWatch.Start();
     }
 
     public void CleanUp(Entity entity)
     {
-        entity.RunSpeedBoost += SpeedDecrease;
+        entity.RunSpeedBoost += _speedDecrease;
         _stopWatch.Stop();
 
         var renderer = entity.GetComponent<SpriteRenderer>();
