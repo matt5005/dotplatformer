@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -41,11 +42,21 @@ public class TransformingPlayer : Player, IMutableEntity
     private GameObject ThunderBoostEffect = null;
 
     [SerializeField]
-    private float ThunderBoostEffectTime = 0.2f;
+    private float ThunderBoostEffectTimeInSeconds = 0.2f;
 
+    [SerializeField]
+    private GameObject InvisibilityActivateEffect = null;
+
+    [SerializeField]
+    private float InvisibilityEffectTimeInSeconds = 0.1f;
+
+    [SerializeField]
+    private float InvisibilityTimeInSeconds = 5f;
+
+    private readonly Stopwatch _invisibleStopwatch = new Stopwatch();
     private readonly Stopwatch _zapStopwatch = new Stopwatch();
 
-    private float ZapTimeInMilliseconds => ThunderBoostEffectTime * 1000f;
+    private int _initialLayer = 0;
 
     #region Engine
 
@@ -55,6 +66,7 @@ public class TransformingPlayer : Player, IMutableEntity
 
         Transform(InitialPlayerType);
         _currentPlayerType = InitialPlayerType;
+        _initialLayer = gameObject.layer;
     }
 
     private void Update()
@@ -145,7 +157,7 @@ public class TransformingPlayer : Player, IMutableEntity
                 }
             case PlayerType.Green:
                 {
-                    //TODO: Invisible
+                    MakeInvisible();
                     break;
                 }
             case PlayerType.Grey:
@@ -185,9 +197,47 @@ public class TransformingPlayer : Player, IMutableEntity
         Destroy(vfx, 2f);
     }
 
+    #region Invisibility
+
     private void MakeInvisible()
     {
+        SpawnInvisibilityEffect();
+        StartCoroutine(StartInvisibility(0.1f));
+        StartCoroutine(EndInvisibility());
     }
+
+    private IEnumerator StartInvisibility(float delayInSeconds)
+    {
+        yield return new WaitForSecondsRealtime(delayInSeconds);
+
+        var spriteRenderer = GetComponent<SpriteRenderer>();
+        var currentColor = spriteRenderer.color;
+        spriteRenderer.color = new Color(currentColor.r, currentColor.g, currentColor.b, 0.2f);
+
+        _initialLayer = gameObject.layer;
+        gameObject.layer = 0;
+    }
+
+    private IEnumerator EndInvisibility()
+    {
+        yield return new WaitForSecondsRealtime(InvisibilityTimeInSeconds);
+
+        var spriteRenderer = GetComponent<SpriteRenderer>();
+        var currentColor = spriteRenderer.color;
+        spriteRenderer.color = new Color(currentColor.r, currentColor.g, currentColor.b, 1f);
+
+        gameObject.layer = _initialLayer;
+    }
+
+    private void SpawnInvisibilityEffect()
+    {
+        var vfx = Instantiate(InvisibilityActivateEffect, gameObject.transform.position, InvisibilityActivateEffect.transform.rotation);
+        Destroy(vfx, InvisibilityEffectTimeInSeconds);
+    }
+
+    #endregion
+
+    #region Zap
 
     private void Zap()
     {
@@ -198,7 +248,7 @@ public class TransformingPlayer : Player, IMutableEntity
 
     private void SpawnZap(float scale = 0.45f)
     {
-        var vfx = Instantiate(ThunderBoostEffect, gameObject.transform.position, FrostAttackEffect.transform.rotation);
+        var vfx = Instantiate(ThunderBoostEffect, gameObject.transform.position, ThunderBoostEffect.transform.rotation);
         vfx.transform.localScale = new Vector3(scale, scale, scale);
         Destroy(vfx, 2f);
     }
@@ -210,7 +260,7 @@ public class TransformingPlayer : Player, IMutableEntity
             return;
         }
 
-        if (_zapStopwatch.ElapsedMilliseconds > ZapTimeInMilliseconds)
+        if (_zapStopwatch.ElapsedMilliseconds > (ThunderBoostEffectTimeInSeconds * 1000f))
         {
             _zapStopwatch.Stop();
             _zapStopwatch.Reset();
@@ -219,6 +269,8 @@ public class TransformingPlayer : Player, IMutableEntity
 
         SpawnZap();
     }
+
+    #endregion
 
     #endregion Skill
 

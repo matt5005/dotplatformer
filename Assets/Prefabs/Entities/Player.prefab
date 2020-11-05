@@ -402,4 +402,8 @@ MonoBehaviour:
   SpeedBoostModifier: 10
   ThunderBoostEffect: {fileID: 1058325498707994, guid: 37399fc6a5b63e743ae70e7856228cbf,
     type: 3}
-  ThunderBoostEffectTime: 0.2
+  ThunderBoostEffectTimeInSeconds: 0.2
+  InvisibilityActivateEffect: {fileID: 1985655064596568, guid: c8c797f85b63d5440a17dd2ff7936bff,
+    type: 3}
+  InvisibilityEffectTimeInSeconds: 5
+  InvisibilityTimeInSeconds: 5

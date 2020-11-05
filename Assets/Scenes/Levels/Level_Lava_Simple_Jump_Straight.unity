@@ -14285,7 +14285,7 @@ PrefabInstance:
     - target: {fileID: 6526153679204528571, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
         type: 3}
       propertyPath: InitialPlayerType
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}
