@@ -12,6 +12,10 @@ public class GameSession : MonoBehaviour
     [SerializeField]
     public bool AreSoundEffectsMute = true;
 
+    [Range(0.01f, 3f)]
+    [SerializeField]
+    public float GameSpeed = 1f;
+
     [Header("SFX")]
     [SerializeField]
     private AudioClip[] PlayerDeathSoundEffects = null;
@@ -116,6 +120,11 @@ public class GameSession : MonoBehaviour
         var audioSource = transform.GetComponent<AudioSource>();
         audioSource.volume = 0.15f;
         audioSource.Play();
+    }
+
+    private void Update()
+    {
+        Time.timeScale = GameSpeed;
     }
 
     private void ResetGameSession()

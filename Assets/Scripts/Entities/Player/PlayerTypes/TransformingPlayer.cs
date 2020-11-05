@@ -41,7 +41,7 @@ public class TransformingPlayer : Player, IMutableEntity
     private GameObject ThunderBoostEffect = null;
 
     [SerializeField]
-    private float ThunderBoostEffectTime = 0.5f;
+    private float ThunderBoostEffectTime = 0.2f;
 
     private readonly Stopwatch _zapStopwatch = new Stopwatch();
 
@@ -191,11 +191,12 @@ public class TransformingPlayer : Player, IMutableEntity
 
     private void Zap()
     {
-        Rigidbody.velocity = new Vector2(Mathf.Sign(Rigidbody.velocity.x), Mathf.Sign(Rigidbody.velocity.y)) * SpeedBoostModifier;
+        SpawnZap(1.5f);
+        RunSpeedBoost += SpeedBoostModifier;
         _zapStopwatch.Start();
     }
 
-    private void SpawnZap(float scale = 0.35f)
+    private void SpawnZap(float scale = 0.45f)
     {
         var vfx = Instantiate(ThunderBoostEffect, gameObject.transform.position, FrostAttackEffect.transform.rotation);
         vfx.transform.localScale = new Vector3(scale, scale, scale);
@@ -213,6 +214,7 @@ public class TransformingPlayer : Player, IMutableEntity
         {
             _zapStopwatch.Stop();
             _zapStopwatch.Reset();
+            RunSpeedBoost -= SpeedBoostModifier;
         }
 
         SpawnZap();

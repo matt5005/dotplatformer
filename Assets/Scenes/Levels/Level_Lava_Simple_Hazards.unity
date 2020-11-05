@@ -1269,6 +1269,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1731774320, guid: 2c6542dbb73a3d8478fe1b6ba856c47a, type: 3}
+      propertyPath: IsMusicMute
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1731774320, guid: 2c6542dbb73a3d8478fe1b6ba856c47a, type: 3}
+      propertyPath: AreSoundEffectsMute
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5359796019977560175, guid: 2c6542dbb73a3d8478fe1b6ba856c47a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -23565,6 +23573,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6526153679204528571, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
+        type: 3}
+      propertyPath: InitialPlayerType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6526153679204528571, guid: cd6ebefd69088274f8ae4ea4408b7b9c,
+        type: 3}
+      propertyPath: SpeedBoostModifier
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cd6ebefd69088274f8ae4ea4408b7b9c, type: 3}

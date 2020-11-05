@@ -520,6 +520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46bf9b071f6f6ee41b8da70d5e10255c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DeathKickUp: 5
   RunSpeed: 2.75
   RunSpeedBoost: 0
   JumpPower: 9.75
@@ -529,6 +530,8 @@ MonoBehaviour:
   ClimbSpeedHorizontal: 1
   ClimbSpeedHorizontalBoost: 0
   GravityOnLadderScale: 0.005
+  Durability: 100
+  Strength: 80
   Waypoints:
   - {fileID: 33909393}
   - {fileID: 309585996}
@@ -7922,7 +7925,7 @@ PrefabInstance:
     - target: {fileID: 3193244442762965075, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.0662923
+      value: 1.0669458
       objectReference: {fileID: 0}
     - target: {fileID: 3193244442762965075, guid: 805f7c08a340fb44ba0f0060f44b2fe7,
         type: 3}
