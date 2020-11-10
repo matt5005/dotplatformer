@@ -92,15 +92,20 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    public void ApplyEffect(IEffect effect)
+    public void ApplyEffect(IEffect effect, bool stackEffects = false)
     {
+        if (!stackEffects && !IsEffectUnique(effect))
+        {
+            return;
+        }
+
         Effects.Add(effect);
         effect.Affect(this);
         effect.Decorate(this);
     }
 
-    public void DisplayEmoji(EmojiType emojiType, float displayTimeInSeconds = 3f, EmojiAnimation emojiAnimation = EmojiAnimation.None)
+    private bool IsEffectUnique(IEffect effect)
     {
-        
+        return Effects.All(x => x.GetType() != effect.GetType());
     }
 }

@@ -8,9 +8,9 @@ using Random = UnityEngine.Random;
 public class EnemyWalker : Entity
 {
     [Header("Enemy Walker parameters")]
-    [Range(0.2f, 3f)]
+    [Range(0.2f, 5f)]
     [SerializeField]
-    private float SeeingPlayerRange = 0.75f;
+    private float SeeingPlayerRange = 1.25f;
 
     private Collider2D _groundScannerCollider;
     private Collider2D _wallScannerCollider;
@@ -40,6 +40,7 @@ public class EnemyWalker : Entity
         if (IsAnyPlayersInRange())
         {
             EmojiManager.Display(EmojiType.AngerRed, transform);
+            this.ApplyEffect(new SpeedUpEffect(0.5f));
         }
     }
 

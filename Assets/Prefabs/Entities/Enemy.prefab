@@ -133,6 +133,7 @@ MonoBehaviour:
   GravityOnLadderScale: 1
   Durability: 100
   Strength: 80
+  SeeingPlayerRange: 1.25
 --- !u!50 &3401126415748766640
 Rigidbody2D:
   serializedVersion: 4
