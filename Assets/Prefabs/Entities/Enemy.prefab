@@ -119,11 +119,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8670265595a3614ea589ba048084c01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EmojiManager: {fileID: 6450304247873825298, guid: 03020279ec55cdb44baf64bf594f8f1b,
+    type: 3}
+  DeathKickUp: 5
   RunSpeed: 2
+  RunSpeedBoost: 0
   JumpPower: 12
+  JumpPowerBoost: 0
   ClimbSpeedVertical: 1
+  ClimbSpeedVerticalBoost: 0
   ClimbSpeedHorizontal: 1
+  ClimbSpeedHorizontalBoost: 0
   GravityOnLadderScale: 1
+  Durability: 100
+  Strength: 80
 --- !u!50 &3401126415748766640
 Rigidbody2D:
   serializedVersion: 4

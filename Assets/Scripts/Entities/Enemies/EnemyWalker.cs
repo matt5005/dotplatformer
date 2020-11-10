@@ -1,11 +1,17 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class EnemyWalker : Entity
 {
+    [Header("Enemy Walker parameters")]
+    [Range(0.2f, 3f)]
+    [SerializeField]
+    private float SeeingPlayerRange = 0.75f;
+
     private Collider2D _groundScannerCollider;
     private Collider2D _wallScannerCollider;
 
@@ -30,6 +36,11 @@ public class EnemyWalker : Entity
         Move();
         AdjustDirection();
         UpdateEffects();
+
+        if (IsAnyPlayersInRange())
+        {
+            EmojiManager.Display(EmojiType.AngerRed, transform);
+        }
     }
 
     #endregion
@@ -68,6 +79,13 @@ public class EnemyWalker : Entity
         {
             Flip();
         }
+    }
+
+    private bool IsAnyPlayersInRange()
+    {
+        return FindObjectsOfType<Player>()
+            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SeeingPlayerRange)
+            .Any();
     }
 
     #region Damage handling

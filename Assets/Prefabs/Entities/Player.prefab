@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 6526153679204528571}
   m_Layer: 9
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -373,6 +373,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5417b5355e60b84aa8c63ae0f23c1f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EmojiManager: {fileID: 6450304247873825298, guid: 03020279ec55cdb44baf64bf594f8f1b,
+    type: 3}
   DeathKickUp: 5
   RunSpeed: 3.2
   RunSpeedBoost: 0

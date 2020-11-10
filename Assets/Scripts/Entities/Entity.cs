@@ -6,6 +6,9 @@ public abstract class Entity : MonoBehaviour
 {
     #region Serialized
 
+    [SerializeField]
+    protected EmojiPlayer EmojiManager = null;
+
     [Range(1f, 20f)]
     [SerializeField]
     protected float DeathKickUp = 5f;
@@ -94,5 +97,10 @@ public abstract class Entity : MonoBehaviour
         Effects.Add(effect);
         effect.Affect(this);
         effect.Decorate(this);
+    }
+
+    public void DisplayEmoji(EmojiType emojiType, float displayTimeInSeconds = 3f, EmojiAnimation emojiAnimation = EmojiAnimation.None)
+    {
+        
     }
 }
