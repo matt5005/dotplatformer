@@ -4,10 +4,6 @@ using UnityEngine.InputSystem;
 public abstract class Player : Entity
 {
     [Header("Animation parameters")]
-    [Range(1f, 10f)]
-    [SerializeField]
-    private float WinJumpHeight = 5f;
-
     [Range(1f, 5f)]
     [SerializeField]
     private float DeathDelay = 1f;
@@ -191,7 +187,7 @@ public abstract class Player : Entity
     internal void Win()
     {
         _isFrozen = true;
-        Rigidbody.velocity = new Vector2(0f, WinJumpHeight);
+        Rigidbody.isKinematic = false;
         Animator.SetTrigger("Winning");
     }
 
