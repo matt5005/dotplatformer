@@ -65,6 +65,7 @@ public abstract class Entity : MonoBehaviour
     protected Rigidbody2D Rigidbody;
 
     protected bool IsAlixe = true;
+    protected bool IsDisplayingEmoji = false;
 
     protected List<IEffect> Effects = new List<IEffect>();
 

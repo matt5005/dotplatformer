@@ -44,7 +44,7 @@
      <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
      <Compile Include="Assets\Scripts\Effects\FrontEffect.cs" />
      <Compile Include="Assets\Scripts\Effects\SpeedUpEffect.cs" />
-     <Compile Include="Assets\Scripts\Emoji\EmojiAnimation.cs" />
+     <Compile Include="Assets\Scripts\Emoji\EmojiInstance.cs" />
      <Compile Include="Assets\Scripts\Emoji\EmojiPlayer.cs" />
      <Compile Include="Assets\Scripts\Emoji\EmojiType.cs" />
      <Compile Include="Assets\Scripts\Entities\Enemies\EnemyWalker.cs" />

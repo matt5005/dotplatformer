@@ -39,7 +39,13 @@ public class EnemyWalker : Entity
 
         if (IsAnyPlayersInRange())
         {
-            EmojiManager.Display(EmojiType.AngerRed, transform);
+            if (IsDisplayingEmoji)
+            {
+                return;
+            }
+            IsDisplayingEmoji = true;
+
+            EmojiManager.Display(EmojiType.AngerRed, transform, () => { IsDisplayingEmoji = false; });
             this.ApplyEffect(new SpeedUpEffect(0.5f));
         }
     }

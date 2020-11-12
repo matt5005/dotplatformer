@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,14 +16,14 @@ public class EmojiPlayer : MonoBehaviour
     [SerializeField]
     private float TopPadding = 0.5f;
 
-    public void Display(EmojiType type, Transform transform)
+    public void Display(EmojiType type, Transform transform, Action callback = null)
     {
-        var emoji = Instantiate(Emoji, transform.position, Quaternion.identity);
+        var emoji = Instantiate(Emoji, new Vector3(0f, TopPadding, 0f), Quaternion.identity);
         emoji.transform.parent = transform;
-        emoji.transform.position = new Vector3(emoji.transform.position.x, emoji.transform.position.y + TopPadding, emoji.transform.position.z);
-        
+        emoji.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        emoji.GetComponent<EmojiInstance>().OnDestroyCallback = callback;
+
         HandleAnimation(type, emoji);
-        
         Destroy(emoji, DestroyTime);
     }
 
@@ -33,6 +34,8 @@ public class EmojiPlayer : MonoBehaviour
         {
             return;
         }
+
+        animator.Rebind();
 
         switch (type)
         {

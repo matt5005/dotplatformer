@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Emoji: {fileID: 6575657680238121892}
   DestroyTime: 2
+  TopPadding: 0.5
 --- !u!1 &6575657680238121892
 GameObject:
   m_ObjectHideFlags: 0
@@ -57,6 +58,7 @@ GameObject:
   - component: {fileID: 721582330802578849}
   - component: {fileID: 5630436023838916877}
   - component: {fileID: 6286470058423829619}
+  - component: {fileID: 4777810512250340492}
   m_Layer: 0
   m_Name: Emoji
   m_TagString: Untagged
@@ -137,7 +139,7 @@ SpriteRenderer:
   m_SortingLayer: 11
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.69803923}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -147,3 +149,15 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4777810512250340492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6575657680238121892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1497d17dbf480e4fa0314a319c712f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
