@@ -389,6 +389,8 @@ MonoBehaviour:
   Strength: 80
   WinJumpHeight: 5
   DeathDelay: 1
+  JumpDustParticles: {fileID: 1985655064596568, guid: c534b8909e43c3842a4ea3ee24dee536,
+    type: 3}
   JumpSoundEffects: []
   GravityScaleModifier: 1
   InitialPlayerType: 0

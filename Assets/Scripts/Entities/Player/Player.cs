@@ -12,6 +12,10 @@ public abstract class Player : Entity
     [SerializeField]
     private float DeathDelay = 1f;
 
+    [Header("VFX")]
+    [SerializeField]
+    private GameObject JumpDustParticles = null;
+
     [Header("SFX")]
     [SerializeField]
     private AudioClip[] JumpSoundEffects = null;
@@ -162,6 +166,20 @@ public abstract class Player : Entity
         }
 
         Rigidbody.velocity += new Vector2(0f, JumpPowerBoostTotal);
+
+        if (JumpDustParticles != null)
+        {
+            SpawnDustAtFeet();
+        }
+    }
+
+    private void SpawnDustAtFeet()
+    {
+        var directionSign = Mathf.Sign(transform.localScale.x);
+        var dust = Instantiate(JumpDustParticles,
+                                new Vector3(transform.position.x, transform.position.y - 0.25f, transform.position.z),
+                                Quaternion.Euler(0f, directionSign * -90f, 0f));
+        Destroy(dust, 2f);
     }
 
     #endregion

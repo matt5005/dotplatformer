@@ -20,7 +20,6 @@ public class EmojiPlayer : MonoBehaviour
     {
         var emoji = Instantiate(Emoji, new Vector3(0f, TopPadding, 0f), Quaternion.identity);
         emoji.transform.parent = transform;
-        emoji.transform.localPosition = new Vector3(0f, 0.5f, 0f);
         emoji.GetComponent<EmojiInstance>().OnDestroyCallback = callback;
 
         HandleAnimation(type, emoji);
