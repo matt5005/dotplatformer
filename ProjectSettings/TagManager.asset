@@ -3,9 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - Jump
-  - Run
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -17,13 +15,13 @@ TagManager:
   - 
   - Ground
   - Player
-  - Climbing
-  - Background
-  - Enemy
-  - Hazards
-  - Decorations
-  - Interactibles
-  - Bounce
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -44,38 +42,14 @@ TagManager:
     uniqueID: 0
     locked: 0
   - name: Background
-    uniqueID: 3009584813
-    locked: 0
-  - name: BackgroundParticles
-    uniqueID: 3020280441
-    locked: 0
-  - name: Decorations
-    uniqueID: 848035417
-    locked: 0
-  - name: Climbing
-    uniqueID: 895143783
-    locked: 0
-  - name: Enemy
-    uniqueID: 2380753123
-    locked: 0
-  - name: InteractiblesDecorations
-    uniqueID: 2864662875
-    locked: 0
-  - name: Interactibles
-    uniqueID: 2193248705
+    uniqueID: 1770050235
     locked: 0
   - name: Player
-    uniqueID: 1518028843
+    uniqueID: 2034179409
     locked: 0
-  - name: Hazards
-    uniqueID: 1138035375
+  - name: Decorations
+    uniqueID: 746736031
     locked: 0
   - name: Foreground
-    uniqueID: 2925202989
-    locked: 0
-  - name: RisingWaterHazards
-    uniqueID: 4071397301
-    locked: 0
-  - name: UI
-    uniqueID: 1468693215
+    uniqueID: 2558574203
     locked: 0
