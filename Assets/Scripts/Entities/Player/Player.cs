@@ -23,7 +23,7 @@ public class Player : Entity
 
     protected override void Die()
     {
-        //TODO: dying
+        throw new System.NotImplementedException();
     }
 
     private void Awake()

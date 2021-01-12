@@ -38,6 +38,11 @@
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
      <Compile Include="Assets\Scripts\Common\NameConsts.cs" />
+     <Compile Include="Assets\Scripts\Entities\Enemy\Enemy.cs" />
+     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyBurrowed.cs" />
+     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyFlying.cs" />
+     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyHanging.cs" />
+     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyWalker.cs" />
      <Compile Include="Assets\Scripts\Entities\Entity.cs" />
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
     <Reference Include="UnityEngine">
