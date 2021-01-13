@@ -41,9 +41,7 @@ public class GameSession : MonoBehaviour
 
     public void GainScore(int score)
     {
-        Debug.Log($"Score: {_playerScore}");
         _playerScore += score;
-        Debug.Log($"New score: {_playerScore}");
         TextScore.text = _playerScore.ToString();
     }
 

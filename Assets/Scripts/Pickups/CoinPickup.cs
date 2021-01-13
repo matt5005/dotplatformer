@@ -11,7 +11,6 @@ public class CoinPickup : Pickup
     {
         var gameSession = FindObjectOfType<GameSession>();
         gameSession.GainScore(Amount);
-        Debug.Log($"Score added: {Amount}");
         base.Pick();
     }
 }
