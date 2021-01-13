@@ -88,7 +88,8 @@ public class Player : Entity
             return;
         }
 
-        Rigidbody.velocity += new Vector2(0f, JumpPower);
+        var speedHorizontalFraction = Rigidbody.velocity.x * 0.33f;
+        Rigidbody.velocity += new Vector2(-speedHorizontalFraction, JumpPower);
     }
 
     private void CollisionWithEnemyHandler()
