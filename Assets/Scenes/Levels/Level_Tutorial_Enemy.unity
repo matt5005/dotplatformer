@@ -10822,17 +10822,17 @@ PrefabInstance:
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.5
+      value: -3.25
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.69818735
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
@@ -11293,7 +11293,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1609970601}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.8219396, y: 0.3095706, z: -2.1594546}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 2088452438}
@@ -11421,20 +11421,25 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 0.03
       objectReference: {fileID: 0}
+    - target: {fileID: 1986750743153225635, guid: ee80d324079106548ab690c8ac89c536,
+        type: 3}
+      propertyPath: JumpPower
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: -2.75
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.69818735
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: ee80d324079106548ab690c8ac89c536,
         type: 3}

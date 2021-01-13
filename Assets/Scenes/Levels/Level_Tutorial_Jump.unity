@@ -10519,6 +10519,16 @@ PrefabInstance:
       propertyPath: m_BoundingShape2D
       value: 
       objectReference: {fileID: 224213137}
+    - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.2992134
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.0410275
+      objectReference: {fileID: 0}
     - target: {fileID: 5031316486268475303, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_Name
