@@ -18,7 +18,15 @@ public abstract class Entity : MonoBehaviour
     private float _damageSustained;
     private float TotalDurability => Durability - _damageSustained;
 
-    protected abstract void Flip();
+    protected virtual void Flip()
+    {
+        bool hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
+        if (hasHorizontalSpeed)
+        {
+            var directionSign = Mathf.Sign(Rigidbody.velocity.x);
+            transform.localScale = new Vector2(Mathf.Abs(transform.localScale.x) * directionSign, transform.localScale.y);
+        }
+    }
 
     protected abstract void Die();
 

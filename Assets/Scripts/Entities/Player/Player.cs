@@ -7,19 +7,9 @@ public class Player : Entity
     [SerializeField]
     public InputMaster Controls;
 
-    private CapsuleCollider2D _playerCollider = null;
+    private CapsuleCollider2D _playerBodyCollider = null;
     private BoxCollider2D _playerFeetCollider = null;
     private Vector2 _movementDirection = Vector2.zero;
-
-    protected override void Flip()
-    {
-        bool hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
-        if (hasHorizontalSpeed)
-        {
-            var directionSign = Mathf.Sign(Rigidbody.velocity.x);
-            transform.localScale = new Vector2(Mathf.Abs(transform.localScale.x) * directionSign, transform.localScale.y);
-        }
-    }
 
     protected override void Die()
     {
@@ -65,7 +55,7 @@ public class Player : Entity
         Rigidbody = GetComponent<Rigidbody2D>();
         Animator = GetComponent<Animator>();
 
-        _playerCollider = GetComponent<CapsuleCollider2D>();
+        _playerBodyCollider = GetComponent<CapsuleCollider2D>();
         _playerFeetCollider = GetComponent<BoxCollider2D>();
 
         IsAlixe = true;
@@ -103,7 +93,7 @@ public class Player : Entity
 
     private void CollisionWithEnemyHandler()
     {
-        var isCollidingWithEnemy = _playerCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy, NameConsts.Layers.Hazards));
+        var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy, NameConsts.Layers.Hazards));
         if (!isCollidingWithEnemy)
         {
             return;
