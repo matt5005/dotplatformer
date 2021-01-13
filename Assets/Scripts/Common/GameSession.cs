@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,10 +12,10 @@ public class GameSession : MonoBehaviour
     
     [Header("HUB")]
     [SerializeField]
-    private Text TextScore = null;
+    private TextMeshProUGUI TextScore = null;
 
     [SerializeField]
-    private Text TextLives = null;
+    private TextMeshProUGUI TextLives = null;
 
     [Header("Player")]
     [Range(1, 6)]
