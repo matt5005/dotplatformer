@@ -4,4 +4,8 @@ using UnityEngine;
 
 public class EnemyFly : Enemy
 {
+    protected override void UpdateAnimationStatus()
+    {
+        throw new System.NotImplementedException();
+    }
 }

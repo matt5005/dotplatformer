@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Enemy : Entity
+public abstract class Enemy : Entity
 {
     protected CapsuleCollider2D _bodyCollider = null;
     protected BoxCollider2D _feetCollider = null;
@@ -25,4 +25,6 @@ public class Enemy : Entity
     {
         transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
     }
+
+    protected abstract void UpdateAnimationStatus();
 }

@@ -4,4 +4,8 @@ using UnityEngine;
 
 public class EnemyHanging : Enemy
 {
+    protected override void UpdateAnimationStatus()
+    {
+        throw new System.NotImplementedException();
+    }
 }

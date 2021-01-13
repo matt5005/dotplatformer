@@ -18,6 +18,7 @@ public class EnemyWalker : Enemy
     {
         Move();
         AdjustDirection();
+        UpdateAnimationStatus();
     }
 
     private void Move()
@@ -45,5 +46,22 @@ public class EnemyWalker : Enemy
             Flip();
             return;
         }
+    }
+
+    protected override void UpdateAnimationStatus()
+    {
+        if (Durability <= 0)
+        {
+            Animator.SetTrigger("Die");
+            return;
+        }
+
+        if (Mathf.Abs(Rigidbody.velocity.x) > 0)
+        {
+            Animator.SetTrigger("Run");
+            return;
+        }
+
+        Animator.SetTrigger("Idle");
     }
 }
