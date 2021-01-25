@@ -1,5 +1,6 @@
-﻿using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using System;
+using System.Collections;
+using UnityEngine;
 
 public class Player : Entity
 {
@@ -11,9 +12,18 @@ public class Player : Entity
     private BoxCollider2D _playerFeetCollider = null;
     private Vector2 _movementDirection = Vector2.zero;
 
+    private bool _isAnimatingDamage = false;
+
     protected override void Die()
     {
-        throw new System.NotImplementedException();
+        Animator.SetTrigger("Die");
+        IsAlixe = false;
+    }
+
+    private void Hurt()
+    {
+        Animator.SetTrigger("Hurt");
+        Rigidbody.velocity = new Vector2(Mathf.Sign(Rigidbody.velocity.x) * -3f, 10f);
     }
 
     private void Awake()
@@ -28,6 +38,7 @@ public class Player : Entity
         {
             _movementDirection = Vector2.zero;
         };
+        SetColorBasedOnDurability();
     }
 
     private void Move(Vector2 direction)
@@ -63,9 +74,15 @@ public class Player : Entity
 
     private void Update()
     {
+        if (!IsAlixe)
+        {
+            return;
+        }
+
         Move(_movementDirection);
         Flip();
         UpdateState();
+        CollisionWithEnemyHandler();
     }
 
     private void UpdateState()
@@ -94,12 +111,48 @@ public class Player : Entity
 
     private void CollisionWithEnemyHandler()
     {
+        if (!IsAlixe || _isAnimatingDamage)
+        {
+            return;
+        }
+
         var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy, NameConsts.Layers.Hazards));
         if (!isCollidingWithEnemy)
         {
             return;
         }
 
-        Die();
+        GetDamage(80);
+
+        if (!IsAlixe)
+        {
+            return;
+        }
+
+        Hurt();
+        SetColorBasedOnDurability();
+        _isAnimatingDamage = true;
+        StartCoroutine(ExecuteAfterTime(1, () =>
+        {
+            _isAnimatingDamage = false;
+        }));
+    }
+
+    private void SetColorBasedOnDurability()
+    {
+        var spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+
+        var durabilityLeftScaled = TotalDurability / Durability;
+        spriteRenderer.color = new Color(1 - durabilityLeftScaled, durabilityLeftScaled, 0);
+    }
+
+    private IEnumerator ExecuteAfterTime(float timeInSeconds, Action callback)
+    {
+        yield return new WaitForSeconds(timeInSeconds);
+        callback();
     }
 }

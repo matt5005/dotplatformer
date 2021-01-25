@@ -10968,6 +10968,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7385882595679919332, guid: b6e09174ed4148a4e9f0a3d06347a095,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7385882595679919332, guid: b6e09174ed4148a4e9f0a3d06347a095,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7385882595679919332, guid: b6e09174ed4148a4e9f0a3d06347a095,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7385882595679919332, guid: b6e09174ed4148a4e9f0a3d06347a095,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7385882595679919333, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
       propertyPath: m_Name
@@ -10981,7 +11001,7 @@ PrefabInstance:
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.25
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
@@ -11895,7 +11915,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.6736956
+      value: 3.4236956
       objectReference: {fileID: 0}
     - target: {fileID: 1901137188, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_Follow

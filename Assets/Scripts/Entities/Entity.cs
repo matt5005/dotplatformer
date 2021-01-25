@@ -16,7 +16,7 @@ public abstract class Entity : MonoBehaviour
     protected bool IsAlixe = true;
 
     private float _damageSustained;
-    private float TotalDurability => Durability - _damageSustained;
+    public float TotalDurability => Durability - _damageSustained;
 
     protected virtual void Flip()
     {
