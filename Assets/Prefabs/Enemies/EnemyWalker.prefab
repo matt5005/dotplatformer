@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2088452432}
   - component: {fileID: 1986750743153225635}
   - component: {fileID: 6937368903631806272}
+  - component: {fileID: 475538463}
   m_Layer: 10
   m_Name: EnemyWalker
   m_TagString: Untagged
@@ -55,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a918b6102c3700343a06fafe5bc69260, type: 2}
+  - {fileID: 2100000, guid: fde88861d0eb5084789af059b77e7a45, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -73,12 +74,12 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2034179409
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -7775406747433392423, guid: 94e497c62731ff849aa3397043833470,
     type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.5471698, b: 0.7671553, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -138,7 +139,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.47}
+  m_Offset: {x: 0, y: -0.46}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -164,7 +165,7 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.42, y: -0.57}
+  m_Offset: {x: 0.32, y: -0.53}
   serializedVersion: 2
   m_Radius: 0.03
 --- !u!114 &1986750743153225635
@@ -180,7 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Speed: 2
-  JumpPower: 12
+  JumpPower: 10
   Durability: 100
 --- !u!95 &6937368903631806272
 Animator:
@@ -201,3 +202,15 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &475538463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4157955826993288851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c67131edcecb544caa4456cbec5f02c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

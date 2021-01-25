@@ -69,8 +69,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2034179409
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -1604669920148009001, guid: 94e497c62731ff849aa3397043833470,
     type: 3}
@@ -122,5 +122,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8f586cc21a56c48a6a97f049c55bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LoadLevelDelay: 3
-  SlowmotionFactor: 0.5

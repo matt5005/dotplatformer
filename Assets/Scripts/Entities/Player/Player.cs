@@ -16,6 +16,12 @@ public class Player : Entity
 
     protected override void Die()
     {
+        // var dissolve = GetComponent<Dissolve>();
+        // if (dissolve != null)
+        // {
+        //     dissolve.StartToDissolve();
+        // }
+        
         Animator.SetTrigger("Die");
         IsAlixe = false;
     }
