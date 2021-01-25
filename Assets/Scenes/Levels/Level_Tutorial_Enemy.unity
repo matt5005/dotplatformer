@@ -11381,6 +11381,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.3674755
+      objectReference: {fileID: 0}
     - target: {fileID: 1901137188, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_Follow
       value: 
@@ -11389,6 +11393,16 @@ PrefabInstance:
       propertyPath: m_BoundingShape2D
       value: 
       objectReference: {fileID: 224645703}
+    - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.3244915
+      objectReference: {fileID: 0}
+    - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.327209
+      objectReference: {fileID: 0}
     - target: {fileID: 5031316486268475303, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_Name

@@ -16,12 +16,6 @@ public class Player : Entity
 
     protected override void Die()
     {
-        // var dissolve = GetComponent<Dissolve>();
-        // if (dissolve != null)
-        // {
-        //     dissolve.StartToDissolve();
-        // }
-        
         Animator.SetTrigger("Die");
         IsAlixe = false;
     }
@@ -44,7 +38,6 @@ public class Player : Entity
         {
             _movementDirection = Vector2.zero;
         };
-        SetColorBasedOnDurability();
     }
 
     private void Move(Vector2 direction)
@@ -136,24 +129,11 @@ public class Player : Entity
         }
 
         Hurt();
-        SetColorBasedOnDurability();
         _isAnimatingDamage = true;
         StartCoroutine(ExecuteAfterTime(1, () =>
         {
             _isAnimatingDamage = false;
         }));
-    }
-
-    private void SetColorBasedOnDurability()
-    {
-        var spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer == null)
-        {
-            return;
-        }
-
-        var durabilityLeftScaled = TotalDurability / Durability;
-        spriteRenderer.color = new Color(1 - durabilityLeftScaled, durabilityLeftScaled, 0);
     }
 
     private IEnumerator ExecuteAfterTime(float timeInSeconds, Action callback)
