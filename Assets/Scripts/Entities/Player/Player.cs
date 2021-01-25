@@ -99,7 +99,7 @@ public class Player : Entity
     private void Jump()
     {
         var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (!isTouchingGround)
+        if (!IsAlixe || !isTouchingGround)
         {
             return;
         }
@@ -115,7 +115,21 @@ public class Player : Entity
             return;
         }
 
-        var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy, NameConsts.Layers.Hazards));
+        var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Hazards));
+        if (isCollidingWithHazard)
+        {
+            var dissolve = GetComponent<Dissolve>();
+            if (dissolve != null)
+            {
+                GetDamage(5000);
+                Hurt();
+                IsAlixe = false;
+            }
+
+            return;
+        }
+
+        var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy));
         if (!isCollidingWithEnemy)
         {
             return;

@@ -56,3 +56,12 @@ TagManager:
   - name: Foreground
     uniqueID: 2558574203
     locked: 0
+  - name: Enemy
+    uniqueID: 3239316433
+    locked: 0
+  - name: Hazards
+    uniqueID: 2127920483
+    locked: 0
+  - name: Hints
+    uniqueID: 3212971249
+    locked: 0
