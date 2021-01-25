@@ -47,8 +47,11 @@ TagManager:
   - name: Background
     uniqueID: 1770050235
     locked: 0
-  - name: Player
-    uniqueID: 2034179409
+  - name: Hints
+    uniqueID: 3212971249
+    locked: 0
+  - name: Lamps
+    uniqueID: 1025519613
     locked: 0
   - name: Decorations
     uniqueID: 746736031
@@ -56,12 +59,12 @@ TagManager:
   - name: Foreground
     uniqueID: 2558574203
     locked: 0
-  - name: Enemy
-    uniqueID: 3239316433
+  - name: Player
+    uniqueID: 2034179409
     locked: 0
   - name: Hazards
     uniqueID: 2127920483
     locked: 0
-  - name: Hints
-    uniqueID: 3212971249
+  - name: Enemy
+    uniqueID: 3239316433
     locked: 0
