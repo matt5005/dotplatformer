@@ -51,6 +51,7 @@
      <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
      <Compile Include="Assets\Scripts\LevelFinish.cs" />
      <Compile Include="Assets\Scripts\Menus\Menu.cs" />
+     <Compile Include="Assets\Scripts\Menus\Options.cs" />
      <Compile Include="Assets\Scripts\Pickups\CoinPickup.cs" />
      <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro.cginc" />

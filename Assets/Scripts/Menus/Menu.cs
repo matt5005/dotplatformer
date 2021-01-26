@@ -4,17 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class Menu : MonoBehaviour
 {
-    private const int MinVolumeLevel = 1;
-    private const int MaxVolumeLevel = 3;
-
     [SerializeField] private GameObject PanelMain = null;
     [SerializeField] private GameObject PanelOptions = null;
     [SerializeField] private GameObject PanelShop = null;
-
-    [SerializeField] private Sprite[] VolumeLevels = null;
-
-    private int _currentVolumeSoundEffects = 2;
-    private int _currentVolumeMusic = 2;
 
     public void StartFirstLevel()
     {
