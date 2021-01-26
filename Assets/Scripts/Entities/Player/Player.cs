@@ -20,19 +20,8 @@ public class Player : Entity
 
     protected override void Die()
     {
-        Animator.SetTrigger("Die");
-        ProcessDeath();
-    }
-
-    private void Hurt()
-    {
         Animator.SetTrigger("Hurt");
-        Rigidbody.velocity = new Vector2(Mathf.Sign(Rigidbody.velocity.x) * -3f, 10f);
-
-        if (TotalDurability <= 0)
-        {
-            ProcessDeath();
-        }
+        ProcessDeath();
     }
 
     private void ProcessDeath()
@@ -139,7 +128,6 @@ public class Player : Entity
             if (dissolve != null)
             {
                 GetDamage(HazardsDamageSustained);
-                Hurt();
             }
 
             return;
@@ -157,10 +145,6 @@ public class Player : Entity
         {
             return;
         }
-
-        Hurt();
-        _isAnimatingDamage = true;
-        StartCoroutine(ExecuteAfterTime(1, () => { _isAnimatingDamage = false; }));
     }
 
     private IEnumerator ExecuteAfterTime(float timeInSeconds, Action callback)
