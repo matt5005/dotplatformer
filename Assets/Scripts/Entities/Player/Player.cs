@@ -6,7 +6,7 @@ public class Player : Entity
 {
     private const int EnemyDamageSustained = 60;
     private const int HazardsDamageSustained = 200;
-    private const float DeathDelay = 1f;
+    private const float DeathDelay = 0.75f;
 
     [Header("Input controls")]
     [SerializeField]
