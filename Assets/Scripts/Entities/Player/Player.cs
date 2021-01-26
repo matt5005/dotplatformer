@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class Player : Entity
 {
+    private const int EnemyDamageSustained = 60;
+    private const int HazardsDamageSustained = 200;
+    private const float DeathDelay = 1f;
+
     [Header("Input controls")]
     [SerializeField]
     public InputMaster Controls;
@@ -17,13 +21,26 @@ public class Player : Entity
     protected override void Die()
     {
         Animator.SetTrigger("Die");
-        IsAlixe = false;
+        ProcessDeath();
     }
 
     private void Hurt()
     {
         Animator.SetTrigger("Hurt");
         Rigidbody.velocity = new Vector2(Mathf.Sign(Rigidbody.velocity.x) * -3f, 10f);
+
+        if (TotalDurability <= 0)
+        {
+            ProcessDeath();
+        }
+    }
+
+    private void ProcessDeath()
+    {
+        IsAlixe = false;
+
+        var gameSession = FindObjectOfType<GameSession>();
+        StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
     }
 
     private void Awake()
@@ -121,9 +138,8 @@ public class Player : Entity
             var dissolve = GetComponent<Dissolve>();
             if (dissolve != null)
             {
-                GetDamage(5000);
+                GetDamage(HazardsDamageSustained);
                 Hurt();
-                IsAlixe = false;
             }
 
             return;
@@ -135,7 +151,7 @@ public class Player : Entity
             return;
         }
 
-        GetDamage(80);
+        GetDamage(EnemyDamageSustained);
 
         if (!IsAlixe)
         {
@@ -144,10 +160,7 @@ public class Player : Entity
 
         Hurt();
         _isAnimatingDamage = true;
-        StartCoroutine(ExecuteAfterTime(1, () =>
-        {
-            _isAnimatingDamage = false;
-        }));
+        StartCoroutine(ExecuteAfterTime(1, () => { _isAnimatingDamage = false; }));
     }
 
     private IEnumerator ExecuteAfterTime(float timeInSeconds, Action callback)

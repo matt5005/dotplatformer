@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameSession : MonoBehaviour
@@ -23,6 +24,35 @@ public class GameSession : MonoBehaviour
     private int PlayerLifes = 3;
 
     private int _playerScore = 0;
+
+    public IEnumerator ProcessPlayerInjury(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+
+        if (PlayerLifes > 1)
+        {
+            PlayerLoseLife();
+        }
+        else
+        {
+            ResetGameSession();
+        }
+
+        TextLives.text = PlayerLifes.ToString();
+    }
+
+    private void ResetGameSession()
+    {
+        SceneManager.LoadScene(0);
+        Destroy(gameObject);
+    }
+
+    private void PlayerLoseLife()
+    {
+        PlayerLifes--;
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentSceneIndex);
+    }
 
     private void Awake()
     {
