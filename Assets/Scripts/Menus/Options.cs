@@ -20,16 +20,12 @@ public class Options : MonoBehaviour
     [SerializeField] private Image ImageMusicVolumeLevel = null;
     [SerializeField] private Image ImageSoundEffectsVolumeLevel = null;
 
-    private int _currentVolumeSoundEffects = 2;
-    private int _currentVolumeMusic = 2;
+    private GameSettings _gameSettings = null;
 
-    private bool _isMusicMute = false;
-    private bool _isSoundEffectMute = false;
-
-    private void Start()
+    private void Awake()
     {
-        //TODO: replace local "current" values with GameSession global settings
-        
+        _gameSettings = FindObjectOfType<GameSettings>();
+
         UpdateMusicMuteButton();
         UpdateMusicVolumeImage();
         UpdateSoundEffectsMuteButton();
@@ -40,36 +36,36 @@ public class Options : MonoBehaviour
 
     public void SoundEffectsVolumeUp()
     {
-        if (_currentVolumeSoundEffects < MaxVolumeLevel)
+        if (_gameSettings.SoundEffectsVolumeLevel < MaxVolumeLevel)
         {
-            _currentVolumeSoundEffects++;
+            _gameSettings.SoundEffectsVolumeLevel++;
             UpdateSoundEffectsVolumeImage();
         }
     }
 
     public void SoundEffectsVolumeDown()
     {
-        if (_currentVolumeSoundEffects > MinVolumeLevel)
+        if (_gameSettings.SoundEffectsVolumeLevel > MinVolumeLevel)
         {
-            _currentVolumeSoundEffects--;
+            _gameSettings.SoundEffectsVolumeLevel--;
             UpdateSoundEffectsVolumeImage();
         }
     }
 
     public void MuteSoundEffects()
     {
-        _isSoundEffectMute = !_isSoundEffectMute;
+        _gameSettings.IsSoundEffectMute = !_gameSettings.IsSoundEffectMute;
         UpdateSoundEffectsMuteButton();
     }
 
     private void UpdateSoundEffectsMuteButton()
     {
-        SoundEffectsMuteButton.image.sprite = _isSoundEffectMute ? SpriteSoundEffectsMute : SpriteSoundEffectsUnmute;
+        SoundEffectsMuteButton.image.sprite = _gameSettings.IsSoundEffectMute ? SpriteSoundEffectsMute : SpriteSoundEffectsUnmute;
     }
 
     private void UpdateSoundEffectsVolumeImage()
     {
-        ImageSoundEffectsVolumeLevel.sprite = VolumeLevels[_currentVolumeSoundEffects - 1];
+        ImageSoundEffectsVolumeLevel.sprite = VolumeLevels[_gameSettings.SoundEffectsVolumeLevel - 1];
     }
 
     #endregion
@@ -78,36 +74,36 @@ public class Options : MonoBehaviour
 
     public void MusicVolumeUp()
     {
-        if (_currentVolumeMusic < MaxVolumeLevel)
+        if (_gameSettings.MusicVolumeLevel < MaxVolumeLevel)
         {
-            _currentVolumeMusic++;
+            _gameSettings.MusicVolumeLevel++;
             UpdateMusicVolumeImage();
         }
     }
 
     public void MusicVolumeDown()
     {
-        if (_currentVolumeMusic > MinVolumeLevel)
+        if (_gameSettings.MusicVolumeLevel > MinVolumeLevel)
         {
-            _currentVolumeMusic--;
+            _gameSettings.MusicVolumeLevel--;
             UpdateMusicVolumeImage();
         }
     }
 
     public void MuteMusic()
     {
-        _isMusicMute = !_isMusicMute;
+        _gameSettings.IsMusicMute = !_gameSettings.IsMusicMute;
         UpdateMusicMuteButton();
     }
 
     private void UpdateMusicMuteButton()
     {
-        MusicMuteButton.image.sprite = _isMusicMute ? SpriteMusicMute : SpriteMusicUnmute;
+        MusicMuteButton.image.sprite = _gameSettings.IsMusicMute ? SpriteMusicMute : SpriteMusicUnmute;
     }
 
     private void UpdateMusicVolumeImage()
     {
-        ImageMusicVolumeLevel.sprite = VolumeLevels[_currentVolumeMusic - 1];
+        ImageMusicVolumeLevel.sprite = VolumeLevels[_gameSettings.MusicVolumeLevel - 1];
     }
 
     #endregion

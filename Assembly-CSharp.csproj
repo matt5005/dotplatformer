@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+     <Compile Include="Assets\GameSettings.cs" />
      <Compile Include="Assets\Scripts\Common\GameSession.cs" />
      <Compile Include="Assets\Scripts\Common\NameConsts.cs" />
      <Compile Include="Assets\Scripts\Common\ScenePersist.cs" />

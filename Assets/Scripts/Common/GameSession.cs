@@ -1,16 +1,14 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class GameSession : MonoBehaviour
 {
     [Range(0.01f, 3f)]
     [SerializeField]
     public float GameSpeed = 1f;
-    
+
     [Header("HUB")]
     [SerializeField]
     private TextMeshProUGUI TextScore = null;
@@ -41,6 +39,12 @@ public class GameSession : MonoBehaviour
         TextLives.text = PlayerLifes.ToString();
     }
 
+    public void GainScore(int score)
+    {
+        _playerScore += score;
+        TextScore.text = _playerScore.ToString();
+    }
+
     private void ResetGameSession()
     {
         SceneManager.LoadScene(0);
@@ -67,12 +71,6 @@ public class GameSession : MonoBehaviour
         }
 
         TextLives.text = PlayerLifes.ToString();
-        TextScore.text = _playerScore.ToString();
-    }
-
-    public void GainScore(int score)
-    {
-        _playerScore += score;
         TextScore.text = _playerScore.ToString();
     }
 
