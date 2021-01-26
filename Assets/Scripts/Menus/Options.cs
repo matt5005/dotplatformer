@@ -26,6 +26,16 @@ public class Options : MonoBehaviour
     private bool _isMusicMute = false;
     private bool _isSoundEffectMute = false;
 
+    private void Start()
+    {
+        //TODO: replace local "current" values with GameSession global settings
+        
+        UpdateMusicMuteButton();
+        UpdateMusicVolumeImage();
+        UpdateSoundEffectsMuteButton();
+        UpdateSoundEffectsVolumeImage();
+    }
+
     #region SoundEffects
 
     public void SoundEffectsVolumeUp()
@@ -33,7 +43,7 @@ public class Options : MonoBehaviour
         if (_currentVolumeSoundEffects < MaxVolumeLevel)
         {
             _currentVolumeSoundEffects++;
-            SoundEffectsVolumeImageUpdate();
+            UpdateSoundEffectsVolumeImage();
         }
     }
 
@@ -42,17 +52,22 @@ public class Options : MonoBehaviour
         if (_currentVolumeSoundEffects > MinVolumeLevel)
         {
             _currentVolumeSoundEffects--;
-            SoundEffectsVolumeImageUpdate();
+            UpdateSoundEffectsVolumeImage();
         }
     }
 
     public void MuteSoundEffects()
     {
         _isSoundEffectMute = !_isSoundEffectMute;
+        UpdateSoundEffectsMuteButton();
+    }
+
+    private void UpdateSoundEffectsMuteButton()
+    {
         SoundEffectsMuteButton.image.sprite = _isSoundEffectMute ? SpriteSoundEffectsMute : SpriteSoundEffectsUnmute;
     }
 
-    private void SoundEffectsVolumeImageUpdate()
+    private void UpdateSoundEffectsVolumeImage()
     {
         ImageSoundEffectsVolumeLevel.sprite = VolumeLevels[_currentVolumeSoundEffects - 1];
     }
@@ -66,7 +81,7 @@ public class Options : MonoBehaviour
         if (_currentVolumeMusic < MaxVolumeLevel)
         {
             _currentVolumeMusic++;
-            MusicVolumeImageUpdate();
+            UpdateMusicVolumeImage();
         }
     }
 
@@ -75,17 +90,22 @@ public class Options : MonoBehaviour
         if (_currentVolumeMusic > MinVolumeLevel)
         {
             _currentVolumeMusic--;
-            MusicVolumeImageUpdate();
+            UpdateMusicVolumeImage();
         }
     }
 
     public void MuteMusic()
     {
         _isMusicMute = !_isMusicMute;
+        UpdateMusicMuteButton();
+    }
+
+    private void UpdateMusicMuteButton()
+    {
         MusicMuteButton.image.sprite = _isMusicMute ? SpriteMusicMute : SpriteMusicUnmute;
     }
 
-    private void MusicVolumeImageUpdate()
+    private void UpdateMusicVolumeImage()
     {
         ImageMusicVolumeLevel.sprite = VolumeLevels[_currentVolumeMusic - 1];
     }
