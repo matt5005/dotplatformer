@@ -14,6 +14,8 @@ public class GameSettings : MonoBehaviour
     private DateTime _settingsCreated = DateTime.Now;
     public DateTime SettingsCreatedTime => _settingsCreated;
 
+    public int RstartToSceneIndex = SceneIndexes.FirstLevel;
+
     private void Awake()
     {
         var gameSettings = FindObjectsOfType<GameSettings>();

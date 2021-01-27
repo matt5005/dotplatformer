@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelFinish : MonoBehaviour
-{    
+{
     private void OnTriggerEnter2D(Collider2D other)
     {
         LoadNextLevel();
@@ -13,6 +11,14 @@ public class LevelFinish : MonoBehaviour
     private void LoadNextLevel()
     {
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(++currentSceneIndex);
+        var nextSceneIndex = currentSceneIndex + 1;
+
+        var gameSession = FindObjectOfType<GameSettings>();
+        if (gameSession != null)
+        {
+            gameSession.RstartToSceneIndex = nextSceneIndex;
+        }
+
+        SceneManager.LoadScene(nextSceneIndex);
     }
 }

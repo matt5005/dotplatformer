@@ -10,6 +10,8 @@ public class Menu : MonoBehaviour
 
     public void StartFirstLevel()
     {
+        var gameSession = FindObjectOfType<GameSession>();
+        Destroy(gameSession);
         SceneManager.LoadScene(SceneIndexes.FirstLevel, LoadSceneMode.Single);
     }
 
@@ -44,7 +46,10 @@ public class Menu : MonoBehaviour
 
     public void ShowAdvertismentAndRestartLevel()
     {
-        //TODO play ad
-        //TODO start last level
+        //TODO: play advertisment before loading current level
+        var gameSession = FindObjectOfType<GameSettings>();
+        var index = gameSession.RstartToSceneIndex;
+        Destroy(gameSession);
+        SceneManager.LoadScene(index);
     }
 }
