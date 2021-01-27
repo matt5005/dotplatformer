@@ -46,6 +46,13 @@ public class GameSession : MonoBehaviour
         TextScore.text = _playerScore.ToString();
     }
 
+    public void GainLife(int lifesGained = 1)
+    {
+        PlayerLifes += lifesGained;
+        Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {PlayerLifes}");
+        TextLives.text = PlayerLifes.ToString();
+    }
+
     private void ResetGameSession()
     {
         SceneManager.LoadScene(0);
