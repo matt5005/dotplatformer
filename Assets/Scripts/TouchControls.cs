@@ -1,0 +1,61 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TouchControls : MonoBehaviour
+{
+    private const float MovementSpeed = 1f;
+
+    private bool _isMovingLeft = false;
+    private bool _isMovingRight = false;
+
+    public void Jump()
+    {
+        var player = FindObjectOfType<Player>();
+        if (player == null)
+        {
+            return;
+        }
+
+        player.Jump();
+    }
+
+    public void MoveLeftDown()
+    {
+        _isMovingLeft = true;
+    }
+
+    public void MoveLeftUp()
+    {
+        _isMovingLeft = false;
+    }
+
+    public void MoveRightDown()
+    {
+        _isMovingRight = true;
+    }
+
+    public void MoveRightUp()
+    {
+        _isMovingRight = false;
+    }
+
+    private void Update()
+    {
+        var player = FindObjectOfType<Player>();
+        if (player == null)
+        {
+            return;
+        }
+
+        if (_isMovingLeft)
+        {
+            player.Move(new Vector2(-MovementSpeed, 0f));
+        }
+
+        if (_isMovingRight)
+        {
+            player.Move(new Vector2(MovementSpeed, 0f));
+        }
+    }
+}

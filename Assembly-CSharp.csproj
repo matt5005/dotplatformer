@@ -37,8 +37,8 @@
   </PropertyGroup>
   <ItemGroup>
      <Compile Include="Assets\Externals\Input\InputMaster.cs" />
-     <Compile Include="Assets\GameSettings.cs" />
      <Compile Include="Assets\Scripts\Common\GameSession.cs" />
+     <Compile Include="Assets\Scripts\Common\GameSettings.cs" />
      <Compile Include="Assets\Scripts\Common\NameConsts.cs" />
      <Compile Include="Assets\Scripts\Common\ScenePersist.cs" />
      <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
@@ -55,6 +55,7 @@
      <Compile Include="Assets\Scripts\Menus\Options.cs" />
      <Compile Include="Assets\Scripts\Pickups\CoinPickup.cs" />
      <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
+     <Compile Include="Assets\Scripts\TouchControls.cs" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro.cginc" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Overlay.shader" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_Bitmap.shader" />
@@ -67,6 +68,7 @@
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro_Properties.cginc" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro_Surface.cginc" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+     <None Include="Assets\Resources\transparentDark_sheet.xml" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Masking.shader" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF Overlay.shader" />
      <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_Bitmap-Mobile.shader" />

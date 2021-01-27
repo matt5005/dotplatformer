@@ -7,6 +7,7 @@ public class Player : Entity
     private const int EnemyDamageSustained = 60;
     private const int HazardsDamageSustained = 200;
     private const float DeathDelay = 0.75f;
+    private const float DeathKickUp = 12f;
 
     [Header("Input controls")]
     [SerializeField]
@@ -18,9 +19,32 @@ public class Player : Entity
 
     private bool _isAnimatingDamage = false;
 
+    public void Move(Vector2 direction)
+    {
+        if (direction == Vector2.zero)
+        {
+            return;
+        }
+
+        Rigidbody.velocity = new Vector2(Speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
+    }
+
+    public void Jump()
+    {
+        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+        if (!IsAlixe || !isTouchingGround)
+        {
+            return;
+        }
+
+        var speedHorizontalFraction = Rigidbody.velocity.x * 0.33f;
+        Rigidbody.velocity += new Vector2(-speedHorizontalFraction, JumpPower);
+    }
+
     protected override void Die()
     {
         Animator.SetTrigger("Hurt");
+        Rigidbody.velocity = new Vector2(-Rigidbody.velocity.x, DeathKickUp);
         ProcessDeath();
     }
 
@@ -44,16 +68,6 @@ public class Player : Entity
         {
             _movementDirection = Vector2.zero;
         };
-    }
-
-    private void Move(Vector2 direction)
-    {
-        if (direction == Vector2.zero)
-        {
-            return;
-        }
-
-        Rigidbody.velocity = new Vector2(Speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
     }
 
     private void OnEnable()
@@ -100,18 +114,6 @@ public class Player : Entity
         {
             Animator.SetTrigger("Run");
         }
-    }
-
-    private void Jump()
-    {
-        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (!IsAlixe || !isTouchingGround)
-        {
-            return;
-        }
-
-        var speedHorizontalFraction = Rigidbody.velocity.x * 0.33f;
-        Rigidbody.velocity += new Vector2(-speedHorizontalFraction, JumpPower);
     }
 
     private void CollisionWithEnemyHandler()
