@@ -33,7 +33,7 @@ public class GameSession : MonoBehaviour
         }
         else
         {
-            ResetGameSession();
+            LoseMenu();
         }
 
         TextLives.text = PlayerLifes.ToString();
@@ -53,9 +53,9 @@ public class GameSession : MonoBehaviour
         TextLives.text = PlayerLifes.ToString();
     }
 
-    private void ResetGameSession()
+    private void LoseMenu()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(SceneIndexes.Lose);
         Destroy(gameObject);
     }
 

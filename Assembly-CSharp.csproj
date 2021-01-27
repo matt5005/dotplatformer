@@ -41,6 +41,7 @@
      <Compile Include="Assets\Scripts\Common\GameSettings.cs" />
      <Compile Include="Assets\Scripts\Common\NameConsts.cs" />
      <Compile Include="Assets\Scripts\Common\ScenePersist.cs" />
+     <Compile Include="Assets\Scripts\Common\Scenes.cs" />
      <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
      <Compile Include="Assets\Scripts\Dissolve.cs" />
      <Compile Include="Assets\Scripts\Entities\Enemy\Enemy.cs" />

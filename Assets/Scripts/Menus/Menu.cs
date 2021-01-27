@@ -10,12 +10,12 @@ public class Menu : MonoBehaviour
 
     public void StartFirstLevel()
     {
-        SceneManager.LoadScene(1, LoadSceneMode.Single);
+        SceneManager.LoadScene(SceneIndexes.FirstLevel, LoadSceneMode.Single);
     }
 
     public void MainMenu()
     {
-        SceneManager.LoadScene(0, LoadSceneMode.Single);
+        SceneManager.LoadScene(SceneIndexes.Menu, LoadSceneMode.Single);
     }
 
     public void OptionsOpen()
