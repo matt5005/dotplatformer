@@ -41,4 +41,10 @@ public class Menu : MonoBehaviour
         PanelShop.SetActive(false);
         PanelMain.SetActive(true);
     }
+
+    public void ShowAdvertismentAndRestartLevel()
+    {
+        //TODO play ad
+        //TODO start last level
+    }
 }
