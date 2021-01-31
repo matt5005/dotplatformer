@@ -28,22 +28,28 @@ public class EnemyWalker : Enemy
 
     private void AdjustDirection()
     {
-        var isWalkingIntoWall = _bodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+        var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+        if (!areFeetTouchingGround)
+        {
+            return;
+        }
 
+        var isWalkingIntoWall = _bodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
         if (isWalkingIntoWall)
         {
             Flip();
             transform.position = new Vector2(
                 transform.position.x + OffsetOnChangeDirection * transform.localScale.x,
                 transform.position.y);
+            Rigidbody.velocity = -Rigidbody.velocity;
             return;
         }
 
         var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-
         if (!isGroundInFront)
         {
             Flip();
+            Rigidbody.velocity = -Rigidbody.velocity;
             return;
         }
     }
