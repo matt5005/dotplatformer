@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Levels/Level_Tutorial_Enemy_Multiple.unity
     guid: 1ece147e0fd2f6d4ba01e3cb879b3cbe
   - enabled: 1
+    path: Assets/Scenes/Levels/Level_1.unity
+    guid: 1f8391b7ef9b36342aa7af428c76bc44
+  - enabled: 1
     path: Assets/Scenes/WinMenu.unity
     guid: 2e641151a933286439fe52d303479677
   m_configObjects: {}
