@@ -316,7 +316,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4157955826993288851}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -404,10 +404,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 429d9dd48965e984bb866a33cfe5636c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 3.2
-  JumpPower: 12
+  Speed: 1
+  JumpPower: 1
   Durability: 100
   FumesParticleSystem: {fileID: 1985655384566585}
+  TimeToFlyOneDirection: 1
+  TiltAngleOnMove: 5
+  MoveHorizontally: 0
+  MoveVertically: 0
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0

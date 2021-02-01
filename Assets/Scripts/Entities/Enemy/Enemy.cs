@@ -24,5 +24,20 @@ public abstract class Enemy : Entity
         transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
     }
 
-    protected abstract void UpdateAnimationStatus();
+    protected virtual void UpdateAnimationStatus()
+    {
+        if (Durability <= 0)
+        {
+            Animator.SetTrigger("Die");
+            return;
+        }
+
+        if (Mathf.Abs(Rigidbody.velocity.x) > 0)
+        {
+            Animator.SetTrigger("Run");
+            return;
+        }
+
+        Animator.SetTrigger("Idle");
+    }
 }

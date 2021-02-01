@@ -14045,15 +14045,20 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1609970602}
     m_Modifications:
+    - target: {fileID: 2261282628181860057, guid: 27a67e90bb251664d98addb7e7db4db7,
+        type: 3}
+      propertyPath: JumpPower
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: 27a67e90bb251664d98addb7e7db4db7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 26.82294
+      value: 4.43
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: 27a67e90bb251664d98addb7e7db4db7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.214907
+      value: -8.11
       objectReference: {fileID: 0}
     - target: {fileID: 4157955826993288844, guid: 27a67e90bb251664d98addb7e7db4db7,
         type: 3}
