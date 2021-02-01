@@ -7,11 +7,13 @@ public class EnemyWalker : Enemy
     private const float OffsetOnChangeDirection = 0.1f;
 
     private CircleCollider2D _groundScannerCollider = null;
+    private BoxCollider2D _feetCollider = null;
 
     private void Start()
     {
         base.Initialize();
         _groundScannerCollider = GetComponent<CircleCollider2D>();
+        _feetCollider = GetComponent<BoxCollider2D>();
     }
 
     private void Update()

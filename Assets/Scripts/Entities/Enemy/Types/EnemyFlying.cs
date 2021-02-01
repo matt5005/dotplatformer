@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyFly : Enemy
+public class EnemyFlying : Enemy
 {
     protected override void UpdateAnimationStatus()
     {
