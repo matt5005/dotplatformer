@@ -404,14 +404,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 429d9dd48965e984bb866a33cfe5636c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 1
-  JumpPower: 1
-  Durability: 100
-  FumesParticleSystem: {fileID: 1985655384566585}
-  TimeToFlyOneDirection: 1
-  TiltAngleOnMove: 5
-  MoveHorizontally: 0
-  MoveVertically: 0
+  speed: 1.5
+  jumpPower: 1
+  durability: 100
+  fumesParticleSystem: {fileID: 1985655384566585}
+  distanceToFlyHorizontally: 2
+  distanceToFlyVertically: 0.5
+  tiltAngleOnMove: 5
+  moveHorizontally: 1
+  moveVertically: 1
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0
