@@ -9,11 +9,10 @@ namespace Common
     {
         [FormerlySerializedAs("MusicVolumeLevel")] public int musicVolumeLevel = 2;
         [FormerlySerializedAs("SoundEffectsVolumeLevel")] public int soundEffectsVolumeLevel = 2;
-        [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute = false;
-        [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute = false;
+        [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute;
+        [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute;
 
-        private DateTime _settingsCreated = DateTime.Now;
-        public DateTime SettingsCreatedTime => _settingsCreated;
+        private DateTime SettingsCreatedTime { get; } = DateTime.Now;
 
         [FormerlySerializedAs("RstartToSceneIndex")] public int rstartToSceneIndex = SceneIndexes.FirstLevel;
 

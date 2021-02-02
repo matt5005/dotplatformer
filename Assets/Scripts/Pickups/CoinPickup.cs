@@ -18,7 +18,7 @@ namespace Pickups
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
+            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
             if (!isTouchingPlayer)
             {
                 return;

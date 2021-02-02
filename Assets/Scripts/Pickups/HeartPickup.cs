@@ -6,8 +6,8 @@ namespace Pickups
 {
     public class HeartPickup : Pickup
     {
-        [FormerlySerializedAs("LifesGranted")] [SerializeField]
-        private int lifesGranted = 1;
+        [FormerlySerializedAs("LifeGranted")] [SerializeField]
+        private int lifeGranted = 1;
 
         private CircleCollider2D _collider = null;
 
@@ -18,14 +18,14 @@ namespace Pickups
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
+            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
             if (!isTouchingPlayer)
             {
                 return;
             }
 
             var gameSession = FindObjectOfType<GameSession>();
-            gameSession.GainLife(lifesGranted);
+            gameSession.GainLife(lifeGranted);
             base.Pick();
         }
     }

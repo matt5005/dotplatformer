@@ -16,10 +16,10 @@ namespace Common
         [FormerlySerializedAs("TextScore")]
         [Header("HUB")]
         [SerializeField]
-        private TextMeshProUGUI textScore = null;
+        private TextMeshProUGUI textScore;
 
         [FormerlySerializedAs("TextLives")] [SerializeField]
-        private TextMeshProUGUI textLives = null;
+        private TextMeshProUGUI textLives;
 
         [FormerlySerializedAs("PlayerLifes")]
         [Header("Player")]
@@ -27,7 +27,7 @@ namespace Common
         [SerializeField]
         private int playerLifes = 3;
 
-        private int _playerScore = 0;
+        private int _playerScore;
 
         public IEnumerator ProcessPlayerInjury(float delay)
         {

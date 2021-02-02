@@ -10,19 +10,19 @@ namespace Menus
         private const int MinVolumeLevel = 1;
         private const int MaxVolumeLevel = 3;
 
-        [FormerlySerializedAs("VolumeLevels")] [SerializeField] private Sprite[] volumeLevels = null;
-        [FormerlySerializedAs("SpriteMusicMute")] [SerializeField] private Sprite spriteMusicMute = null;
-        [FormerlySerializedAs("SpriteMusicUnmute")] [SerializeField] private Sprite spriteMusicUnmute = null;
-        [FormerlySerializedAs("SpriteSoundEffectsMute")] [SerializeField] private Sprite spriteSoundEffectsMute = null;
-        [FormerlySerializedAs("SpriteSoundEffectsUnmute")] [SerializeField] private Sprite spriteSoundEffectsUnmute = null;
+        [FormerlySerializedAs("VolumeLevels")] [SerializeField] private Sprite[] volumeLevels;
+        [FormerlySerializedAs("SpriteMusicMute")] [SerializeField] private Sprite spriteMusicMute;
+        [FormerlySerializedAs("SpriteMusicUnmute")] [SerializeField] private Sprite spriteMusicUnmute;
+        [FormerlySerializedAs("SpriteSoundEffectsMute")] [SerializeField] private Sprite spriteSoundEffectsMute;
+        [FormerlySerializedAs("SpriteSoundEffectsUnmute")] [SerializeField] private Sprite spriteSoundEffectsUnmute;
 
-        [FormerlySerializedAs("MusicMuteButton")] [SerializeField] private Button musicMuteButton = null;
-        [FormerlySerializedAs("SoundEffectsMuteButton")] [SerializeField] private Button soundEffectsMuteButton = null;
+        [FormerlySerializedAs("MusicMuteButton")] [SerializeField] private Button musicMuteButton;
+        [FormerlySerializedAs("SoundEffectsMuteButton")] [SerializeField] private Button soundEffectsMuteButton;
 
-        [FormerlySerializedAs("ImageMusicVolumeLevel")] [SerializeField] private Image imageMusicVolumeLevel = null;
-        [FormerlySerializedAs("ImageSoundEffectsVolumeLevel")] [SerializeField] private Image imageSoundEffectsVolumeLevel = null;
+        [FormerlySerializedAs("ImageMusicVolumeLevel")] [SerializeField] private Image imageMusicVolumeLevel;
+        [FormerlySerializedAs("ImageSoundEffectsVolumeLevel")] [SerializeField] private Image imageSoundEffectsVolumeLevel;
 
-        private GameSettings _gameSettings = null;
+        private GameSettings _gameSettings;
 
         private void Awake()
         {

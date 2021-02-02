@@ -7,9 +7,9 @@ namespace Menus
 {
     public class Menu : MonoBehaviour
     {
-        [FormerlySerializedAs("PanelMain")] [SerializeField] private GameObject panelMain = null;
-        [FormerlySerializedAs("PanelOptions")] [SerializeField] private GameObject panelOptions = null;
-        [FormerlySerializedAs("PanelShop")] [SerializeField] private GameObject panelShop = null;
+        [FormerlySerializedAs("PanelMain")] [SerializeField] private GameObject panelMain;
+        [FormerlySerializedAs("PanelOptions")] [SerializeField] private GameObject panelOptions;
+        [FormerlySerializedAs("PanelShop")] [SerializeField] private GameObject panelShop;
 
         public void StartFirstLevel()
         {

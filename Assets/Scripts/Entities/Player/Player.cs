@@ -1,4 +1,6 @@
-﻿using Common;
+﻿using System.Collections;
+using System.Linq;
+using Common;
 using Externals.Input;
 using UnityEngine;
 
@@ -32,7 +34,7 @@ namespace Entities.Player
 
         public void Jump()
         {
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (!IsAlive || !isTouchingGround)
             {
                 return;
@@ -71,6 +73,8 @@ namespace Entities.Player
             {
                 _movementDirection = Vector2.zero;
             };
+
+            IsAlive = true;
         }
 
         private void OnEnable()
@@ -91,7 +95,7 @@ namespace Entities.Player
             _playerBodyCollider = GetComponent<CapsuleCollider2D>();
             _playerFeetCollider = GetComponent<BoxCollider2D>();
 
-            IsAlive = true;
+            StartCoroutine(InitiationCoroutine());
         }
 
         private void Update()
@@ -106,6 +110,17 @@ namespace Entities.Player
             UpdateState();
             CollisionWithEnemyHandler();
         }
+        
+        private IEnumerator InitiationCoroutine()
+        {
+            yield return new WaitForEndOfFrame();
+
+            var lamps = FindObjectsOfType<Lamp>()?.Where(x => x.ActivationTime.HasValue).ToList();
+            if (lamps?.Any() ?? false)
+            {
+                transform.position = lamps.OrderByDescending(x => x.ActivationTime).First().transform.position + new Vector3(0f, .25f, 0f);
+            }
+        }
 
         private void UpdateState()
         {
@@ -119,14 +134,14 @@ namespace Entities.Player
                 return;
             }
 
-            var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Hazards));
+            var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Hazards));
             if (isCollidingWithHazard)
             {
                 GetDamage(HazardsDamageSustained);
                 return;
             }
 
-            var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy));
+            var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Enemy));
             if (!isCollidingWithEnemy)
             {
                 return;

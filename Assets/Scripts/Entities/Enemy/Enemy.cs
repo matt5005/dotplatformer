@@ -4,7 +4,11 @@ namespace Entities.Enemy
 {
     public abstract class Enemy : Entity
     {
-        protected CapsuleCollider2D BodyCollider = null;
+        protected CapsuleCollider2D BodyCollider;
+        
+        private static readonly int DieAction = Animator.StringToHash("Die");
+        private static readonly int RunAction = Animator.StringToHash("Run");
+        private static readonly int IdleAction = Animator.StringToHash("Idle");
 
         protected override void Die()
         {
@@ -21,7 +25,9 @@ namespace Entities.Enemy
 
         protected override void Flip()
         {
-            transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
+            var localScale = transform.localScale;
+            localScale = new Vector2(-localScale.x, localScale.y);
+            transform.localScale = localScale;
         }
 
         protected virtual void UpdateAnimationStatus()
@@ -29,17 +35,17 @@ namespace Entities.Enemy
             if (!IsAlive || durability <= 0)
             {
                 Die();
-                Animator.SetTrigger("Die");
+                Animator.SetTrigger(DieAction);
                 return;
             }
 
             if (Mathf.Abs(Rigidbody.velocity.x) > 0)
             {
-                Animator.SetTrigger("Run");
+                Animator.SetTrigger(RunAction);
                 return;
             }
 
-            Animator.SetTrigger("Idle");
+            Animator.SetTrigger(IdleAction);
         }
     }
 }

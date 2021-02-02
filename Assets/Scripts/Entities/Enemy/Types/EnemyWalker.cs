@@ -12,7 +12,7 @@ namespace Entities.Enemy.Types
 
         private void Start()
         {
-            base.Initialize();
+            Initialize();
             _groundScannerCollider = GetComponent<CircleCollider2D>();
             _feetCollider = GetComponent<BoxCollider2D>();
         }
@@ -31,13 +31,13 @@ namespace Entities.Enemy.Types
 
         private void AdjustDirection()
         {
-            var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (!areFeetTouchingGround)
             {
                 return;
             }
 
-            var isWalkingIntoWall = BodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            var isWalkingIntoWall = BodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (isWalkingIntoWall)
             {
                 Flip();
@@ -50,14 +50,13 @@ namespace Entities.Enemy.Types
                 return;
             }
 
-            var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (isGroundInFront)
             {
                 return;
             }
             Flip();
             Rigidbody.velocity = -Rigidbody.velocity;
-            return;
         }
     }
 }

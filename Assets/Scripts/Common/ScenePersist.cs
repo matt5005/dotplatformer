@@ -12,11 +12,13 @@ namespace Common
         {
             get
             {
-                if (_instance == null)
+                if (_instance != null)
                 {
-                    _instance = FindObjectOfType<ScenePersist>();
-                    DontDestroyOnLoad(_instance.gameObject);
+                    return _instance;
                 }
+                
+                _instance = FindObjectOfType<ScenePersist>();
+                DontDestroyOnLoad(_instance.gameObject);
                 return _instance;
             }
         }
@@ -35,11 +37,8 @@ namespace Common
                     Destroy(gameObject);
                     return;
                 }
-                else
-                {
-                    Destroy(_instance.gameObject);
-                    _instance = this;
-                }
+                Destroy(_instance.gameObject);
+                _instance = this;
             }
             _startingIndex = SceneManager.GetActiveScene().buildIndex;
             DontDestroyOnLoad(gameObject);
