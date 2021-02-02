@@ -1,74 +1,80 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.Serialization;
 
-public class EnemyFlying : Enemy
+namespace Entities.Enemy.Types
 {
-    [SerializeField]
-    private GameObject FumesParticleSystem = null;
-
-    [SerializeField]
-    private float DistanceToFlyHorizontally = 1f;
-
-    [SerializeField]
-    private float DistanceToFlyVertically = 0.5f;
-
-    [SerializeField]
-    private int TiltAngleOnMove = 5;
-
-    [SerializeField]
-    private bool MoveHorizontally = false;
-
-    [SerializeField]
-    private bool MoveVertically = false;
-
-    private int _horizontalMovementSign = 1;
-    private int _verticalMovementSign = 1;
-    private Vector3 _initialPosition;
-
-    private void Start()
+    public class EnemyFlying : Enemy
     {
-        base.Initialize();
-        _initialPosition = transform.position;
-    }
+        [FormerlySerializedAs("FumesParticleSystem")] [SerializeField]
+        private GameObject fumesParticleSystem;
 
-    private void Update()
-    {
-        if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
+        [FormerlySerializedAs("DistanceToFlyHorizontally")] [SerializeField]
+        private float distanceToFlyHorizontally = 1f;
+
+        [FormerlySerializedAs("DistanceToFlyVertically")] [SerializeField]
+        private float distanceToFlyVertically = 0.5f;
+
+        [FormerlySerializedAs("TiltAngleOnMove")] [SerializeField]
+        private int tiltAngleOnMove = 5;
+
+        [FormerlySerializedAs("MoveHorizontally")] [SerializeField]
+        private bool moveHorizontally;
+
+        [FormerlySerializedAs("MoveVertically")] [SerializeField]
+        private bool moveVertically;
+
+        private int _horizontalMovementSign = 1;
+        private int _verticalMovementSign = 1;
+        private Vector3 _initialPosition;
+
+        private void Start()
         {
-            var distance = Mathf.Abs((_initialPosition - transform.position).x) - DistanceToFlyHorizontally;
-            transform.position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
-            _horizontalMovementSign = -_horizontalMovementSign;
+            Initialize();
+            _initialPosition = transform.position;
         }
 
-        if (Mathf.Abs((_initialPosition - transform.position).y) > DistanceToFlyVertically)
+        private void Update()
         {
-            var distance = Mathf.Abs((_initialPosition - transform.position).y) - DistanceToFlyVertically;
-            transform.position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
-            _verticalMovementSign = -_verticalMovementSign;
+            if (Mathf.Abs((_initialPosition - transform.position).x) > distanceToFlyHorizontally)
+            {
+                var position = transform.position;
+                var distance = Mathf.Abs((_initialPosition - position).x) - distanceToFlyHorizontally;
+                position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
+                transform.position = position;
+                _horizontalMovementSign = -_horizontalMovementSign;
+            }
+
+            if (Mathf.Abs((_initialPosition - transform.position).y) > distanceToFlyVertically)
+            {
+                var position = transform.position;
+                var distance = Mathf.Abs((_initialPosition - position).y) - distanceToFlyVertically;
+                position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
+                transform.position = position;
+                _verticalMovementSign = -_verticalMovementSign;
+            }
+
+            Move(moveHorizontally ? _horizontalMovementSign : 0, moveVertically ? _verticalMovementSign : 0);
+
+            CleanupAfterDeath();
         }
 
-        Move(MoveHorizontally ? _horizontalMovementSign : 0, MoveVertically ? _verticalMovementSign : 0);
-
-        CleanupAfterDeath();
-    }
-
-    private void Move(int horizontalMovementSign, int verticalMovementSign)
-    {
-        transform.rotation = Quaternion.Euler(0f, 0f, horizontalMovementSign * -TiltAngleOnMove);
-        var horizontalMovement = horizontalMovementSign * Speed;
-        var verticalMovement = verticalMovementSign * JumpPower;
-
-        Rigidbody.velocity = new Vector2(horizontalMovement, verticalMovement);
-    }
-
-    private void CleanupAfterDeath()
-    {
-        if (IsAlixe)
+        private void Move(int horizontalMovementSign, int verticalMovementSign)
         {
-            return;
+            transform.rotation = Quaternion.Euler(0f, 0f, horizontalMovementSign * -tiltAngleOnMove);
+            var horizontalMovement = horizontalMovementSign * speed;
+            var verticalMovement = verticalMovementSign * jumpPower;
+
+            Rigidbody.velocity = new Vector2(horizontalMovement, verticalMovement);
         }
 
-        Destroy(FumesParticleSystem);
+        private void CleanupAfterDeath()
+        {
+            if (IsAlive)
+            {
+                return;
+            }
+
+            Destroy(fumesParticleSystem);
+        }
     }
 }

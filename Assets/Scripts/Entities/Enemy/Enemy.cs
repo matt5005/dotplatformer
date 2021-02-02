@@ -1,44 +1,45 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public abstract class Enemy : Entity
+namespace Entities.Enemy
 {
-    protected CapsuleCollider2D _bodyCollider = null;
-
-    protected override void Die()
+    public abstract class Enemy : Entity
     {
-        IsAlixe = false;
-    }
+        protected CapsuleCollider2D BodyCollider = null;
 
-    protected void Initialize()
-    {
-        Rigidbody = GetComponent<Rigidbody2D>();
-        Animator = GetComponent<Animator>();
-
-        _bodyCollider = GetComponent<CapsuleCollider2D>();
-    }
-
-    protected override void Flip()
-    {
-        transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
-    }
-
-    protected virtual void UpdateAnimationStatus()
-    {
-        if (!IsAlixe || Durability <= 0)
+        protected override void Die()
         {
-            Die();
-            Animator.SetTrigger("Die");
-            return;
+            IsAlive = false;
         }
 
-        if (Mathf.Abs(Rigidbody.velocity.x) > 0)
+        protected void Initialize()
         {
-            Animator.SetTrigger("Run");
-            return;
+            Rigidbody = GetComponent<Rigidbody2D>();
+            Animator = GetComponent<Animator>();
+
+            BodyCollider = GetComponent<CapsuleCollider2D>();
         }
 
-        Animator.SetTrigger("Idle");
+        protected override void Flip()
+        {
+            transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
+        }
+
+        protected virtual void UpdateAnimationStatus()
+        {
+            if (!IsAlive || durability <= 0)
+            {
+                Die();
+                Animator.SetTrigger("Die");
+                return;
+            }
+
+            if (Mathf.Abs(Rigidbody.velocity.x) > 0)
+            {
+                Animator.SetTrigger("Run");
+                return;
+            }
+
+            Animator.SetTrigger("Idle");
+        }
     }
 }

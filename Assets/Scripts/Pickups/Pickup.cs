@@ -1,11 +1,12 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class Pickup : MonoBehaviour
+namespace Pickups
 {
-    protected virtual void Pick()
+    public class Pickup : MonoBehaviour
     {
-        Destroy(gameObject);
+        protected virtual void Pick()
+        {
+            Destroy(gameObject);
+        }
     }
 }

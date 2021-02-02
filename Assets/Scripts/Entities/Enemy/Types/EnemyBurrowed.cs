@@ -1,11 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class EnemyBurrowed : Enemy
+﻿namespace Entities.Enemy.Types
 {
-    protected override void UpdateAnimationStatus()
+    public class EnemyBurrowed : Enemy
     {
-        throw new System.NotImplementedException();
+        protected override void UpdateAnimationStatus()
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }

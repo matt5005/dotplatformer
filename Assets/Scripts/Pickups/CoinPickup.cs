@@ -1,29 +1,32 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using Common;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class CoinPickup : Pickup
+namespace Pickups
 {
-    [SerializeField]
-    private int Amount = 100;
-
-    private CircleCollider2D _collider = null;
-
-    private void Start()
+    public class CoinPickup : Pickup
     {
-        _collider = GetComponent<CircleCollider2D>();
-    }
+        [FormerlySerializedAs("Amount")] [SerializeField]
+        private int amount = 100;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
-        if (!isTouchingPlayer)
+        private CircleCollider2D _collider = null;
+
+        private void Start()
         {
-            return;
+            _collider = GetComponent<CircleCollider2D>();
         }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
+            if (!isTouchingPlayer)
+            {
+                return;
+            }
         
-        var gameSession = FindObjectOfType<GameSession>();
-        gameSession.GainScore(Amount);
-        base.Pick();
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession.GainScore(amount);
+            base.Pick();
+        }
     }
 }

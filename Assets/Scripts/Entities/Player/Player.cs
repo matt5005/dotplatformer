@@ -1,157 +1,138 @@
-﻿using System;
-using System.Collections;
+﻿using Common;
+using Externals.Input;
 using UnityEngine;
 
-public class Player : Entity
+namespace Entities.Player
 {
-    private const int EnemyDamageSustained = 60;
-    private const int HazardsDamageSustained = 200;
-    private const float DeathDelay = 0.75f;
-    private const float DeathKickUp = 12f;
-
-    [Header("Input controls")]
-    [SerializeField]
-    public InputMaster Controls;
-
-    private CapsuleCollider2D _playerBodyCollider = null;
-    private BoxCollider2D _playerFeetCollider = null;
-    private Vector2 _movementDirection = Vector2.zero;
-
-    private bool _isAnimatingDamage = false;
-
-    public void Move(Vector2 direction)
+    public class Player : Entity
     {
-        if (direction == Vector2.zero)
+        private const int EnemyDamageSustained = 60;
+        private const int HazardsDamageSustained = 200;
+        private const float DeathDelay = 0.75f;
+        private const float DeathKickUp = 12f;
+
+        [Header("Input controls")]
+        private InputMaster _controls;
+
+        private CapsuleCollider2D _playerBodyCollider;
+        private BoxCollider2D _playerFeetCollider;
+        private Vector2 _movementDirection = Vector2.zero;
+
+        private static readonly int Hurt = Animator.StringToHash("Hurt");
+
+        public void Move(Vector2 direction)
         {
-            return;
-        }
-
-        Rigidbody.velocity = new Vector2(Speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
-    }
-
-    public void Jump()
-    {
-        var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (!IsAlixe || !isTouchingGround)
-        {
-            return;
-        }
-
-        var speedHorizontalFraction = Rigidbody.velocity.x * 0.33f;
-        Rigidbody.velocity += new Vector2(-speedHorizontalFraction, JumpPower);
-    }
-
-    protected override void Die()
-    {
-        Animator.SetTrigger("Hurt");
-        Rigidbody.velocity = new Vector2(-Rigidbody.velocity.x, DeathKickUp);
-        ProcessDeath();
-    }
-
-    private void ProcessDeath()
-    {
-        IsAlixe = false;
-
-        var gameSession = FindObjectOfType<GameSession>();
-        StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
-    }
-
-    private void Awake()
-    {
-        Controls = new InputMaster();
-        Controls.Player.Jump.performed += _ => Jump();
-        Controls.Player.Move.performed += ctx =>
-        {
-            _movementDirection = ctx.ReadValue<Vector2>();
-        };
-        Controls.Player.Move.canceled += _ =>
-        {
-            _movementDirection = Vector2.zero;
-        };
-    }
-
-    private void OnEnable()
-    {
-        Controls.Enable();
-    }
-
-    private void OnDisable()
-    {
-        Controls.Disable();
-    }
-
-    private void Start()
-    {
-        Rigidbody = GetComponent<Rigidbody2D>();
-        Animator = GetComponent<Animator>();
-
-        _playerBodyCollider = GetComponent<CapsuleCollider2D>();
-        _playerFeetCollider = GetComponent<BoxCollider2D>();
-
-        IsAlixe = true;
-    }
-
-    private void Update()
-    {
-        if (!IsAlixe)
-        {
-            return;
-        }
-
-        Move(_movementDirection);
-        Flip();
-        UpdateState();
-        CollisionWithEnemyHandler();
-    }
-
-    private void UpdateState()
-    {
-        if (Rigidbody.velocity == Vector2.zero)
-        {
-            Animator.SetTrigger("Idle");
-        }
-        else
-        {
-            Animator.SetTrigger("Run");
-        }
-    }
-
-    private void CollisionWithEnemyHandler()
-    {
-        if (!IsAlixe || _isAnimatingDamage)
-        {
-            return;
-        }
-
-        var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Hazards));
-        if (isCollidingWithHazard)
-        {
-            var dissolve = GetComponent<Dissolve>();
-            if (dissolve != null)
+            if (direction == Vector2.zero)
             {
-                GetDamage(HazardsDamageSustained);
+                return;
             }
 
-            return;
+            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
         }
 
-        var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy));
-        if (!isCollidingWithEnemy)
+        public void Jump()
         {
-            return;
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            if (!IsAlive || !isTouchingGround)
+            {
+                return;
+            }
+
+            var velocity = Rigidbody.velocity;
+            var speedHorizontalFraction = velocity.x * 0.33f;
+            velocity += new Vector2(-speedHorizontalFraction, jumpPower);
+            Rigidbody.velocity = velocity;
         }
 
-        GetDamage(EnemyDamageSustained);
-
-        if (!IsAlixe)
+        protected override void Die()
         {
-            return;
+            Animator.SetTrigger(Hurt);
+            Rigidbody.velocity = new Vector2(-Rigidbody.velocity.x, DeathKickUp);
+            ProcessDeath();
         }
-    }
 
-    private IEnumerator ExecuteAfterTime(float timeInSeconds, Action callback)
-    {
-        yield return new WaitForSeconds(timeInSeconds);
-        callback();
+        private void ProcessDeath()
+        {
+            IsAlive = false;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
+        }
+
+        private void Awake()
+        {
+            _controls = new InputMaster();
+            _controls.Player.Jump.performed += _ => Jump();
+            _controls.Player.Move.performed += ctx =>
+            {
+                _movementDirection = ctx.ReadValue<Vector2>();
+            };
+            _controls.Player.Move.canceled += _ =>
+            {
+                _movementDirection = Vector2.zero;
+            };
+        }
+
+        private void OnEnable()
+        {
+            _controls.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _controls.Disable();
+        }
+
+        private void Start()
+        {
+            Rigidbody = GetComponent<Rigidbody2D>();
+            Animator = GetComponent<Animator>();
+
+            _playerBodyCollider = GetComponent<CapsuleCollider2D>();
+            _playerFeetCollider = GetComponent<BoxCollider2D>();
+
+            IsAlive = true;
+        }
+
+        private void Update()
+        {
+            if (!IsAlive)
+            {
+                return;
+            }
+
+            Move(_movementDirection);
+            Flip();
+            UpdateState();
+            CollisionWithEnemyHandler();
+        }
+
+        private void UpdateState()
+        {
+            Animator.SetTrigger(Rigidbody.velocity == Vector2.zero ? "Idle" : "Run");
+        }
+
+        private void CollisionWithEnemyHandler()
+        {
+            if (!IsAlive)
+            {
+                return;
+            }
+
+            var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Hazards));
+            if (isCollidingWithHazard)
+            {
+                GetDamage(HazardsDamageSustained);
+                return;
+            }
+
+            var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Enemy));
+            if (!isCollidingWithEnemy)
+            {
+                return;
+            }
+
+            GetDamage(EnemyDamageSustained);
+        }
     }
 }

@@ -2,88 +2,95 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
-public class GameSession : MonoBehaviour
+namespace Common
 {
-    [Range(0.01f, 3f)]
-    [SerializeField]
-    public float GameSpeed = 1f;
-
-    [Header("HUB")]
-    [SerializeField]
-    private TextMeshProUGUI TextScore = null;
-
-    [SerializeField]
-    private TextMeshProUGUI TextLives = null;
-
-    [Header("Player")]
-    [Range(1, 6)]
-    [SerializeField]
-    private int PlayerLifes = 3;
-
-    private int _playerScore = 0;
-
-    public IEnumerator ProcessPlayerInjury(float delay)
+    public class GameSession : MonoBehaviour
     {
-        yield return new WaitForSecondsRealtime(delay);
+        [FormerlySerializedAs("GameSpeed")]
+        [Range(0.01f, 3f)]
+        [SerializeField]
+        public float gameSpeed = 1f;
 
-        if (PlayerLifes > 1)
+        [FormerlySerializedAs("TextScore")]
+        [Header("HUB")]
+        [SerializeField]
+        private TextMeshProUGUI textScore = null;
+
+        [FormerlySerializedAs("TextLives")] [SerializeField]
+        private TextMeshProUGUI textLives = null;
+
+        [FormerlySerializedAs("PlayerLifes")]
+        [Header("Player")]
+        [Range(1, 6)]
+        [SerializeField]
+        private int playerLifes = 3;
+
+        private int _playerScore = 0;
+
+        public IEnumerator ProcessPlayerInjury(float delay)
         {
-            PlayerLoseLife();
+            yield return new WaitForSecondsRealtime(delay);
+
+            if (playerLifes > 1)
+            {
+                PlayerLoseLife();
+            }
+            else
+            {
+                LoseMenu();
+            }
+
+            textLives.text = playerLifes.ToString();
         }
-        else
+
+        public void GainScore(int score)
         {
-            LoseMenu();
+            _playerScore += score;
+            Debug.Log($"Score gained ({score}), total score: {_playerScore}");
+            textScore.text = _playerScore.ToString();
         }
 
-        TextLives.text = PlayerLifes.ToString();
-    }
-
-    public void GainScore(int score)
-    {
-        _playerScore += score;
-        Debug.Log($"Score gained ({score}), total score: {_playerScore}");
-        TextScore.text = _playerScore.ToString();
-    }
-
-    public void GainLife(int lifesGained = 1)
-    {
-        PlayerLifes += lifesGained;
-        Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {PlayerLifes}");
-        TextLives.text = PlayerLifes.ToString();
-    }
-
-    private void LoseMenu()
-    {
-        SceneManager.LoadScene(SceneIndexes.Lose);
-        Destroy(gameObject);
-    }
-
-    private void PlayerLoseLife()
-    {
-        PlayerLifes--;
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex);
-    }
-
-    private void Awake()
-    {
-        var gameSessionsCount = FindObjectsOfType<GameSession>().Length;
-        if (gameSessionsCount > 1)
+        public void GainLife(int lifesGained = 1)
         {
+            playerLifes += lifesGained;
+            Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {playerLifes}");
+            textLives.text = playerLifes.ToString();
+        }
+
+        private void LoseMenu()
+        {
+            SceneManager.LoadScene(SceneIndexes.Lose);
             Destroy(gameObject);
         }
-        else
+
+        private void PlayerLoseLife()
         {
-            DontDestroyOnLoad(gameObject);
+            playerLifes--;
+            var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+            SceneManager.LoadScene(currentSceneIndex);
         }
 
-        TextLives.text = PlayerLifes.ToString();
-        TextScore.text = _playerScore.ToString();
-    }
+        private void Awake()
+        {
+            var gameSessionsCount = FindObjectsOfType<GameSession>().Length;
+            if (gameSessionsCount > 1)
+            {
+                Destroy(gameObject);
+            }
+            else
+            {
+                DontDestroyOnLoad(gameObject);
+            }
 
-    private void Update()
-    {
-        Time.timeScale = GameSpeed;
+            textLives.text = playerLifes.ToString();
+            textScore.text = _playerScore.ToString();
+        }
+
+        private void Update()
+        {
+            Time.timeScale = gameSpeed;
+        }
     }
 }

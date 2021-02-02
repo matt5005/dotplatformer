@@ -1,41 +1,50 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
-public abstract class Entity : MonoBehaviour
+namespace Entities
 {
-    [Header("Basic attributes")]
-    [SerializeField]
-    protected float Speed = 3.2f;
-    [SerializeField]
-    protected float JumpPower = 12f;
-    [SerializeField]
-    protected float Durability = 100f;
-
-    protected Animator Animator;
-    protected Rigidbody2D Rigidbody;
-
-    protected bool IsAlixe = true;
-
-    private float _damageSustained;
-    public float TotalDurability => Durability - _damageSustained;
-
-    protected virtual void Flip()
+    public abstract class Entity : MonoBehaviour
     {
-        bool hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
-        if (hasHorizontalSpeed)
+        [FormerlySerializedAs("Speed")]
+        [Header("Basic attributes")]
+        [SerializeField]
+        protected float speed = 3.2f;
+        [FormerlySerializedAs("JumpPower")] [SerializeField]
+        protected float jumpPower = 12f;
+        [FormerlySerializedAs("Durability")] [SerializeField]
+        protected float durability = 100f;
+
+        protected Animator Animator;
+        protected Rigidbody2D Rigidbody;
+
+        protected bool IsAlive = true;
+
+        private float _damageSustained;
+        private float TotalDurability => durability - _damageSustained;
+
+        protected virtual void Flip()
         {
+            var hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
+            if (!hasHorizontalSpeed)
+            {
+                return;
+            }
+            
             var directionSign = Mathf.Sign(Rigidbody.velocity.x);
-            transform.localScale = new Vector2(Mathf.Abs(transform.localScale.x) * directionSign, transform.localScale.y);
+            var localScale = transform.localScale;
+            localScale = new Vector2(Mathf.Abs(localScale.x) * directionSign, localScale.y);
+            transform.localScale = localScale;
         }
-    }
 
-    protected abstract void Die();
+        protected abstract void Die();
 
-    public virtual void GetDamage(float damage)
-    {
-        _damageSustained += damage;
-        if (TotalDurability <= 0)
+        protected virtual void GetDamage(float damage)
         {
-            Die();
+            _damageSustained += damage;
+            if (TotalDurability <= 0)
+            {
+                Die();
+            }
         }
     }
 }

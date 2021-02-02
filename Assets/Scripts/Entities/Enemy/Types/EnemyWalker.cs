@@ -1,55 +1,60 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using Common;
 using UnityEngine;
 
-public class EnemyWalker : Enemy
+namespace Entities.Enemy.Types
 {
-    private const float OffsetOnChangeDirection = 0.1f;
-
-    private CircleCollider2D _groundScannerCollider = null;
-    private BoxCollider2D _feetCollider = null;
-
-    private void Start()
+    public class EnemyWalker : Enemy
     {
-        base.Initialize();
-        _groundScannerCollider = GetComponent<CircleCollider2D>();
-        _feetCollider = GetComponent<BoxCollider2D>();
-    }
+        private const float OffsetOnChangeDirection = 0.1f;
 
-    private void Update()
-    {
-        Move();
-        AdjustDirection();
-        UpdateAnimationStatus();
-    }
+        private CircleCollider2D _groundScannerCollider;
+        private BoxCollider2D _feetCollider;
 
-    private void Move()
-    {
-        Rigidbody.velocity = new Vector2(Speed * Mathf.Sign(transform.localScale.x), Rigidbody.velocity.y);
-    }
-
-    private void AdjustDirection()
-    {
-        var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (!areFeetTouchingGround)
+        private void Start()
         {
-            return;
+            base.Initialize();
+            _groundScannerCollider = GetComponent<CircleCollider2D>();
+            _feetCollider = GetComponent<BoxCollider2D>();
         }
 
-        var isWalkingIntoWall = _bodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (isWalkingIntoWall)
+        private void Update()
         {
-            Flip();
-            transform.position = new Vector2(
-                transform.position.x + OffsetOnChangeDirection * transform.localScale.x,
-                transform.position.y);
-            Rigidbody.velocity = -Rigidbody.velocity;
-            return;
+            Move();
+            AdjustDirection();
+            UpdateAnimationStatus();
         }
 
-        var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
-        if (!isGroundInFront)
+        private void Move()
         {
+            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(transform.localScale.x), Rigidbody.velocity.y);
+        }
+
+        private void AdjustDirection()
+        {
+            var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            if (!areFeetTouchingGround)
+            {
+                return;
+            }
+
+            var isWalkingIntoWall = BodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            if (isWalkingIntoWall)
+            {
+                Flip();
+                var transformPosition = transform.position;
+                transformPosition = new Vector2(
+                    transformPosition.x + OffsetOnChangeDirection * transform.localScale.x,
+                    transformPosition.y);
+                transform.position = transformPosition;
+                Rigidbody.velocity = -Rigidbody.velocity;
+                return;
+            }
+
+            var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Ground));
+            if (isGroundInFront)
+            {
+                return;
+            }
             Flip();
             Rigidbody.velocity = -Rigidbody.velocity;
             return;

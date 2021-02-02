@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Common;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelFinish : MonoBehaviour
@@ -16,7 +17,7 @@ public class LevelFinish : MonoBehaviour
         var gameSession = FindObjectOfType<GameSettings>();
         if (gameSession != null)
         {
-            gameSession.RstartToSceneIndex = nextSceneIndex;
+            gameSession.rstartToSceneIndex = nextSceneIndex;
         }
 
         SceneManager.LoadScene(nextSceneIndex);

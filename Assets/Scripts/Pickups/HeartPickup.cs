@@ -1,29 +1,32 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using Common;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class HeartPickup : Pickup
+namespace Pickups
 {
-    [SerializeField]
-    private int LifesGranted = 1;
-
-    private CircleCollider2D _collider = null;
-
-    private void Start()
+    public class HeartPickup : Pickup
     {
-        _collider = GetComponent<CircleCollider2D>();
-    }
+        [FormerlySerializedAs("LifesGranted")] [SerializeField]
+        private int lifesGranted = 1;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
-        if (!isTouchingPlayer)
+        private CircleCollider2D _collider = null;
+
+        private void Start()
         {
-            return;
+            _collider = GetComponent<CircleCollider2D>();
         }
 
-        var gameSession = FindObjectOfType<GameSession>();
-        gameSession.GainLife(LifesGranted);
-        base.Pick();
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConsts.Layers.Player));
+            if (!isTouchingPlayer)
+            {
+                return;
+            }
+
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession.GainLife(lifesGranted);
+            base.Pick();
+        }
     }
 }

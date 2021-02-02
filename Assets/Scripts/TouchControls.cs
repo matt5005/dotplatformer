@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Entities.Player;
 using UnityEngine;
 
 public class TouchControls : MonoBehaviour

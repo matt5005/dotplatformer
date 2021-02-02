@@ -1,38 +1,40 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class GameSettings : MonoBehaviour
+namespace Common
 {
-    public int MusicVolumeLevel = 2;
-    public int SoundEffectsVolumeLevel = 2;
-    public bool IsMusicMute = false;
-    public bool IsSoundEffectMute = false;
-
-    private DateTime _settingsCreated = DateTime.Now;
-    public DateTime SettingsCreatedTime => _settingsCreated;
-
-    public int RstartToSceneIndex = SceneIndexes.FirstLevel;
-
-    private void Awake()
+    public class GameSettings : MonoBehaviour
     {
-        var gameSettings = FindObjectsOfType<GameSettings>();
-        if (gameSettings.Length > 1)
+        [FormerlySerializedAs("MusicVolumeLevel")] public int musicVolumeLevel = 2;
+        [FormerlySerializedAs("SoundEffectsVolumeLevel")] public int soundEffectsVolumeLevel = 2;
+        [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute = false;
+        [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute = false;
+
+        private DateTime _settingsCreated = DateTime.Now;
+        public DateTime SettingsCreatedTime => _settingsCreated;
+
+        [FormerlySerializedAs("RstartToSceneIndex")] public int rstartToSceneIndex = SceneIndexes.FirstLevel;
+
+        private void Awake()
         {
-            var minDate = gameSettings.Min(x => x.SettingsCreatedTime);
-            foreach (var settings in gameSettings)
+            var gameSettings = FindObjectsOfType<GameSettings>();
+            if (gameSettings.Length > 1)
             {
-                if (settings.SettingsCreatedTime != minDate)
+                var minDate = gameSettings.Min(x => x.SettingsCreatedTime);
+                foreach (var settings in gameSettings)
                 {
-                    Destroy(gameObject);
+                    if (settings.SettingsCreatedTime != minDate)
+                    {
+                        Destroy(gameObject);
+                    }
                 }
             }
-        }
-        else
-        {
-            DontDestroyOnLoad(gameObject);
+            else
+            {
+                DontDestroyOnLoad(gameObject);
+            }
         }
     }
 }

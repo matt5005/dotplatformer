@@ -1,7 +1,10 @@
-public enum TransitionAnimationType
+namespace Common
 {
-    Undefined,
-    Crossfade,
-    CircleWipe,
-    SwipeFromTop
+    public enum TransitionAnimationType
+    {
+        Undefined,
+        Crossfade,
+        CircleWipe,
+        SwipeFromTop
+    }
 }
