@@ -49,6 +49,8 @@ public class EnemyFlying : Enemy
         }
 
         Move(MoveHorizontally ? _horizontalMovementSign : 0, MoveVertically ? _verticalMovementSign : 0);
+
+        CleanupAfterDeath();
     }
 
     private void Move(int horizontalMovementSign, int verticalMovementSign)
@@ -58,5 +60,15 @@ public class EnemyFlying : Enemy
         var verticalMovement = verticalMovementSign * JumpPower;
 
         Rigidbody.velocity = new Vector2(horizontalMovement, verticalMovement);
+    }
+
+    private void CleanupAfterDeath()
+    {
+        if (IsAlixe)
+        {
+            return;
+        }
+
+        Destroy(FumesParticleSystem);
     }
 }

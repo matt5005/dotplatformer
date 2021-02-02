@@ -8,7 +8,7 @@ public abstract class Enemy : Entity
 
     protected override void Die()
     {
-        throw new System.NotImplementedException();
+        IsAlixe = false;
     }
 
     protected void Initialize()
@@ -26,8 +26,9 @@ public abstract class Enemy : Entity
 
     protected virtual void UpdateAnimationStatus()
     {
-        if (Durability <= 0)
+        if (!IsAlixe || Durability <= 0)
         {
+            Die();
             Animator.SetTrigger("Die");
             return;
         }
