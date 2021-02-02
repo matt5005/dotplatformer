@@ -8,10 +8,10 @@ public class EnemyFlying : Enemy
     private GameObject FumesParticleSystem = null;
 
     [SerializeField]
-    private float TimeToFlyHorizontally = 1f;
+    private float DistanceToFlyHorizontally = 1f;
 
     [SerializeField]
-    private float TimeToFlyVertically = 0.5f;
+    private float DistanceToFlyVertically = 0.5f;
 
     [SerializeField]
     private int TiltAngleOnMove = 5;
@@ -22,31 +22,30 @@ public class EnemyFlying : Enemy
     [SerializeField]
     private bool MoveVertically = false;
 
-    private float _timeSpentFlyingHorizontally = 0f;
-    private float _timeSpentFlyingVertically = 0f;
-    private int _horizontalMovementSign = -1;
-    private int _verticalMovementSign = -1;
+    private int _horizontalMovementSign = 1;
+    private int _verticalMovementSign = 1;
+    private Vector3 _initialPosition;
 
     private void Start()
     {
         base.Initialize();
+        _initialPosition = transform.position;
     }
 
     private void Update()
     {
-        _timeSpentFlyingHorizontally += Time.deltaTime;
-        _timeSpentFlyingVertically += Time.deltaTime;
-        
-        if (_timeSpentFlyingHorizontally > TimeToFlyHorizontally)
+        if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
         {
+            var distance = Mathf.Abs((_initialPosition - transform.position).x) - DistanceToFlyHorizontally;
+            transform.position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
             _horizontalMovementSign = -_horizontalMovementSign;
-            _timeSpentFlyingHorizontally = 0f;
         }
-        
-        if (_timeSpentFlyingVertically > TimeToFlyVertically)
+
+        if (Mathf.Abs((_initialPosition - transform.position).y) > DistanceToFlyVertically)
         {
+            var distance = Mathf.Abs((_initialPosition - transform.position).y) - DistanceToFlyVertically;
+            transform.position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
             _verticalMovementSign = -_verticalMovementSign;
-            _timeSpentFlyingVertically = 0f;
         }
 
         Move(MoveHorizontally ? _horizontalMovementSign : 0, MoveVertically ? _verticalMovementSign : 0);
