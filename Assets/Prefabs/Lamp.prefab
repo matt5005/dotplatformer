@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7057999991306637550}
   - component: {fileID: 7057999991306637551}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: DimLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ GameObject:
   - component: {fileID: 7057999991744620239}
   - component: {fileID: 4399684330052845031}
   - component: {fileID: 3455498804872221875}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Lamp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,10 +194,19 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7057999991744620238}
     m_Modifications:
+    - target: {fileID: 32566903, guid: 2ebb6869253e74042bd80cee5a4c16fe, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 2237021349707053330, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
       propertyPath: m_PointLightOuterRadius
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2612328366689327659, guid: 2ebb6869253e74042bd80cee5a4c16fe,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 4110442932929736633, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
@@ -254,6 +263,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5180731595696646426, guid: 2ebb6869253e74042bd80cee5a4c16fe,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 9214310062903821840, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
       propertyPath: m_Name
@@ -263,6 +277,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9214310062903821840, guid: 2ebb6869253e74042bd80cee5a4c16fe,
+        type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2ebb6869253e74042bd80cee5a4c16fe, type: 3}

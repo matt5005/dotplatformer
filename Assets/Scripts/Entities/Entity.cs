@@ -17,7 +17,7 @@ namespace Entities
         protected Animator Animator;
         protected Rigidbody2D Rigidbody;
 
-        protected bool IsAlive = true;
+        public bool IsAlive { get; protected set; } = true;
 
         private float _damageSustained;
         private float TotalDurability => durability - _damageSustained;

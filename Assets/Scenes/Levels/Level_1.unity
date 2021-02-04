@@ -14909,7 +14909,7 @@ PrefabInstance:
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: 3.75
       objectReference: {fileID: 0}
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
@@ -17983,7 +17983,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.4236956
+      value: 4.1736956
       objectReference: {fileID: 0}
     - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17993,6 +17993,10 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 1049331696}
+    - target: {fileID: 1901137188, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
+      propertyPath: m_Lens.m_SensorSize.x
+      value: 1.7780083
+      objectReference: {fileID: 0}
     - target: {fileID: 1901137189, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_BoundingShape2D
       value: 

@@ -8,12 +8,12 @@ using UnityEngine;
 public class Lamp : MonoBehaviour
 {
     public DateTime? ActivationTime { get; private set; } = null;
-    
+
     [SerializeField]
     private GameObject lights;
-    
+
     private CircleCollider2D _radarCollider;
-    
+
     private void Start()
     {
         _radarCollider = GetComponent<CircleCollider2D>();
@@ -23,6 +23,11 @@ public class Lamp : MonoBehaviour
     {
         var isPlayerInRange = _radarCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
         if (!isPlayerInRange)
+        {
+            return;
+        }
+
+        if (!FindObjectOfType<Player>().IsAlive)
         {
             return;
         }

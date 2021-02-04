@@ -9,7 +9,7 @@ public class LevelFinish : MonoBehaviour
         LoadNextLevel();
     }
 
-    private void LoadNextLevel()
+    private static void LoadNextLevel()
     {
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         var nextSceneIndex = currentSceneIndex + 1;
@@ -17,7 +17,7 @@ public class LevelFinish : MonoBehaviour
         var gameSession = FindObjectOfType<GameSettings>();
         if (gameSession != null)
         {
-            gameSession.rstartToSceneIndex = nextSceneIndex;
+            gameSession.restartToSceneIndex = nextSceneIndex;
         }
 
         SceneManager.LoadScene(nextSceneIndex);

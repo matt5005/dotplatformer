@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -29,6 +31,8 @@ namespace Common
 
         private int _playerScore;
 
+        private DateTime SessionCreatedTime { get; } = DateTime.Now;
+
         public IEnumerator ProcessPlayerInjury(float delay)
         {
             yield return new WaitForSecondsRealtime(delay);
@@ -39,6 +43,7 @@ namespace Common
             }
             else
             {
+                PlayerLoseLife(false);
                 LoseMenu();
             }
 
@@ -59,13 +64,12 @@ namespace Common
             textLives.text = playerLifes.ToString();
         }
 
-        private void LoseMenu()
+        private static void LoseMenu()
         {
             SceneManager.LoadScene(SceneIndexes.Lose);
-            Destroy(gameObject);
         }
 
-        private void PlayerLoseLife()
+        private void PlayerLoseLife(bool processSceneReloading = true)
         {
             playerLifes--;
             var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -74,7 +78,7 @@ namespace Common
 
         private void Awake()
         {
-            var gameSessionsCount = FindObjectsOfType<GameSession>().Length;
+            var gameSessionsCount = FindObjectsOfType<GameSession>()?.Length ?? 0;
             if (gameSessionsCount > 1)
             {
                 Destroy(gameObject);

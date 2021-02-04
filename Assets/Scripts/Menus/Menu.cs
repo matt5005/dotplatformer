@@ -50,9 +50,16 @@ namespace Menus
         public void ShowAdvertismentAndRestartLevel()
         {
             //TODO: play advertisment before loading current level
-            var gameSession = FindObjectOfType<GameSettings>();
-            var index = gameSession.rstartToSceneIndex;
-            Destroy(gameSession);
+            var gameSettings = FindObjectOfType<GameSettings>();
+            var index = gameSettings.restartToSceneIndex;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            if (gameSession == null)
+            {
+                return;
+            }
+            gameSession.GainLife(1);
+
             SceneManager.LoadScene(index);
         }
     }

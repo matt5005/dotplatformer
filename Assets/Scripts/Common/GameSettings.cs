@@ -14,7 +14,7 @@ namespace Common
 
         private DateTime SettingsCreatedTime { get; } = DateTime.Now;
 
-        [FormerlySerializedAs("RstartToSceneIndex")] public int rstartToSceneIndex = SceneIndexes.FirstLevel;
+        [FormerlySerializedAs("RestartToSceneIndex")] public int restartToSceneIndex = SceneIndexes.FirstLevel;
 
         private void Awake()
         {
