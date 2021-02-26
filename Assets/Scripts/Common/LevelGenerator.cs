@@ -63,10 +63,40 @@ namespace Common
                 }
             }
 
+            for (var x = -1; x <= 30; x++)
+            {
+                foregroundTilemap.SetTile(new Vector3Int(x, -1, 0), foregroundRuleTile);
+                foregroundTilemap.SetTile(new Vector3Int(x, 10, 0), foregroundRuleTile);
+            }
+
+            for (var y = 0; y < 10; y++)
+            {
+                foregroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundRuleTile);
+                foregroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundRuleTile);
+            }
+
             for (var index = 0; index < entry.Count; index++)
             {
                 var tile = entry[index];
                 var x = index % 10;
+                var y = index / 10;
+
+                DrawTileByType(tile, x, 9 - y, backgroundTile);
+            }
+
+            for (var index = 0; index < middle.Count; index++)
+            {
+                var tile = middle[index];
+                var x = (index % 10) + 10;
+                var y = index / 10;
+
+                DrawTileByType(tile, x, 9 - y, backgroundTile);
+            }
+
+            for (var index = 0; index < exit.Count; index++)
+            {
+                var tile = exit[index];
+                var x = (index % 10) + 20;
                 var y = index / 10;
 
                 DrawTileByType(tile, x, 9 - y, backgroundTile);
@@ -78,14 +108,23 @@ namespace Common
             switch (tileType)
             {
                 case TileType.Ground:
-                    foregroundTilemap.SetTile(new Vector3Int(x, y, 0), foregroundRuleTile);
-                    break;
-
+                    {
+                        foregroundTilemap.SetTile(new Vector3Int(x, y, 0), foregroundRuleTile);
+                        break;
+                    }
                 case TileType.Coin:
                     {
-                        var scenePersist = FindObjectOfType<ScenePersist>();
-                        var coinPickup = Instantiate(coin, scenePersist.transform);
-                        coinPickup.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
+                        InstantiateScenePersistObject(coin, x, y);
+                        break;
+                    }
+                case TileType.Heart:
+                    {
+                        InstantiateScenePersistObject(heart, x, y);
+                        break;
+                    }
+                case TileType.Lamp:
+                    {
+                        InstantiateScenePersistObject(lamp, x, y);
                         break;
                     }
                 case TileType.Player:
@@ -98,9 +137,18 @@ namespace Common
                         break;
                     }
                 case TileType.Spikes:
-                    hazardsTilemap.SetTile(new Vector3Int(x, y, 0), hazardsTile);
-                    break;
+                    {
+                        hazardsTilemap.SetTile(new Vector3Int(x, y, 0), hazardsTile);
+                        break;
+                    }
             }
+        }
+
+        private void InstantiateScenePersistObject(MonoBehaviour obj, int x, int y)
+        {
+            var scenePersist = FindObjectOfType<ScenePersist>();
+            var instance = Instantiate(obj, scenePersist.transform);
+            instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
         }
     }
 }
