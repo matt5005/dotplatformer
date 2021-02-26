@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2876460992506628141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2876460992506628115}
+  - component: {fileID: 2876460992506628114}
+  m_Layer: 0
+  m_Name: LevelGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2876460992506628115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2876460992506628141}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2876460992506628114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2876460992506628141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb950ba6a65172444be4effb7c4cf008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  foregroundRuleTile: {fileID: 11400000, guid: 4b11b96ae4923a3448d73c422427e296, type: 2}
+  pipesRuleTile: {fileID: 11400000, guid: 096a46ebeb3b80d459bb0df47fa78aad, type: 2}
+  hazardsTile: {fileID: 11400000, guid: b86e550e691276a42a650a334ba5d1d8, type: 2}
+  backgroundTiles:
+  - {fileID: 11400000, guid: 446e35a8d72db82438e0a55c51c8df2d, type: 2}
+  - {fileID: 11400000, guid: f7297dc678cc80f43a727846ab30a7c4, type: 2}
+  - {fileID: 11400000, guid: 55d634fbe4ccb8e42ae3e7c883971189, type: 2}
+  - {fileID: 11400000, guid: 65ab843ac8cb7e5479f6ac8c9c495af7, type: 2}
+  - {fileID: 11400000, guid: 5ec4532ba049f464f86fae1714806ccd, type: 2}
+  - {fileID: 11400000, guid: a5d7e82fa794f014ab519ea60a85f49c, type: 2}
+  - {fileID: 11400000, guid: 1c55962fa3b6a494191fd6819dc56718, type: 2}
+  - {fileID: 11400000, guid: 7e7c758f2d6a9dc4388655b5e9ae4cd3, type: 2}
+  - {fileID: 11400000, guid: a2555291204ba1b439e22859d4e62336, type: 2}
+  foregroundTilemap: {fileID: 0}
+  backgroundTilemap: {fileID: 0}
+  backgroundElementsTilemap: {fileID: 0}
+  hazardsTilemap: {fileID: 0}
+  player: {fileID: 2754834126077551165, guid: b6e09174ed4148a4e9f0a3d06347a095, type: 3}
+  enemyWalker: {fileID: 1986750743153225635, guid: ee80d324079106548ab690c8ac89c536,
+    type: 3}
+  enemyFlying: {fileID: 2261282628181860057, guid: 27a67e90bb251664d98addb7e7db4db7,
+    type: 3}
+  finish: {fileID: 507070127, guid: 6370a2fc77cf03148916cab216fd3c7f, type: 3}
+  coin: {fileID: 1034332445844704890, guid: 3d60f2647cb736c439e08899bcb3efeb, type: 3}
+  heart: {fileID: 4425418598748902859, guid: 2aa7bd3cb9e796343b2c6274ccff13e0, type: 3}
+  lamp: {fileID: 3455498804872221875, guid: ce58e2e58c5d47f4f953ea4902f707c4, type: 3}
