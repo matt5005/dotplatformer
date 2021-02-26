@@ -12,6 +12,7 @@ namespace Common
     public class LevelGenerator : MonoBehaviour
     {
         private const float ObjectOffset = 0.5f;
+        private const float PlayerOffset = 1f;
 
         [Header("Tiles")]
         [SerializeField] private RuleTile foregroundRuleTile;
@@ -36,20 +37,6 @@ namespace Common
         [SerializeField] private CoinPickup coin;
         [SerializeField] private HeartPickup heart;
         [SerializeField] private Lamp lamp;
-
-        private void Awake()
-        {
-            //player.transform.position = new Vector3(2, 2, 0);
-
-            //var backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
-            //for (var w = 0; w < 20; w++)
-            //{
-            //    for (var h = 0; h < 10; h++)
-            //    {
-            //        backgroundTilemap.SetTile(new Vector3Int(w, h, 0), backgroundTile);
-            //    }
-            //}
-        }
 
         public void DrawFromChunks(List<TileType> entry, List<TileType> middle, List<TileType> exit)
         {
@@ -127,10 +114,16 @@ namespace Common
                         InstantiateScenePersistObject(lamp, x, y);
                         break;
                     }
+                case TileType.Exit:
+                    {
+                        var instance = Instantiate(finish);
+                        instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
+                        break;
+                    }
                 case TileType.Player:
                     {
                         var playerInstance = Instantiate(player);
-                        playerInstance.transform.position = new Vector3(x + ObjectOffset, y + 1, 0);
+                        playerInstance.transform.position = new Vector3(x + ObjectOffset, y + PlayerOffset, 0);
                         var vcam = FindObjectOfType<CinemachineVirtualCamera>();
                         vcam.LookAt = playerInstance.transform;
                         vcam.Follow = playerInstance.transform;

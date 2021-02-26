@@ -3,8 +3,8 @@
     public enum TileType
     {
         None = 0,
-        Exit = 6,
         Heart = 43,
+        Exit = 60,
         Coin = 63,
         Spikes = 184,
         Player = 241,
