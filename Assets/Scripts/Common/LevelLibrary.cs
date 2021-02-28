@@ -269,10 +269,10 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,   0,  63, 259, 259, 259,   0, 259, 259, " +
         "259,   0,   0, 259, 259,  63, 259,   0,   0, 259, " +
         "259,   0,   0,   0,   0,   0, 259, 259,   0, 259, " +
-        "259,   0, 321,   0,   0,   0,   0,   0, 321, 259, " +
+        "259,   0,   0, 321,   0,   0,   0,   0, 321, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
-        "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 2, \"tileY\": 1, \"type\": 1 }," +
+        "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 5, \"tileY\": 1, \"type\": 1 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 8, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
         "{\"tiles\": " +
