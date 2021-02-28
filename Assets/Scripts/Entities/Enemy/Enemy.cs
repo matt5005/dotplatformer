@@ -5,10 +5,20 @@ namespace Entities.Enemy
     public abstract class Enemy : Entity
     {
         protected CapsuleCollider2D BodyCollider;
-        
+
         private static readonly int DieAction = Animator.StringToHash("Die");
         private static readonly int RunAction = Animator.StringToHash("Run");
         private static readonly int IdleAction = Animator.StringToHash("Idle");
+
+        public void SetSpeed(float speedValue)
+        {
+            speed = speedValue;
+        }
+
+        public void SetJumpPower(float jumpValue)
+        {
+            jumpPower = jumpValue;
+        }
 
         protected override void Die()
         {

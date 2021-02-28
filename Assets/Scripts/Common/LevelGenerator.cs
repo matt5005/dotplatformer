@@ -52,6 +52,10 @@ namespace Common
 
                 DrawTileByType(tile, x, 9 - y);
             }
+            foreach(var enemyData in entry.Enemies)
+            {
+                AddEnemy(enemyData);
+            }
 
             // Middle chunk
             for (var index = 0; index < middle.Tiles.Count; index++)
@@ -97,6 +101,25 @@ namespace Common
             {
                 foregroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundRuleTile);
+            }
+        }
+
+        private void AddEnemy(EnemyData enemy)
+        {
+            switch (enemy.Type)
+            {
+                case EnemyType.Walker:
+                    {
+                        var instance = Instantiate(enemyWalker);
+                        instance.transform.position = new Vector3(enemy.TileX + ObjectOffset, enemy.TileY + ObjectOffset, 0);
+                        instance.SetSpeed(enemy.HorizontalPower);
+                        instance.SetJumpPower(enemy.VerticalPower);
+                        break;
+                    }
+                case EnemyType.Flying:
+                    {
+                        break;
+                    }
             }
         }
 

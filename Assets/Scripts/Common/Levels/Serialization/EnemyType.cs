@@ -2,7 +2,7 @@
 {
     public enum EnemyType
     {
-        Walker,
-        Flying,
+        Walker = 1,
+        Flying = 2,
     }
 }
