@@ -1,4 +1,5 @@
-﻿using Cinemachine;
+﻿using Assets.Scripts.Common.Levels.Serialization;
+using Cinemachine;
 using Common.Levels;
 using Entities.Enemy.Types;
 using Entities.Player;
@@ -38,14 +39,14 @@ namespace Common
         [SerializeField] private HeartPickup heart;
         [SerializeField] private Lamp lamp;
 
-        public void DrawFromChunks(List<TileType> entry, List<TileType> middle, List<TileType> exit)
+        public void DrawFromChunks(Chunk entry, Chunk middle, Chunk exit)
         {
             DrawFrameAndBackground();
 
             // Entry chunk
-            for (var index = 0; index < entry.Count; index++)
+            for (var index = 0; index < entry.Tiles.Count; index++)
             {
-                var tile = entry[index];
+                var tile = entry.Tiles[index];
                 var x = index % 10;
                 var y = index / 10;
 
@@ -53,9 +54,9 @@ namespace Common
             }
 
             // Middle chunk
-            for (var index = 0; index < middle.Count; index++)
+            for (var index = 0; index < middle.Tiles.Count; index++)
             {
-                var tile = middle[index];
+                var tile = middle.Tiles[index];
                 var x = (index % 10) + 10;
                 var y = index / 10;
 
@@ -63,9 +64,9 @@ namespace Common
             }
 
             // End chunk
-            for (var index = 0; index < exit.Count; index++)
+            for (var index = 0; index < exit.Tiles.Count; index++)
             {
-                var tile = exit[index];
+                var tile = exit.Tiles[index];
                 var x = (index % 10) + 20;
                 var y = index / 10;
 

@@ -5,8 +5,8 @@ namespace Assets.Scripts.Common.Levels.Serialization
 {
     public class ChunksEntry
     {
-        public List<List<TileType>> HighExit;
+        public List<Chunk> HighExit;
 
-        public List<List<TileType>> LowExit;
+        public List<Chunk> LowExit;
     }
 }

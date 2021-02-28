@@ -70,9 +70,12 @@
     <Compile Include="Assets\Scripts\Common\LevelGenerator.cs" />
     <Compile Include="Assets\Scripts\Common\LevelLibrary.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\LevelChunk.cs" />
+    <Compile Include="Assets\Scripts\Common\Levels\Serialization\Chunk.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\ChunksEntry.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\ChunksExit.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\ChunksMiddle.cs" />
+    <Compile Include="Assets\Scripts\Common\Levels\Serialization\EnemyData.cs" />
+    <Compile Include="Assets\Scripts\Common\Levels\Serialization\EnemyType.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\LevelChunks.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\TileField.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\TileType.cs" />

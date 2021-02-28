@@ -5,12 +5,12 @@ namespace Assets.Scripts.Common.Levels.Serialization
 {
     public class ChunksMiddle
     {
-        public List<List<TileType>> HighEntryHighExit;
+        public List<Chunk> HighEntryHighExit;
 
-        public List<List<TileType>> HighEntryLowExit;
+        public List<Chunk> HighEntryLowExit;
 
-        public List<List<TileType>> LowEntryHighExit;
+        public List<Chunk> LowEntryHighExit;
 
-        public List<List<TileType>> LowEntryLowExit;
+        public List<Chunk> LowEntryLowExit;
     }
 }
