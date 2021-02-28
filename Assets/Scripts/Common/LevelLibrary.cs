@@ -301,6 +301,8 @@ public class LevelLibrary : MonoBehaviour
         "259, 184, 184, 259, 184, 184, 259, 259, 259, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]]}}";
 
+    private LevelChunks _chunks = null;
+
     private void Awake()
     {
         var gameSessionsCount = FindObjectsOfType<LevelLibrary>()?.Length ?? 0;
@@ -314,14 +316,19 @@ public class LevelLibrary : MonoBehaviour
         }
 
         StartCoroutine(ParseJsonIntoLevelChunks(LevelDataJson));
+
+        ParseSampleLevel();
     }
 
     private IEnumerator ParseJsonIntoLevelChunks(string json)
     {
         yield return new WaitForEndOfFrame();
+        _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+    }
 
-        var chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+    private void ParseSampleLevel()
+    {
         var generator = FindObjectOfType<LevelGenerator>();
-        generator.DrawFromChunks(chunks.ChunksEntry.LowExit[0], chunks.ChunksMiddle.LowEntryHighExit[0], chunks.ChunksExit.HighEntry[0]);
+        generator.DrawFromChunks(_chunks.ChunksEntry.LowExit[0], _chunks.ChunksMiddle.LowEntryHighExit[0], _chunks.ChunksExit.HighEntry[0]);
     }
 }

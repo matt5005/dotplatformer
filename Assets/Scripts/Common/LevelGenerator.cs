@@ -40,8 +40,43 @@ namespace Common
 
         public void DrawFromChunks(List<TileType> entry, List<TileType> middle, List<TileType> exit)
         {
-            var backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
+            DrawFrameAndBackground();
 
+            // Entry chunk
+            for (var index = 0; index < entry.Count; index++)
+            {
+                var tile = entry[index];
+                var x = index % 10;
+                var y = index / 10;
+
+                DrawTileByType(tile, x, 9 - y);
+            }
+
+            // Middle chunk
+            for (var index = 0; index < middle.Count; index++)
+            {
+                var tile = middle[index];
+                var x = (index % 10) + 10;
+                var y = index / 10;
+
+                DrawTileByType(tile, x, 9 - y);
+            }
+
+            // End chunk
+            for (var index = 0; index < exit.Count; index++)
+            {
+                var tile = exit[index];
+                var x = (index % 10) + 20;
+                var y = index / 10;
+
+                DrawTileByType(tile, x, 9 - y);
+            }
+        }
+
+        private void DrawFrameAndBackground()
+        {
+            var backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
+            // Background on game field + 1 tile extra
             for (var x = -1; x <= 30; x++)
             {
                 for (var y = -1; y <= 10; y++)
@@ -50,47 +85,21 @@ namespace Common
                 }
             }
 
+            // Top and bottom horizontal frame line
             for (var x = -1; x <= 30; x++)
             {
                 foregroundTilemap.SetTile(new Vector3Int(x, -1, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, 10, 0), foregroundRuleTile);
             }
-
+            // Left and right vertical frame line
             for (var y = 0; y < 10; y++)
             {
                 foregroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundRuleTile);
             }
-
-            for (var index = 0; index < entry.Count; index++)
-            {
-                var tile = entry[index];
-                var x = index % 10;
-                var y = index / 10;
-
-                DrawTileByType(tile, x, 9 - y, backgroundTile);
-            }
-
-            for (var index = 0; index < middle.Count; index++)
-            {
-                var tile = middle[index];
-                var x = (index % 10) + 10;
-                var y = index / 10;
-
-                DrawTileByType(tile, x, 9 - y, backgroundTile);
-            }
-
-            for (var index = 0; index < exit.Count; index++)
-            {
-                var tile = exit[index];
-                var x = (index % 10) + 20;
-                var y = index / 10;
-
-                DrawTileByType(tile, x, 9 - y, backgroundTile);
-            }
         }
 
-        private void DrawTileByType(TileType tileType, int x, int y, Tile backgroundTile = null)
+        private void DrawTileByType(TileType tileType, int x, int y)
         {
             switch (tileType)
             {
