@@ -54,7 +54,7 @@ namespace Common
             }
             foreach(var enemyData in entry.Enemies)
             {
-                AddEnemy(enemyData);
+                AddEnemy(enemyData, enemyData.TileX, enemyData.TileY);
             }
 
             // Middle chunk
@@ -66,6 +66,10 @@ namespace Common
 
                 DrawTileByType(tile, x, 9 - y);
             }
+            foreach (var enemyData in middle.Enemies)
+            {
+                AddEnemy(enemyData, enemyData.TileX + 10, enemyData.TileY);
+            }
 
             // End chunk
             for (var index = 0; index < exit.Tiles.Count; index++)
@@ -75,6 +79,10 @@ namespace Common
                 var y = index / 10;
 
                 DrawTileByType(tile, x, 9 - y);
+            }
+            foreach (var enemyData in exit.Enemies)
+            {
+                AddEnemy(enemyData, enemyData.TileX + 20, enemyData.TileY);
             }
         }
 
@@ -104,14 +112,14 @@ namespace Common
             }
         }
 
-        private void AddEnemy(EnemyData enemy)
+        private void AddEnemy(EnemyData enemy, int x, int y)
         {
             switch (enemy.Type)
             {
                 case EnemyType.Walker:
                     {
                         var instance = Instantiate(enemyWalker);
-                        instance.transform.position = new Vector3(enemy.TileX + ObjectOffset, enemy.TileY + ObjectOffset, 0);
+                        instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
                         instance.SetSpeed(enemy.HorizontalPower);
                         instance.SetJumpPower(enemy.VerticalPower);
                         break;
