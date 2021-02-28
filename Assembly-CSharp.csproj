@@ -70,6 +70,7 @@
     <Compile Include="Assets\Scripts\Common\LevelGenerator.cs" />
     <Compile Include="Assets\Scripts\Common\LevelLibrary.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\LevelChunk.cs" />
+    <Compile Include="Assets\Scripts\Common\Levels\LevelChunkTypes.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\Chunk.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\ChunksEntry.cs" />
     <Compile Include="Assets\Scripts\Common\Levels\Serialization\ChunksExit.cs" />

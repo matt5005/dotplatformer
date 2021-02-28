@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Common.Levels.Serialization;
+﻿using Assets.Scripts.Common.Levels;
+using Assets.Scripts.Common.Levels.Serialization;
 using Common;
 using Newtonsoft.Json;
-using System.Collections;
 using UnityEngine;
 
 public class LevelLibrary : MonoBehaviour
@@ -387,7 +387,7 @@ public class LevelLibrary : MonoBehaviour
         }
 
         ParseJsonIntoLevelChunks(LevelDataJson);
-        ParseSampleLevel();
+        GenerateRandomLevel();
     }
 
     private void ParseJsonIntoLevelChunks(string json)
@@ -395,9 +395,53 @@ public class LevelLibrary : MonoBehaviour
         _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
     }
 
-    private void ParseSampleLevel()
+    private void GenerateRandomLevel()
     {
+        var chunkEntryType = (ChunkEntryType)Random.Range(0, 2);
+        var chunkMiddleType = chunkEntryType == ChunkEntryType.LowExit ? (ChunkMiddleType)Random.Range(0, 2) : (ChunkMiddleType)Random.Range(2, 4);
+
+        var isHighEntryForExitChunk = chunkMiddleType == ChunkMiddleType.HighEntryHighExit || chunkMiddleType == ChunkMiddleType.LowEntryHighExit;
+        var chunkExitType = isHighEntryForExitChunk ? ChunkExitType.HighEntry : ChunkExitType.LowEntry;
+
+        Chunk entry = null, middle = null, exit = null;
+
+        switch (chunkEntryType)
+        {
+            case ChunkEntryType.LowExit:
+                entry = _chunks.ChunksEntry.LowExit[Random.Range(0, _chunks.ChunksEntry.LowExit.Count)];
+                break;
+            case ChunkEntryType.HighExit:
+                entry = _chunks.ChunksEntry.HighExit[Random.Range(0, _chunks.ChunksEntry.HighExit.Count)];
+                break;
+        }
+
+        switch (chunkMiddleType)
+        {
+            case ChunkMiddleType.LowEntryLowExit:
+                middle = _chunks.ChunksMiddle.LowEntryLowExit[Random.Range(0, _chunks.ChunksMiddle.LowEntryLowExit.Count)];
+                break;
+            case ChunkMiddleType.LowEntryHighExit:
+                middle = _chunks.ChunksMiddle.LowEntryHighExit[Random.Range(0, _chunks.ChunksMiddle.LowEntryHighExit.Count)];
+                break;
+            case ChunkMiddleType.HighEntryLowExit:
+                middle = _chunks.ChunksMiddle.HighEntryLowExit[Random.Range(0, _chunks.ChunksMiddle.HighEntryLowExit.Count)];
+                break;
+            case ChunkMiddleType.HighEntryHighExit:
+                middle = _chunks.ChunksMiddle.HighEntryHighExit[Random.Range(0, _chunks.ChunksMiddle.HighEntryHighExit.Count)];
+                break;
+        }
+
+        switch (chunkExitType)
+        {
+            case ChunkExitType.LowEntry:
+                exit = _chunks.ChunksExit.LowEntry[Random.Range(0, _chunks.ChunksExit.LowEntry.Count)];
+                break;
+            case ChunkExitType.HighEntry:
+                exit = _chunks.ChunksExit.HighEntry[Random.Range(0, _chunks.ChunksExit.HighEntry.Count)];
+                break;
+        }
+
         var generator = FindObjectOfType<LevelGenerator>();
-        generator.DrawFromChunks(_chunks.ChunksEntry.LowExit[0], _chunks.ChunksMiddle.LowEntryHighExit[0], _chunks.ChunksExit.HighEntry[0]);
+        generator.DrawFromChunks(entry, middle, exit);
     }
 }
