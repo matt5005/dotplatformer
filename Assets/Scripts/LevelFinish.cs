@@ -12,14 +12,24 @@ public class LevelFinish : MonoBehaviour
     private static void LoadNextLevel()
     {
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        var nextSceneIndex = currentSceneIndex + 1;
 
-        var gameSession = FindObjectOfType<GameSettings>();
-        if (gameSession != null)
+        var gameSettings = FindObjectOfType<GameSettings>();
+        if (gameSettings != null)
         {
-            gameSession.restartToSceneIndex = nextSceneIndex;
+            gameSettings.restartToSceneIndex = currentSceneIndex;
         }
 
-        SceneManager.LoadScene(nextSceneIndex);
+        var gameSession = FindObjectOfType<GameSession>();
+        gameSession.ClearSavedChunksAndTiles();
+
+        foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
+        {
+            foreach (Transform child in scenePersist.transform)
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        SceneManager.LoadScene(currentSceneIndex);
     }
 }

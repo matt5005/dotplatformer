@@ -95,7 +95,7 @@ namespace Common
             return _backgroundTile;
         }
 
-        private void ClearSavedChunksAndTiles()
+        public void ClearSavedChunksAndTiles()
         {
             _entryChunk = null;
             _middleChunk = null;

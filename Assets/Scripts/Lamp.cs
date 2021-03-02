@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using Common;
+﻿using Common;
 using Entities.Player;
+using System;
 using UnityEngine;
 
 public class Lamp : MonoBehaviour
@@ -19,6 +17,12 @@ public class Lamp : MonoBehaviour
         _radarCollider = GetComponent<CircleCollider2D>();
     }
 
+    public void Deactivate()
+    {
+        lights.SetActive(false);
+        ActivationTime = null;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         var isPlayerInRange = _radarCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
@@ -31,7 +35,7 @@ public class Lamp : MonoBehaviour
         {
             return;
         }
-        
+
         lights.SetActive(true);
         ActivationTime = DateTime.Now;
     }
