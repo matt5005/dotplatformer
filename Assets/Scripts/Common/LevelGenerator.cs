@@ -4,7 +4,6 @@ using Common.Levels;
 using Entities.Enemy.Types;
 using Entities.Player;
 using Pickups;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -41,7 +40,9 @@ namespace Common
 
         public void DrawFromChunks(Chunk entry, Chunk middle, Chunk exit)
         {
-            DrawFrameAndBackground();
+            var gameSession = FindObjectOfType<GameSession>();
+            var ignoreScenePersists = gameSession.IsChunksAndTilesDataSaved;
+            DrawFrameAndBackground(gameSession);
 
             // Entry chunk
             for (var index = 0; index < entry.Tiles.Count; index++)
@@ -50,9 +51,9 @@ namespace Common
                 var x = index % 10;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
             }
-            foreach(var enemyData in entry.Enemies)
+            foreach (var enemyData in entry.Enemies)
             {
                 AddEnemy(enemyData, enemyData.TileX, enemyData.TileY);
             }
@@ -64,7 +65,7 @@ namespace Common
                 var x = (index % 10) + 10;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
             }
             foreach (var enemyData in middle.Enemies)
             {
@@ -78,7 +79,7 @@ namespace Common
                 var x = (index % 10) + 20;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
             }
             foreach (var enemyData in exit.Enemies)
             {
@@ -86,9 +87,15 @@ namespace Common
             }
         }
 
-        private void DrawFrameAndBackground()
+        private void DrawFrameAndBackground(GameSession gameSession)
         {
-            var backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
+            var backgroundTile = gameSession.GetSavedBackgroundTile();
+            if (backgroundTile == null)
+            {
+                backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
+                gameSession.SaveBackgroundTile(backgroundTile);
+            }
+
             // Background on game field + 1 tile extra
             for (var x = -1; x <= 30; x++)
             {
@@ -131,7 +138,7 @@ namespace Common
             }
         }
 
-        private void DrawTileByType(TileType tileType, int x, int y)
+        private void DrawTileByType(TileType tileType, int x, int y, bool ignoreScenePersists)
         {
             switch (tileType)
             {
@@ -142,16 +149,22 @@ namespace Common
                     }
                 case TileType.Coin:
                     {
+                        if (ignoreScenePersists) break;
+
                         InstantiateScenePersistObject(coin, x, y);
                         break;
                     }
                 case TileType.Heart:
                     {
+                        if (ignoreScenePersists) break;
+
                         InstantiateScenePersistObject(heart, x, y);
                         break;
                     }
                 case TileType.Lamp:
                     {
+                        if (ignoreScenePersists) break;
+
                         InstantiateScenePersistObject(lamp, x, y);
                         break;
                     }

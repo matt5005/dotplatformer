@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Assets.Scripts.Common.Levels.Serialization;
+using System;
 using System.Collections;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
+using UnityEngine.Tilemaps;
 
 namespace Common
 {
@@ -30,6 +32,11 @@ namespace Common
         private int playerLifes = 3;
 
         private int _playerScore;
+
+        private Chunk _entryChunk;
+        private Chunk _middleChunk;
+        private Chunk _exitChunk;
+        private Tile _backgroundTile;
 
         private DateTime SessionCreatedTime { get; } = DateTime.Now;
 
@@ -62,6 +69,38 @@ namespace Common
             playerLifes += lifesGained;
             Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {playerLifes}");
             textLives.text = playerLifes.ToString();
+        }
+
+        public bool IsChunksAndTilesDataSaved => (_entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null);
+
+        public void SaveChunks(Chunk entryChunk, Chunk middleChunk, Chunk exitChunk)
+        {
+            _entryChunk = entryChunk;
+            _middleChunk = middleChunk;
+            _exitChunk = exitChunk;
+        }
+
+        public void SaveBackgroundTile(Tile tile)
+        {
+            _backgroundTile = tile;
+        }
+
+        public (Chunk, Chunk, Chunk) GetSavedChunks()
+        {
+            return (_entryChunk, _middleChunk, _exitChunk);
+        }
+
+        public Tile GetSavedBackgroundTile()
+        {
+            return _backgroundTile;
+        }
+
+        private void ClearSavedChunksAndTiles()
+        {
+            _entryChunk = null;
+            _middleChunk = null;
+            _exitChunk = null;
+            _backgroundTile = null;
         }
 
         private static void LoseMenu()
