@@ -22,7 +22,8 @@ namespace Common
         [SerializeField]
         private TextMeshProUGUI textScore;
 
-        [FormerlySerializedAs("TextLives")] [SerializeField]
+        [FormerlySerializedAs("TextLives")]
+        [SerializeField]
         private TextMeshProUGUI textLives;
 
         [FormerlySerializedAs("PlayerLifes")]
@@ -33,9 +34,9 @@ namespace Common
 
         private int _playerScore;
 
-        private Chunk _entryChunk;
-        private Chunk _middleChunk;
-        private Chunk _exitChunk;
+        public Chunk _entryChunk;
+        public Chunk _middleChunk;
+        public Chunk _exitChunk;
         private Tile _backgroundTile;
 
         private DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -117,10 +118,17 @@ namespace Common
 
         private void Awake()
         {
-            var gameSessionsCount = FindObjectsOfType<GameSession>()?.Length ?? 0;
-            if (gameSessionsCount > 1)
+            var gameSessions = FindObjectsOfType<GameSession>();
+            if (gameSessions.Length > 1)
             {
-                Destroy(gameObject);
+                var minDate = gameSessions.Min(x => x.SessionCreatedTime);
+                foreach (var settings in gameSessions)
+                {
+                    if (settings.SessionCreatedTime != minDate)
+                    {
+                        Destroy(gameObject);
+                    }
+                }
             }
             else
             {

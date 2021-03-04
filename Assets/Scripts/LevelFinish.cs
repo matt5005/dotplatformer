@@ -9,16 +9,13 @@ public class LevelFinish : MonoBehaviour
         LoadNextLevel();
     }
 
-    private static void LoadNextLevel()
+    private void Start()
     {
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        AssignSceneRestartPoint();
+    }
 
-        var gameSettings = FindObjectOfType<GameSettings>();
-        if (gameSettings != null)
-        {
-            gameSettings.restartToSceneIndex = currentSceneIndex;
-        }
-
+    private void LoadNextLevel()
+    {
         var gameSession = FindObjectOfType<GameSession>();
         gameSession.ClearSavedChunksAndTiles();
 
@@ -30,6 +27,18 @@ public class LevelFinish : MonoBehaviour
             }
         }
 
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(currentSceneIndex);
+    }
+
+    private void AssignSceneRestartPoint()
+    {
+        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        var gameSettings = FindObjectOfType<GameSettings>();
+        if (gameSettings != null)
+        {
+            gameSettings.restartToSceneIndex = currentSceneIndex;
+        }
     }
 }

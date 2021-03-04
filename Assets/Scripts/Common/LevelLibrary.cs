@@ -2,6 +2,7 @@
 using Assets.Scripts.Common.Levels.Serialization;
 using Common;
 using Newtonsoft.Json;
+using System.Collections;
 using UnityEngine;
 
 public class LevelLibrary : MonoBehaviour
@@ -33,7 +34,7 @@ public class LevelLibrary : MonoBehaviour
         "\"enemies\":[]},{\"tiles\": " +
 
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
-        "259,  63,  63,  63,  63,   0, 382,   0,   0,   0, " +
+        "259,  63,  63,  63,  63,   0,   0, 382,   0,   0, " +
         "259, 259, 259, 259, 259, 259, 259, 259,   0,   0, " +
         "259,   0,   0,   0,   0,   0,   0,   0,   0, 249, " +
         "259,   0,   0,   0,   0, 382,   0,   0,   0, 259, " +
@@ -41,7 +42,11 @@ public class LevelLibrary : MonoBehaviour
         "259, 259,   0,   0, 259, 259,   0,   0, 259, 259, " +
         "259, 259, 184, 184, 259, 259,   0,   0, 259, 259, " +
         "259, 259, 259, 259, 259, 259, 184, 184, 259, 259, " +
-        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[]}]," +
+        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
+        "\"enemies\":[" +
+        "{\"horizontalPower\": 1.5, \"verticalPower\": 1.0, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.0, \"tileX\": 7, \"tileY\": 8, \"type\": 2 }," +
+        "{\"horizontalPower\": 2.0, \"verticalPower\": 0.7, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.25, \"tileX\": 5, \"tileY\": 5, \"type\": 2 }" +
+        "]}]," +
 
         "\"lowExit\":" +
 "[{\"tiles\":   [259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
@@ -70,6 +75,7 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,  63,  63, 259,   0,   0, 321,   0, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 1.3, \"verticalPower\": 0.8, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.5, \"tileX\": 67, \"tileY\": 3, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 7, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
         "{\"tiles\": " +
@@ -85,6 +91,7 @@ public class LevelLibrary : MonoBehaviour
         "259,   0, 259, 184, 184, 259, 259, 184, 184, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 1.55, \"verticalPower\": 1.0, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.0, \"tileX\": 4, \"tileY\": 3, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 5, \"tileY\": 6, \"type\": 1 }" +
         "]}," +
         "]}," +
@@ -153,7 +160,7 @@ public class LevelLibrary : MonoBehaviour
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
         "  0,   0, 259, 259, 259, 259, 259,   0, 259,   0, " +
         "  0,   0,   0, 259,   0,   0,   0,   0,   0,   0, " +
-        "  0,   0,   0,   0,   0, 382,   0,   0,   0,   0, " +
+        "  0,   0,   0,   0,   0,   0, 382,   0,   0,   0, " +
         "259,   0,   0,   0,  63,   0,   0,  63,   0,   0, " +
         "259, 259,   0,   0, 259,   0,   0, 259,   0,   0, " +
         "259, 259, 259,   0,   0,   0,   0,   0,   0,   0, " +
@@ -161,6 +168,7 @@ public class LevelLibrary : MonoBehaviour
         "259, 259, 259, 259, 259,   0, 321,   0, 259, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 1.5, \"verticalPower\": 1.0, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.1, \"tileX\": 6, \"tileY\": 6, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
         "{\"tiles\": " +
@@ -188,6 +196,7 @@ public class LevelLibrary : MonoBehaviour
         "259,  63,   0,   0,   0,   0, 321,   0,  63, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 1.5, \"verticalPower\": 1.0, \"rangeHorizontal\": 1.0, \"rangeVertical\": 0.1, \"tileX\": 5, \"tileY\": 3, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
         "{\"tiles\": " +
@@ -203,6 +212,7 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,  63,  63, 321,   0,  63,  63,   0, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 2.0, \"verticalPower\": 0.0, \"rangeHorizontal\": 1.0, \"rangeVertical\": 0.1, \"tileX\": 7, \"tileY\": 7, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 4, \"tileY\": 1, \"type\": 1 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 3, \"type\": 1 }" +
         "]}," +
@@ -217,7 +227,10 @@ public class LevelLibrary : MonoBehaviour
         "  0,   0,   0, 259,   0,   0,   0,   0,   0, 259, " +
         "259,   0,   0,   0,   0,   0,   0,   0,   0, 259, " +
         "259, 184, 184, 184, 184, 184, 184, 184, 184, 259, " +
-        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[]}]," +
+        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
+        "\"enemies\":[" +
+        "{\"horizontalPower\": 1.25, \"verticalPower\": 0.4, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.75, \"tileX\": 4, \"tileY\": 6, \"type\": 2 }" +
+        "]}]," +
 
         "\"lowEntryLowExit\":" +
       "[{\"tiles\": [259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
@@ -230,7 +243,11 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,   0,   0,   0,   0,   0,   0,   0, 259, " +
         "259, 184, 184, 259, 184, 184, 259, 184, 184, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
-        "\"enemies\":[]},{\"tiles\": " +
+        "\"enemies\":[" +
+        "{\"horizontalPower\": 1.25, \"verticalPower\": 0.0, \"rangeHorizontal\": 1.5, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 5, \"type\": 2 }," +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 0.2, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.33, \"tileX\": 5, \"tileY\": 4, \"type\": 2 }," +
+        "{\"horizontalPower\": 0.3, \"verticalPower\": 0.68, \"rangeHorizontal\": 0.5, \"rangeVertical\": 0.5, \"tileX\": 6, \"tileY\": 7, \"type\": 2 }" +
+        "]},{\"tiles\": " +
 
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
         "  0,   0,   0,   0,  63,  63,   0,   0,   0,   0, " +
@@ -258,7 +275,10 @@ public class LevelLibrary : MonoBehaviour
         "  0,   0, 259,   0,   0,   0,   0,   0,   0,   0, " +
         "259,   0,   0,   0,   0,   0,   0,   0,   0, 259, " +
         "259, 184, 184, 184, 184, 184, 184, 184, 184, 259, " +
-        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[]}]}," +
+        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[" +
+        "{\"horizontalPower\": 0.0, \"verticalPower\": 0.5, \"rangeHorizontal\": 0.0, \"rangeVertical\": 1.25, \"tileX\": 3, \"tileY\": 6, \"type\": 2 }," +
+        "{\"horizontalPower\": 1.5, \"verticalPower\": 1.0, \"rangeHorizontal\": 1.0, \"rangeVertical\": 0.1, \"tileX\": 6, \"tileY\": 7, \"type\": 2 }" +
+        "]}]}," +
 
         "\"chunksExit\":{\"highEntry\":" +
       "[{\"tiles\": [259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
@@ -287,7 +307,10 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,   0,   0, 259,   0,   0,   0,   0, 259, " +
         "259, 184, 184, 184, 259, 184, 184, 184, 184, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
-        "\"enemies\":[]},{\"tiles\": " +
+        "\"enemies\":[" +
+        "{\"horizontalPower\": 0.0, \"verticalPower\": 1.1, \"rangeHorizontal\": 0.0, \"rangeVertical\": 2.0, \"tileX\": 2, \"tileY\": 6, \"type\": 2 }," +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 1.0, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 7, \"type\": 2 }" +
+        "]},{\"tiles\": " +
 
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
         "  0,   0,   0,   0,   0,   0,   0,   0,   0, 259, " +
@@ -315,7 +338,10 @@ public class LevelLibrary : MonoBehaviour
         "259, 259, 259, 259,   0, 259,   0,   0,   0, 259, " +
         "259, 259,   0, 259, 259, 259,   0,  60,   0, 259, " +
         "259, 259, 259,   0, 259, 259, 184, 259, 184, 259, " +
-        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[]}]," +
+        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[" +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 1.0, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.35, \"tileX\": 3, \"tileY\": 7, \"type\": 2 }," +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 1.0, \"rangeHorizontal\": 1.0, \"rangeVertical\": 1.0, \"tileX\": 7, \"tileY\": 4, \"type\": 2 }" +
+        "]}]," +
 
         "\"lowEntry\":" +
       "[{\"tiles\": [259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
@@ -328,7 +354,9 @@ public class LevelLibrary : MonoBehaviour
         "259,   0,   0,   0,   0,   0,   0,   0, 259, 259, " +
         "259, 184, 184, 259, 259, 184, 184, 259, 259, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
-        "\"enemies\":[]},{\"tiles\": " +
+        "\"enemies\":[" +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 0.75, \"rangeHorizontal\": 2.0, \"rangeVertical\": 1.0, \"tileX\": 4, \"tileY\": 4, \"type\": 2 }" +
+        "]},{\"tiles\": " +
 
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259, " +
         "259, 259, 259, 259,   0,   0,   0,   0,   0, 259, " +
@@ -341,6 +369,7 @@ public class LevelLibrary : MonoBehaviour
         "259, 259, 259,  60, 259,   0, 321,   0,   0, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 0.5, \"verticalPower\": 0.5, \"rangeHorizontal\": 1.0, \"rangeVertical\": 1.0, \"tileX\": 7, \"tileY\": 3, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
         "{\"tiles\": " +
@@ -356,6 +385,7 @@ public class LevelLibrary : MonoBehaviour
         "259,  63, 321,   0,   0,   0, 321,   0,   0, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
+        "{\"horizontalPower\": 0.25, \"verticalPower\": 0.5, \"rangeHorizontal\": 1.0, \"rangeVertical\": 1.0, \"tileX\": 6, \"tileY\": 3, \"type\": 2 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 2, \"tileY\": 1, \"type\": 1 }," +
         "{\"horizontalPower\": 2.0, \"verticalPower\": 10.0, \"rangeHorizontal\": 0.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 1, \"type\": 1 }" +
         "]}," +
@@ -370,21 +400,20 @@ public class LevelLibrary : MonoBehaviour
         "  0,   0,   0,   0,   0,   0,   0,  63, 259, 259, " +
         "259,   0,   0, 259,   0,   0, 259, 259, 259, 259, " +
         "259, 184, 184, 259, 184, 184, 259, 259, 259, 259, " +
-        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[]}]}}";
+        "259, 259, 259, 259, 259, 259, 259, 259, 259, 259],\"enemies\":[" +
+        "{\"horizontalPower\": 1.0, \"verticalPower\": 1.0, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 5, \"type\": 2 }" +
+        "]}]}}";
 
     private LevelChunks _chunks = null;
 
     private void Awake()
     {
-        var gameSessionsCount = FindObjectsOfType<LevelLibrary>()?.Length ?? 0;
-        if (gameSessionsCount > 1)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            DontDestroyOnLoad(gameObject);
-        }
+        StartCoroutine(RenderLevel());
+    }
+
+    private IEnumerator RenderLevel()
+    {
+        yield return new WaitForEndOfFrame();
 
         ParseJsonIntoLevelChunks(LevelDataJson);
 
@@ -415,7 +444,6 @@ public class LevelLibrary : MonoBehaviour
         var chunkExitType = isHighEntryForExitChunk ? ChunkExitType.HighEntry : ChunkExitType.LowEntry;
 
         Chunk entry = null, middle = null, exit = null;
-
         switch (chunkEntryType)
         {
             case ChunkEntryType.LowExit:

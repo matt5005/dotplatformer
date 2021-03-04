@@ -127,12 +127,19 @@ namespace Common
                     {
                         var instance = Instantiate(enemyWalker);
                         instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
-                        instance.SetSpeed(enemy.HorizontalPower);
-                        instance.SetJumpPower(enemy.VerticalPower);
+                        var randomFactor = Random.Range(-0.25f, 0.6f);
+                        instance.SetSpeed(enemy.HorizontalPower + randomFactor);
+                        instance.SetJumpPower(enemy.VerticalPower + randomFactor);
                         break;
                     }
                 case EnemyType.Flying:
                     {
+                        var instance = Instantiate(enemyFlying);
+                        instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
+                        instance.SetSpeed(enemy.HorizontalPower);
+                        instance.SetJumpPower(enemy.VerticalPower);
+                        instance.DistanceToFlyHorizontally = enemy.RangeHorizontal;
+                        instance.DistanceToFlyVertically = enemy.RangeVertical;
                         break;
                     }
             }
