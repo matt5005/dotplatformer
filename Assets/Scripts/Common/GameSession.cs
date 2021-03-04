@@ -30,7 +30,7 @@ namespace Common
         [Header("Player")]
         [Range(1, 6)]
         [SerializeField]
-        private int playerLifes = 3;
+        private int PlayerLifes = 3;
 
         private int _playerScore;
 
@@ -45,7 +45,7 @@ namespace Common
         {
             yield return new WaitForSecondsRealtime(delay);
 
-            if (playerLifes > 1)
+            if (PlayerLifes > 1)
             {
                 PlayerLoseLife();
             }
@@ -55,7 +55,7 @@ namespace Common
                 LoseMenu();
             }
 
-            textLives.text = playerLifes.ToString();
+            textLives.text = PlayerLifes.ToString();
         }
 
         public void GainScore(int score)
@@ -67,9 +67,9 @@ namespace Common
 
         public void GainLife(int lifesGained = 1)
         {
-            playerLifes += lifesGained;
-            Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {playerLifes}");
-            textLives.text = playerLifes.ToString();
+            PlayerLifes += lifesGained;
+            Debug.Log($"Player life(s) gained ({lifesGained}), total lifes: {PlayerLifes}");
+            textLives.text = PlayerLifes.ToString();
         }
 
         public bool IsChunksAndTilesDataSaved => (_entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null);
@@ -111,7 +111,7 @@ namespace Common
 
         private void PlayerLoseLife(bool processSceneReloading = true)
         {
-            playerLifes--;
+            PlayerLifes--;
             var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
             SceneManager.LoadScene(currentSceneIndex);
         }
@@ -135,13 +135,16 @@ namespace Common
                 DontDestroyOnLoad(gameObject);
             }
 
-            textLives.text = playerLifes.ToString();
+            textLives.text = PlayerLifes.ToString();
             textScore.text = _playerScore.ToString();
         }
 
         private void Update()
         {
             Time.timeScale = gameSpeed;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            textLives.gameObject.SetActive(gameSession.PlayerLifes != 0);
         }
     }
 }

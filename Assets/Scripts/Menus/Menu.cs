@@ -1,4 +1,5 @@
 ﻿using Common;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -13,8 +14,17 @@ namespace Menus
 
         public void StartFirstLevel()
         {
-            var gameSession = FindObjectOfType<GameSession>();
-            Destroy(gameSession);
+            foreach(var session in FindObjectsOfType<GameSession>())
+            {
+                Destroy(session);
+            }
+            StartCoroutine(LoadFirstSceneAtEndOfFrame());
+        }
+
+        private IEnumerator LoadFirstSceneAtEndOfFrame()
+        {
+            yield return new WaitForEndOfFrame();
+
             SceneManager.LoadScene(SceneIndexes.FirstLevel, LoadSceneMode.Single);
         }
 

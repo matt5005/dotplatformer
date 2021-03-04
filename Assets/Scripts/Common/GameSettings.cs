@@ -11,10 +11,9 @@ namespace Common
         [FormerlySerializedAs("SoundEffectsVolumeLevel")] public int soundEffectsVolumeLevel = 2;
         [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute;
         [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute;
+        [FormerlySerializedAs("RestartToSceneIndex")] public int restartToSceneIndex = SceneIndexes.FirstLevel;
 
         private DateTime SettingsCreatedTime { get; } = DateTime.Now;
-
-        [FormerlySerializedAs("RestartToSceneIndex")] public int restartToSceneIndex = SceneIndexes.FirstLevel;
 
         private void Awake()
         {

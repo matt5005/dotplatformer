@@ -126,7 +126,7 @@ namespace Common
                 case EnemyType.Walker:
                     {
                         var instance = Instantiate(enemyWalker);
-                        instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
+                        instance.transform.position = new Vector3(x + ObjectOffset, y + PlayerOffset, 0);
                         var randomFactor = Random.Range(-0.25f, 0.6f);
                         instance.SetSpeed(enemy.HorizontalPower + randomFactor);
                         instance.SetJumpPower(enemy.VerticalPower + randomFactor);
@@ -202,7 +202,7 @@ namespace Common
         {
             var scenePersist = FindObjectOfType<ScenePersist>();
             var instance = Instantiate(obj, scenePersist.transform);
-            instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
+            instance.transform.position = new Vector3(x + ObjectOffset, y + 0.45f, 0);
         }
     }
 }
