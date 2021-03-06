@@ -89,6 +89,11 @@ namespace Common
 
         private void DrawFrameAndBackground(GameSession gameSession)
         {
+            const int StartX = -2;
+            const int EndX = 31;
+            const int StaryY = -3;
+            const int EndY = 11;
+
             var backgroundTile = gameSession.GetSavedBackgroundTile();
             if (backgroundTile == null)
             {
@@ -97,25 +102,30 @@ namespace Common
             }
 
             // Background on game field + 1 tile extra
-            for (var x = -1; x <= 30; x++)
+            for (var x = StartX; x <= EndX; x++)
             {
-                for (var y = -1; y <= 10; y++)
+                for (var y = StaryY; y <= EndY; y++)
                 {
                     backgroundTilemap.SetTile(new Vector3Int(x, y, 0), backgroundTile);
                 }
             }
 
             // Top and bottom horizontal frame line
-            for (var x = -1; x <= 30; x++)
+            for (var x = StartX; x <= EndX; x++)
             {
+                foregroundTilemap.SetTile(new Vector3Int(x, -3, 0), foregroundRuleTile);
+                foregroundTilemap.SetTile(new Vector3Int(x, -2, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, -1, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, 10, 0), foregroundRuleTile);
+                foregroundTilemap.SetTile(new Vector3Int(x, 11, 0), foregroundRuleTile);
             }
             // Left and right vertical frame line
             for (var y = 0; y < 10; y++)
             {
+                foregroundTilemap.SetTile(new Vector3Int(-2, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundRuleTile);
+                foregroundTilemap.SetTile(new Vector3Int(31, y, 0), foregroundRuleTile);
             }
         }
 
