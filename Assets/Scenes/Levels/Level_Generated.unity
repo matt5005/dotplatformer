@@ -504,12 +504,12 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 9.9266405, y: 10.847935}
-      - {x: -1.4086802, y: 10.795145}
+    - - {x: 9.820332, y: 9.678986}
+      - {x: -1.4086802, y: 9.67933}
       - {x: -1.439635, y: -2.4003906}
       - {x: 31.657452, y: -2.5598695}
       - {x: 31.688366, y: 5.424323}
-      - {x: 31.532425, y: 10.740733}
+      - {x: 31.585579, y: 9.518651}
 --- !u!483693784 &224645704
 TilemapRenderer:
   m_ObjectHideFlags: 0
@@ -1502,12 +1502,12 @@ PrefabInstance:
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.053786
+      value: 8.055953
       objectReference: {fileID: 0}
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.02325
+      value: 3.0232396
       objectReference: {fileID: 0}
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
