@@ -25,12 +25,12 @@ namespace Menus
         {
             yield return new WaitForEndOfFrame();
 
-            SceneManager.LoadScene(SceneIndexes.FirstLevel, LoadSceneMode.Single);
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
         }
 
         public void MainMenu()
         {
-            SceneManager.LoadScene(SceneIndexes.Menu, LoadSceneMode.Single);
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
         }
 
         public void OptionsOpen()
@@ -70,7 +70,7 @@ namespace Menus
             }
             gameSession.GainLife(1);
 
-            SceneManager.LoadScene(index);
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }
     }
 }

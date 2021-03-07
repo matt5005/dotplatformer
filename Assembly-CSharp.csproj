@@ -65,6 +65,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+    <Compile Include="Assets\Scripts\AnimatedSceneLoader.cs" />
     <Compile Include="Assets\Scripts\Common\GameSession.cs" />
     <Compile Include="Assets\Scripts\Common\GameSettings.cs" />
     <Compile Include="Assets\Scripts\Common\LevelGenerator.cs" />
@@ -83,7 +84,6 @@
     <Compile Include="Assets\Scripts\Common\NameConstants.cs" />
     <Compile Include="Assets\Scripts\Common\ScenePersist.cs" />
     <Compile Include="Assets\Scripts\Common\Scenes.cs" />
-    <Compile Include="Assets\Scripts\Common\TransitionAnimationType.cs" />
     <Compile Include="Assets\Scripts\Dissolve.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Enemy.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyBurrowed.cs" />
@@ -100,6 +100,7 @@
     <Compile Include="Assets\Scripts\Pickups\HeartPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
     <Compile Include="Assets\Scripts\TouchControls.cs" />
+    <Compile Include="Assets\Scripts\TransitionAnimationType.cs" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro.cginc" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\Resources\UI\redSheet.xml" />

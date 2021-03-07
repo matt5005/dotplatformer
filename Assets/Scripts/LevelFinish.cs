@@ -28,7 +28,7 @@ public class LevelFinish : MonoBehaviour
         }
 
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currentSceneIndex);
+        AnimatedSceneLoader.Instance.LoadAnimatedScene(currentSceneIndex);
     }
 
     private void AssignSceneRestartPoint()

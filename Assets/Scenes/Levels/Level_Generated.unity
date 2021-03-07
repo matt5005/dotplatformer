@@ -1788,6 +1788,80 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2b3c0635bdfaf44c91430f38f50b712, type: 3}
+--- !u!1001 &364661897229949813
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 364661897213085641, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 9aea66e3ca76aac4e8f7a6994ce0f6f6, type: 2}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899868, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 364661897227899869, guid: 115f0894957088741aaa0f5dffe80f20,
+        type: 3}
+      propertyPath: m_Name
+      value: AnimatedSceneLoader
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 115f0894957088741aaa0f5dffe80f20, type: 3}
 --- !u!1001 &2876460991211581682
 PrefabInstance:
   m_ObjectHideFlags: 0

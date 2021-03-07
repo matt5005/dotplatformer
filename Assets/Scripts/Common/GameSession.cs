@@ -51,7 +51,7 @@ namespace Common
             }
             else
             {
-                PlayerLoseLife(false);
+                PlayerLoseLife();
                 LoseMenu();
             }
 
@@ -106,14 +106,14 @@ namespace Common
 
         private static void LoseMenu()
         {
-            SceneManager.LoadScene(SceneIndexes.Lose);
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Lose);
         }
 
-        private void PlayerLoseLife(bool processSceneReloading = true)
+        private void PlayerLoseLife()
         {
             PlayerLifes--;
             var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-            SceneManager.LoadScene(currentSceneIndex);
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(currentSceneIndex);
         }
 
         private void Awake()
