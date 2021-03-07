@@ -75,6 +75,8 @@ public class AnimatedSceneLoader : MonoBehaviour
 
         yield return new WaitForSeconds(TransitionTime);
         SceneManager.LoadScene(sceneIndex);
+
+        System.Array.Find(FindObjectsOfType<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(true);
     }
 
     private void Start()

@@ -14,10 +14,10 @@ namespace Menus
 
         public void StartFirstLevel()
         {
-            foreach(var session in FindObjectsOfType<GameSession>())
-            {
-                Destroy(session);
-            }
+            var session = FindObjectOfType<GameSession>();
+            session.ClearScore();
+            session.GainLife(3);
+            Destroy(session);
             StartCoroutine(LoadFirstSceneAtEndOfFrame());
         }
 

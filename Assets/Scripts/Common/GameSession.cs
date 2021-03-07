@@ -65,6 +65,13 @@ namespace Common
             textScore.text = _playerScore.ToString();
         }
 
+        internal void ClearScore()
+        {
+            _playerScore = 0;
+            Debug.Log($"Score cleared");
+            textScore.text = _playerScore.ToString();
+        }
+
         public void GainLife(int lifesGained = 1)
         {
             PlayerLifes += lifesGained;
@@ -104,8 +111,9 @@ namespace Common
             _backgroundTile = null;
         }
 
-        private static void LoseMenu()
+        private void LoseMenu()
         {
+            Array.Find(gameObject.GetComponents<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(false);
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Lose);
         }
 
