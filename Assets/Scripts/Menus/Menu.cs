@@ -28,6 +28,7 @@ namespace Menus
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
             var gameSession = FindObjectOfType<GameSession>();
             gameSession?.ShowHUD();
+            gameSession?.GamePlayedIncrement();
         }
 
         public void MainMenu()

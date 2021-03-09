@@ -40,10 +40,12 @@ namespace Common
 
         private int _playerScore;
         private int _playerTotalScore;
+        private int _gamesPlayed;
 
         public Chunk _entryChunk;
         public Chunk _middleChunk;
         public Chunk _exitChunk;
+
         private Tile _backgroundTile;
 
         private DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -77,6 +79,13 @@ namespace Common
             TouchControls.SetActive(false);
         }
 
+        public void GamePlayedIncrement()
+        {
+            _gamesPlayed++;
+        }
+
+        public int GetGamesPlayed() => _gamesPlayed;
+
         public int GetTotalScore()
         {
             return _playerTotalScore;
@@ -85,6 +94,11 @@ namespace Common
         public void SpendTotalScore(int amount)
         {
             _playerTotalScore -= amount;
+        }
+
+        internal void SetTotalScore(int score)
+        {
+            _playerTotalScore = score;
         }
 
         public void GainScore(int score)
