@@ -26,11 +26,15 @@ namespace Menus
             yield return new WaitForEndOfFrame();
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession?.ShowHUD();
         }
 
         public void MainMenu()
         {
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession?.HideHUD();
         }
 
         public void OptionsOpen()
@@ -69,6 +73,7 @@ namespace Menus
                 return;
             }
             gameSession.GainLife(1);
+            gameSession.ShowHUD();
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }

@@ -26,6 +26,12 @@ namespace Common
         [SerializeField]
         private TextMeshProUGUI textLives;
 
+        [SerializeField]
+        private GameObject HUD;
+
+        [SerializeField]
+        private GameObject TouchControls;
+
         [FormerlySerializedAs("PlayerLifes")]
         [Header("Player")]
         [Range(1, 6)]
@@ -33,6 +39,7 @@ namespace Common
         private int PlayerLifes = 3;
 
         private int _playerScore;
+        private int _playerTotalScore;
 
         public Chunk _entryChunk;
         public Chunk _middleChunk;
@@ -58,14 +65,37 @@ namespace Common
             textLives.text = PlayerLifes.ToString();
         }
 
+        public void ShowHUD()
+        {
+            HUD.SetActive(true);
+            TouchControls.SetActive(true);
+        }
+
+        public void HideHUD()
+        {
+            HUD.SetActive(false);
+            TouchControls.SetActive(false);
+        }
+
+        public int GetTotalScore()
+        {
+            return _playerTotalScore;
+        }
+
+        public void SpendTotalScore(int amount)
+        {
+            _playerTotalScore -= amount;
+        }
+
         public void GainScore(int score)
         {
             _playerScore += score;
+            _playerTotalScore += score;
             Debug.Log($"Score gained ({score}), total score: {_playerScore}");
             textScore.text = _playerScore.ToString();
         }
 
-        internal void ClearScore()
+        public void ClearScore()
         {
             _playerScore = 0;
             Debug.Log($"Score cleared");
@@ -115,6 +145,8 @@ namespace Common
         {
             Array.Find(gameObject.GetComponents<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(false);
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Lose);
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession?.HideHUD();
         }
 
         private void PlayerLoseLife()

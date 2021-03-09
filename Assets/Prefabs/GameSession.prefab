@@ -231,9 +231,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72354c6a44981794292e388e490385ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GameSpeed: 1
-  TextScore: {fileID: 5896784466423179798}
-  TextLives: {fileID: 8732131904561957009}
+  gameSpeed: 1
+  textScore: {fileID: 5896784466423179798}
+  textLives: {fileID: 8732131904561957009}
+  HUD: {fileID: 6868498740189342172}
+  TouchControls: {fileID: 7196071516710322302}
   PlayerLifes: 3
 --- !u!1 &7952295339070513053
 GameObject:
@@ -673,6 +675,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e0cd4e6394835274ca42c55a323b83af, type: 3}
+--- !u!1 &7196071516710322302 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2704613022638262703, guid: e0cd4e6394835274ca42c55a323b83af,
+    type: 3}
+  m_PrefabInstance: {fileID: 5067996391644367313}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7196071516710322297 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2704613022638262696, guid: e0cd4e6394835274ca42c55a323b83af,

@@ -96,6 +96,7 @@
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
     <Compile Include="Assets\Scripts\Menus\Menu.cs" />
     <Compile Include="Assets\Scripts\Menus\Options.cs" />
+    <Compile Include="Assets\Scripts\Menus\ShopAssistant.cs" />
     <Compile Include="Assets\Scripts\Pickups\CoinPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\HeartPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
