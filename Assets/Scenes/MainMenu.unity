@@ -5810,10 +5810,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 1132899354}
   m_HandleRect: {fileID: 337484402}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 1
   m_MaxValue: 10
   m_WholeNumbers: 1
-  m_Value: 4
+  m_Value: 5
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -6229,6 +6229,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166ddc47e3d4f904694185b16bdf234a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MusicSlider: {fileID: 1885194297}
+  MusicToggle: {fileID: 143705163}
+  SoundEffectsSlider: {fileID: 1238875957}
+  SoundEffectsToggle: {fileID: 437527849}
 --- !u!1 &1333127858
 GameObject:
   m_ObjectHideFlags: 0
@@ -7737,10 +7741,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 1604929157}
   m_HandleRect: {fileID: 1234913658}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 1
   m_MaxValue: 10
   m_WholeNumbers: 1
-  m_Value: 4
+  m_Value: 5
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:

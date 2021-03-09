@@ -1,6 +1,4 @@
-﻿using Common;
-using UnityEngine;
-using UnityEngine.Serialization;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 namespace Menus
@@ -9,20 +7,53 @@ namespace Menus
     {
         private const string IsMusicVolumeOnKey = "IsMusicVolumeOn";
         private const string MusicVolumeKey = "MusicVolume";
-        private const string IsSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
+        private const string AreSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
         private const string SoundEffectsVolumeKey = "SoundEffectsVolume";
+
+        [SerializeField]
+        private Slider MusicSlider;
+
+        [SerializeField]
+        private Toggle MusicToggle;
+
+        [SerializeField]
+        private Slider SoundEffectsSlider;
+
+        [SerializeField]
+        private Toggle SoundEffectsToggle;
+
+        private void Start()
+        {
+            var isMusicMuteKey = PlayerPrefs.HasKey(IsMusicVolumeOnKey);
+            MusicToggle.isOn = !isMusicMuteKey || PlayerPrefs.GetInt(IsMusicVolumeOnKey) == 1;
+
+            var isMusicVolumeKey = PlayerPrefs.HasKey(MusicVolumeKey);
+            if (isMusicVolumeKey)
+            {
+                MusicSlider.value = PlayerPrefs.GetInt(MusicVolumeKey);
+            }
+
+            var areSoundEffectsMuteKey = PlayerPrefs.HasKey(AreSoundEffectsVolumeOnKey);
+            SoundEffectsToggle.isOn = !areSoundEffectsMuteKey || PlayerPrefs.GetInt(AreSoundEffectsVolumeOnKey) == 1;
+
+            var isSoundEffectsVolumeKey = PlayerPrefs.HasKey(SoundEffectsVolumeKey);
+            if (isSoundEffectsVolumeKey)
+            {
+                SoundEffectsSlider.value = PlayerPrefs.GetInt(SoundEffectsVolumeKey);
+            }
+        }
 
         public void MusicVolumeChanged(Slider slider)
         {
             var volume = (int)slider.value;
-            PlayerPrefs.SetInt(IsMusicVolumeOnKey, volume);
+            PlayerPrefs.SetInt(MusicVolumeKey, volume);
             Debug.Log($"Music volume: {volume}");
         }
 
         public void MusicVolumeChecked(Toggle toggle)
         {
             var isMusicOn = toggle.isOn ? 1 : 0;
-            PlayerPrefs.SetInt(MusicVolumeKey, isMusicOn);
+            PlayerPrefs.SetInt(IsMusicVolumeOnKey, isMusicOn);
             Debug.Log($"Music is {(toggle.isOn ? "on" : "off")}");
         }
 
@@ -36,7 +67,7 @@ namespace Menus
         public void SoundEffectsVolumeChecked(Toggle toggle)
         {
             var isSoundOn = toggle.isOn ? 1 : 0;
-            PlayerPrefs.SetInt(IsSoundEffectsVolumeOnKey, isSoundOn);
+            PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isSoundOn);
             Debug.Log($"Sound effects are {(toggle.isOn ? "on" : "off")}");
         }
     }
