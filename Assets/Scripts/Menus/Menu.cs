@@ -1,7 +1,6 @@
 ﻿using Common;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace Menus
@@ -26,16 +25,53 @@ namespace Menus
             yield return new WaitForEndOfFrame();
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
+
             var gameSession = FindObjectOfType<GameSession>();
-            gameSession?.ShowHUD();
-            gameSession?.GamePlayedIncrement();
+            if (gameSession != null)
+            {
+                gameSession.ShowHUD();
+                gameSession.GamePlayedIncrement();
+            }
+
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null && gameSession != null)
+            {
+                gameSettings.StoredData.Score += gameSession.GetScore();
+                gameSettings.UpdateSavedData();
+            }
         }
 
         public void MainMenu()
         {
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
             var gameSession = FindObjectOfType<GameSession>();
-            gameSession?.HideHUD();
+            if (gameSession != null)
+            {
+                gameSession.HideHUD();
+            }
+
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null && gameSession != null)
+            {
+                gameSettings.StoredData.Score += gameSession.GetScore();
+                gameSettings.UpdateSavedData();
+            }
+        }
+
+        public void ShowAdvertismentAndRestartLevel()
+        {
+            //TODO: play advertisment before loading current level
+            var gameSettings = FindObjectOfType<GameSettings>();
+            var index = gameSettings.restartToSceneIndex;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            if (gameSession != null)
+            {
+                gameSession.GainLife(1);
+                gameSession.ShowHUD();
+            }
+
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }
 
         public void OptionsOpen()
@@ -60,23 +96,6 @@ namespace Menus
         {
             panelShop.SetActive(false);
             panelMain.SetActive(true);
-        }
-
-        public void ShowAdvertismentAndRestartLevel()
-        {
-            //TODO: play advertisment before loading current level
-            var gameSettings = FindObjectOfType<GameSettings>();
-            var index = gameSettings.restartToSceneIndex;
-
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession == null)
-            {
-                return;
-            }
-            gameSession.GainLife(1);
-            gameSession.ShowHUD();
-
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }
     }
 }

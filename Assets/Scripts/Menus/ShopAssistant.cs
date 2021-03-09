@@ -1,5 +1,4 @@
-﻿using Assets.Scripts;
-using Common;
+﻿using Common;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,121 +21,130 @@ public class ShopAssistant : MonoBehaviour
 
     [SerializeField] private Button buttonEnemySkinThree;
 
-    private GameSession _gameSession;
     private GameSettings _gameSettings;
 
     public void BuyPlayerSkinOne()
     {
-        _gameSession.SpendTotalScore(PlayerSkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(PlayerSkinCost);
         buttonPlayerSkinOne.interactable = false;
-        if (_gameSettings != null)
+        if (_gameSettings?.StoredData != null)
         {
-            _gameSettings.SavedData.Purchases.IsPlayerSkinThreeBought = true;
+            _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     public void BuyPlayerSkinTwo()
     {
-        _gameSession.SpendTotalScore(PlayerSkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(PlayerSkinCost);
         buttonPlayerSkinTwo.interactable = false;
-        if (_gameSettings != null)
+        if (_gameSettings?.StoredData != null)
         {
-            _gameSettings.SavedData.Purchases.IsPlayerSkinThreeBought = true;
+            _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     public void BuyPlayerSkinThree()
     {
-        _gameSession.SpendTotalScore(PlayerSkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(PlayerSkinCost);
         buttonPlayerSkinThree.interactable = false;
-        if (_gameSettings != null)
+        if (_gameSettings?.StoredData != null)
         {
-            _gameSettings.SavedData.Purchases.IsPlayerSkinThreeBought = true;
+            _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
+            _gameSettings.UpdateSavedData();
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     public void BuyEnemySkinOne()
     {
-        _gameSession.SpendTotalScore(EnemySkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(EnemySkinCost);
         buttonEnemySkinOne.interactable = false;
         var settings = FindObjectOfType<GameSettings>();
         if (settings != null)
         {
-            _gameSettings.SavedData.Purchases.IsEnemySkinOneBought = true;
+            _gameSettings.StoredData.Purchases.IsEnemySkinOneBought = true;
+            _gameSettings.UpdateSavedData();
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     public void BuyEnemySkinTwo()
     {
-        _gameSession.SpendTotalScore(EnemySkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(EnemySkinCost);
         buttonEnemySkinTwo.interactable = false;
-        if (_gameSettings != null)
+        if (_gameSettings?.StoredData != null)
         {
-            _gameSettings.SavedData.Purchases.IsEnemySkinTwoBought = true;
+            _gameSettings.StoredData.Purchases.IsEnemySkinTwoBought = true;
+            _gameSettings.UpdateSavedData();
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     public void BuyEnemySkinThree()
     {
-        _gameSession.SpendTotalScore(EnemySkinCost);
-        UpdateScore();
+        _gameSettings.SpendPoints(EnemySkinCost);
         buttonEnemySkinThree.interactable = false;
-        if (_gameSettings != null)
+        if (_gameSettings?.StoredData != null)
         {
-            _gameSettings.SavedData.Purchases.IsEnemySkinThreeBought = true;
+            _gameSettings.StoredData.Purchases.IsEnemySkinThreeBought = true;
+            _gameSettings.UpdateSavedData();
         }
+        InvalidateButtons();
+        UpdateScore();
     }
 
     private void Start()
     {
-        //TODO: load purchases and adjust button availability
-        _gameSession = FindObjectOfType<GameSession>();
-        _gameSettings = FindObjectOfType<GameSettings>();
-
-        var purchases = FindObjectOfType<GameSettings>()?.SavedData.Purchases;
-
-        if(purchases?.IsPlayerSkinOneBought ?? false)
-        {
-            buttonPlayerSkinOne.interactable = false;
-        }
-
-        if (purchases?.IsPlayerSkinTwoBought ?? false)
-        {
-            buttonPlayerSkinTwo.interactable = false;
-        }
-
-        if (purchases?.IsPlayerSkinThreeBought ?? false)
-        {
-            buttonPlayerSkinThree.interactable = false;
-        }
-
-        if (purchases?.IsEnemySkinOneBought ?? false)
-        {
-            buttonEnemySkinOne.interactable = false;
-        }
-
-        if (purchases?.IsEnemySkinTwoBought ?? false)
-        {
-            buttonEnemySkinTwo.interactable = false;
-        }
-
-        if (purchases?.IsEnemySkinThreeBought ?? false)
-        {
-            buttonEnemySkinThree.interactable = false;
-        }
-
-
+        InvalidateButtons();
         UpdateScore();
     }
 
     private void UpdateScore()
     {
-        var score = _gameSession.GetTotalScore();
+        var score = _gameSettings.StoredData.Score;
         playerScore.text = score.ToString();
+    }
+
+    private void InvalidateButtons()
+    {
+        _gameSettings = FindObjectOfType<GameSettings>();
+        var purchases = _gameSettings?.StoredData.Purchases;
+
+        if ((purchases?.IsPlayerSkinOneBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost)
+        {
+            buttonPlayerSkinOne.interactable = false;
+        }
+
+        if ((purchases?.IsPlayerSkinTwoBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost)
+        {
+            buttonPlayerSkinTwo.interactable = false;
+        }
+
+        if ((purchases?.IsPlayerSkinThreeBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost)
+        {
+            buttonPlayerSkinThree.interactable = false;
+        }
+
+        if ((purchases?.IsEnemySkinOneBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost)
+        {
+            buttonEnemySkinOne.interactable = false;
+        }
+
+        if ((purchases?.IsEnemySkinTwoBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost)
+        {
+            buttonEnemySkinTwo.interactable = false;
+        }
+
+        if ((purchases?.IsEnemySkinThreeBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost)
+        {
+            buttonEnemySkinThree.interactable = false;
+        }
     }
 }

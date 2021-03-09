@@ -1,7 +1,8 @@
 ﻿using Assets.Scripts;
 using System;
+using System.IO;
 using System.Linq;
-using System.Threading;
+using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -9,21 +10,45 @@ namespace Common
 {
     public class GameSettings : MonoBehaviour
     {
+        private const string SaveGameFileName = "gamedata.save";
+
         [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute;
         [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute;
         [FormerlySerializedAs("MusicVolumeLevel")] public int musicVolumeLevel = 2;
         [FormerlySerializedAs("RestartToSceneIndex")] public int restartToSceneIndex = SceneIndexes.FirstLevel;
         [FormerlySerializedAs("SoundEffectsVolumeLevel")] public int soundEffectsVolumeLevel = 2;
 
-        public SavedData SavedData { get; set; }
+        public SavedData StoredData { get; set; }
 
         private DateTime SettingsCreatedTime { get; } = DateTime.Now;
-        private Mutex _mutex = new Mutex();
 
         public void UpdateSavedData()
         {
-            //TODO: save data
+            var formatter = new BinaryFormatter();
+            using (FileStream file = File.Create(Application.persistentDataPath + $"/{SaveGameFileName}"))
+            {
+                formatter.Serialize(file, StoredData);
+            }
+        }
 
+        private SavedData LoadSavedData()
+        {
+            if (!File.Exists(Application.persistentDataPath + $"/{SaveGameFileName}"))
+            {
+                return null;
+            }
+
+            var formatter = new BinaryFormatter();
+            using (FileStream file = File.Open(Application.persistentDataPath + $"/{SaveGameFileName}", FileMode.Open))
+            {
+                return (SavedData)formatter.Deserialize(file);
+            }
+        }
+
+        internal void SpendPoints(int amount)
+        {
+            StoredData.Score -= amount;
+            UpdateSavedData();
         }
 
         private void Awake()
@@ -48,23 +73,9 @@ namespace Common
 
         private void Start()
         {
-            //TODO: get saved data
-            SavedData = new SavedData
-            {
-                GamesPlayed = 5,
-                Score = 5000,
-                Purchases = new ShopPurchases
-                {
-                    IsPlayerSkinOneBought = true,
-                    IsEnemySkinThreeBought = true
-                }
-            };
+            var savedData = LoadSavedData();
 
-            var session = FindObjectOfType<GameSession>();
-            if (session != null)
-            {
-                session.SetTotalScore(SavedData.Score);
-            }
+            StoredData = savedData ?? new SavedData();
         }
     }
 }

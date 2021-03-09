@@ -39,7 +39,6 @@ namespace Common
         private int PlayerLifes = 3;
 
         private int _playerScore;
-        private int _playerTotalScore;
         private int _gamesPlayed;
 
         public Chunk _entryChunk;
@@ -86,25 +85,9 @@ namespace Common
 
         public int GetGamesPlayed() => _gamesPlayed;
 
-        public int GetTotalScore()
-        {
-            return _playerTotalScore;
-        }
-
-        public void SpendTotalScore(int amount)
-        {
-            _playerTotalScore -= amount;
-        }
-
-        internal void SetTotalScore(int score)
-        {
-            _playerTotalScore = score;
-        }
-
         public void GainScore(int score)
         {
             _playerScore += score;
-            _playerTotalScore += score;
             Debug.Log($"Score gained ({score}), total score: {_playerScore}");
             textScore.text = _playerScore.ToString();
         }
@@ -114,6 +97,11 @@ namespace Common
             _playerScore = 0;
             Debug.Log($"Score cleared");
             textScore.text = _playerScore.ToString();
+        }
+
+        public int GetScore()
+        {
+            return _playerScore;
         }
 
         public void GainLife(int lifesGained = 1)
