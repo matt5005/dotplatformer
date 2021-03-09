@@ -1,15 +1,17 @@
 ﻿using Common;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Menus
 {
     public class Menu : MonoBehaviour
     {
-        [FormerlySerializedAs("PanelMain")] [SerializeField] private GameObject panelMain;
-        [FormerlySerializedAs("PanelOptions")] [SerializeField] private GameObject panelOptions;
-        [FormerlySerializedAs("PanelShop")] [SerializeField] private GameObject panelShop;
+        private ShopAssistant _shopAssistant;
+
+        private void Start()
+        {
+            _shopAssistant = FindObjectOfType<ShopAssistant>();
+        }
 
         public void StartFirstLevel()
         {
@@ -74,28 +76,41 @@ namespace Menus
             AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }
 
+        public void WatchAdToGetMoney()
+        {
+            //TODO: play advertisment to get money
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null)
+            {
+                gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
+                gameSettings.UpdateSavedData();
+            }
+            _shopAssistant.InvalidateButtons();
+            _shopAssistant.UpdateScore();
+        }
+
         public void OptionsOpen()
         {
-            panelMain.SetActive(false);
-            panelOptions.SetActive(true);
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelOptions.SetActive(true);
         }
 
         public void OptionsClose()
         {
-            panelOptions.SetActive(false);
-            panelMain.SetActive(true);
+            _shopAssistant.PanelOptions.SetActive(false);
+            _shopAssistant.PanelMain.SetActive(true);
         }
 
         public void ShopOpen()
         {
-            panelMain.SetActive(false);
-            panelShop.SetActive(true);
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelShop.SetActive(true);
         }
 
         public void ShopClose()
         {
-            panelShop.SetActive(false);
-            panelMain.SetActive(true);
+            _shopAssistant.PanelShop.SetActive(false);
+            _shopAssistant.PanelMain.SetActive(true);
         }
     }
 }
