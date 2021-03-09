@@ -122,6 +122,7 @@ public class ShopAssistant : MonoBehaviour
         buttonPlayerSkinOne.interactable = !((purchases?.IsPlayerSkinOneBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost);
         buttonPlayerSkinTwo.interactable = !((purchases?.IsPlayerSkinTwoBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost);
         buttonPlayerSkinThree.interactable = !((purchases?.IsPlayerSkinThreeBought ?? false) || _gameSettings.StoredData.Score < PlayerSkinCost);
+
         buttonEnemySkinOne.interactable = !((purchases?.IsEnemySkinOneBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost);
         buttonEnemySkinTwo.interactable = !((purchases?.IsEnemySkinTwoBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost);
         buttonEnemySkinThree.interactable = !((purchases?.IsEnemySkinThreeBought ?? false) || _gameSettings.StoredData.Score < EnemySkinCost);

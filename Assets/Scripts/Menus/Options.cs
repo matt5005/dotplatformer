@@ -7,107 +7,37 @@ namespace Menus
 {
     public class Options : MonoBehaviour
     {
-        private const int MinVolumeLevel = 1;
-        private const int MaxVolumeLevel = 3;
+        private const string IsMusicVolumeOnKey = "IsMusicVolumeOn";
+        private const string MusicVolumeKey = "MusicVolume";
+        private const string IsSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
+        private const string SoundEffectsVolumeKey = "SoundEffectsVolume";
 
-        [FormerlySerializedAs("VolumeLevels")] [SerializeField] private Sprite[] volumeLevels;
-        [FormerlySerializedAs("SpriteMusicMute")] [SerializeField] private Sprite spriteMusicMute;
-        [FormerlySerializedAs("SpriteMusicUnmute")] [SerializeField] private Sprite spriteMusicUnmute;
-        [FormerlySerializedAs("SpriteSoundEffectsMute")] [SerializeField] private Sprite spriteSoundEffectsMute;
-        [FormerlySerializedAs("SpriteSoundEffectsUnmute")] [SerializeField] private Sprite spriteSoundEffectsUnmute;
-
-        [FormerlySerializedAs("MusicMuteButton")] [SerializeField] private Button musicMuteButton;
-        [FormerlySerializedAs("SoundEffectsMuteButton")] [SerializeField] private Button soundEffectsMuteButton;
-
-        [FormerlySerializedAs("ImageMusicVolumeLevel")] [SerializeField] private Image imageMusicVolumeLevel;
-        [FormerlySerializedAs("ImageSoundEffectsVolumeLevel")] [SerializeField] private Image imageSoundEffectsVolumeLevel;
-
-        private GameSettings _gameSettings;
-
-        private void Awake()
+        public void MusicVolumeChanged(Slider slider)
         {
-            _gameSettings = FindObjectOfType<GameSettings>();
-
-            UpdateMusicMuteButton();
-            UpdateMusicVolumeImage();
-            UpdateSoundEffectsMuteButton();
-            UpdateSoundEffectsVolumeImage();
+            var volume = (int)slider.value;
+            PlayerPrefs.SetInt(IsMusicVolumeOnKey, volume);
+            Debug.Log($"Music volume: {volume}");
         }
 
-        #region SoundEffects
-
-        public void SoundEffectsVolumeUp()
+        public void MusicVolumeChecked(Toggle toggle)
         {
-            if (_gameSettings.soundEffectsVolumeLevel < MaxVolumeLevel)
-            {
-                _gameSettings.soundEffectsVolumeLevel++;
-                UpdateSoundEffectsVolumeImage();
-            }
+            var isMusicOn = toggle.isOn ? 1 : 0;
+            PlayerPrefs.SetInt(MusicVolumeKey, isMusicOn);
+            Debug.Log($"Music is {(toggle.isOn ? "on" : "off")}");
         }
 
-        public void SoundEffectsVolumeDown()
+        public void SoundEffectsVolumeChanged(Slider slider)
         {
-            if (_gameSettings.soundEffectsVolumeLevel > MinVolumeLevel)
-            {
-                _gameSettings.soundEffectsVolumeLevel--;
-                UpdateSoundEffectsVolumeImage();
-            }
+            var volume = (int)slider.value;
+            PlayerPrefs.SetInt(SoundEffectsVolumeKey, volume);
+            Debug.Log($"Sound effects volume: {volume}");
         }
 
-        public void MuteSoundEffects()
+        public void SoundEffectsVolumeChecked(Toggle toggle)
         {
-            _gameSettings.isSoundEffectMute = !_gameSettings.isSoundEffectMute;
-            UpdateSoundEffectsMuteButton();
+            var isSoundOn = toggle.isOn ? 1 : 0;
+            PlayerPrefs.SetInt(IsSoundEffectsVolumeOnKey, isSoundOn);
+            Debug.Log($"Sound effects are {(toggle.isOn ? "on" : "off")}");
         }
-
-        private void UpdateSoundEffectsMuteButton()
-        {
-            soundEffectsMuteButton.image.sprite = _gameSettings.isSoundEffectMute ? spriteSoundEffectsMute : spriteSoundEffectsUnmute;
-        }
-
-        private void UpdateSoundEffectsVolumeImage()
-        {
-            imageSoundEffectsVolumeLevel.sprite = volumeLevels[_gameSettings.soundEffectsVolumeLevel - 1];
-        }
-
-        #endregion
-
-        #region Music
-
-        public void MusicVolumeUp()
-        {
-            if (_gameSettings.musicVolumeLevel < MaxVolumeLevel)
-            {
-                _gameSettings.musicVolumeLevel++;
-                UpdateMusicVolumeImage();
-            }
-        }
-
-        public void MusicVolumeDown()
-        {
-            if (_gameSettings.musicVolumeLevel > MinVolumeLevel)
-            {
-                _gameSettings.musicVolumeLevel--;
-                UpdateMusicVolumeImage();
-            }
-        }
-
-        public void MuteMusic()
-        {
-            _gameSettings.isMusicMute = !_gameSettings.isMusicMute;
-            UpdateMusicMuteButton();
-        }
-
-        private void UpdateMusicMuteButton()
-        {
-            musicMuteButton.image.sprite = _gameSettings.isMusicMute ? spriteMusicMute : spriteMusicUnmute;
-        }
-
-        private void UpdateMusicVolumeImage()
-        {
-            imageMusicVolumeLevel.sprite = volumeLevels[_gameSettings.musicVolumeLevel - 1];
-        }
-
-        #endregion
     }
 }

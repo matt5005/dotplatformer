@@ -12,11 +12,7 @@ namespace Common
     {
         private const string SaveGameFileName = "gamedata.save";
 
-        [FormerlySerializedAs("IsMusicMute")] public bool isMusicMute;
-        [FormerlySerializedAs("IsSoundEffectMute")] public bool isSoundEffectMute;
-        [FormerlySerializedAs("MusicVolumeLevel")] public int musicVolumeLevel = 2;
         [FormerlySerializedAs("RestartToSceneIndex")] public int restartToSceneIndex = SceneIndexes.FirstLevel;
-        [FormerlySerializedAs("SoundEffectsVolumeLevel")] public int soundEffectsVolumeLevel = 2;
 
         public SavedData StoredData { get; set; }
 
