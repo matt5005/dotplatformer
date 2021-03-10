@@ -26,6 +26,18 @@ namespace Menus
         {
             yield return new WaitForEndOfFrame();
 
+            var scenePersists = FindObjectsOfType<ScenePersist>();
+            if (scenePersists != null)
+            {
+                foreach (var scenePersist in scenePersists)
+                {
+                    foreach (Transform child in scenePersist.transform)
+                    {
+                        Destroy(child.gameObject);
+                    }
+                }
+            }
+
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
 
             var gameSession = FindObjectOfType<GameSession>();
