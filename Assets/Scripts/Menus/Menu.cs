@@ -39,7 +39,7 @@ namespace Menus
             if (gameSettings != null && gameSession != null)
             {
                 gameSettings.StoredData.Score += gameSession.GetScore();
-                gameSettings.UpdateSavedData();
+                gameSettings.StoreUserData();
             }
         }
 
@@ -56,7 +56,7 @@ namespace Menus
             if (gameSettings != null && gameSession != null)
             {
                 gameSettings.StoredData.Score += gameSession.GetScore();
-                gameSettings.UpdateSavedData();
+                gameSettings.StoreUserData();
             }
         }
 
@@ -84,7 +84,7 @@ namespace Menus
             {
                 //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
                 gameSettings.StoredData.Score += Random.Range(6000, 10000);
-                gameSettings.UpdateSavedData();
+                gameSettings.StoreUserData();
             }
             _shopAssistant.InvalidateButtons();
             _shopAssistant.UpdateScoreText();

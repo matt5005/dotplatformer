@@ -15,6 +15,7 @@ public class ShopAssistant : MonoBehaviour
     private const int PlayerSkinCost = 15750;
 
     private GameSettings _gameSettings;
+    private OptionsAssistant _optionsAssistant;
 
     [SerializeField] private Button buttonEnemySkinOne;
     [SerializeField] private Button buttonEnemySkinThree;
@@ -32,9 +33,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinOneBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void BuyEnemySkinThree()
@@ -44,9 +43,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinThreeBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void BuyEnemySkinTwo()
@@ -56,9 +53,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinTwoBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void BuyPlayerSkinOne()
@@ -68,9 +63,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinOneBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void BuyPlayerSkinThree()
@@ -80,9 +73,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void BuyPlayerSkinTwo()
@@ -92,9 +83,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinTwoBought = true;
         }
-        _gameSettings.UpdateSavedData();
-        InvalidateButtons();
-        UpdateScoreText();
+        ProcessSkinBought();
     }
 
     public void InvalidateButtons()
@@ -119,8 +108,18 @@ public class ShopAssistant : MonoBehaviour
     private void Start()
     {
         _gameSettings = FindObjectOfType<GameSettings>();
+        _optionsAssistant = FindObjectOfType<OptionsAssistant>();
 
         InvalidateButtons();
         UpdateScoreText();
+    }
+
+    private void ProcessSkinBought()
+    {
+        _gameSettings.StoreUserData();
+        InvalidateButtons();
+        UpdateScoreText();
+
+        _optionsAssistant.InvalidateSkinToggles();
     }
 }

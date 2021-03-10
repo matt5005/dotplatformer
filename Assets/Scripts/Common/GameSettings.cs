@@ -18,13 +18,28 @@ namespace Common
 
         private DateTime SettingsCreatedTime { get; } = DateTime.Now;
 
-        public void UpdateSavedData()
+        public void StoreUserData()
         {
             var formatter = new BinaryFormatter();
             using (FileStream file = File.Create(Application.persistentDataPath + $"/{SaveGameFileName}"))
             {
                 formatter.Serialize(file, StoredData);
             }
+        }
+
+        public void LoadUserData()
+        {
+            var data = LoadSavedData();
+            StoredData = data;
+        }
+
+        public SavedData GetStoredData()
+        {
+            if(StoredData == null)
+            {
+                LoadUserData();
+            }
+            return StoredData;
         }
 
         private SavedData LoadSavedData()
