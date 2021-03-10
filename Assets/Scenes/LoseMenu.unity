@@ -173,9 +173,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58e86f9c575a25842aab586d7a63722e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  panelMain: {fileID: 516121628}
-  panelOptions: {fileID: 0}
-  panelShop: {fileID: 0}
 --- !u!114 &11999679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,13 +240,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.8}
+  m_Color: {r: 0.9607843, g: 0.3019608, b: 0.047058824, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -9115328484344901752, guid: ad79011134c626e49a2065586628ce84,
+  m_Sprite: {fileID: -5030259415169956196, guid: 90ab4658e3a16354fa962031577e3fcd,
     type: 3}
   m_Type: 0
   m_PreserveAspect: 0
@@ -639,9 +636,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58e86f9c575a25842aab586d7a63722e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  panelMain: {fileID: 516121628}
-  panelOptions: {fileID: 0}
-  panelShop: {fileID: 0}
 --- !u!114 &293681966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -709,13 +703,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.8}
+  m_Color: {r: 0.9607843, g: 0.3019608, b: 0.047058824, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -9115328484344901752, guid: ad79011134c626e49a2065586628ce84,
+  m_Sprite: {fileID: -5030259415169956196, guid: 90ab4658e3a16354fa962031577e3fcd,
     type: 3}
   m_Type: 0
   m_PreserveAspect: 0
@@ -895,7 +889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 1, b: 0.58431375, a: 0.8}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1807,13 +1801,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.8}
+  m_Color: {r: 0.9607843, g: 0.3019608, b: 0.047058824, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -9115328484344901752, guid: ad79011134c626e49a2065586628ce84,
+  m_Sprite: {fileID: -5030259415169956196, guid: 90ab4658e3a16354fa962031577e3fcd,
     type: 3}
   m_Type: 0
   m_PreserveAspect: 0
@@ -1844,9 +1838,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58e86f9c575a25842aab586d7a63722e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  panelMain: {fileID: 516121628}
-  panelOptions: {fileID: 0}
-  panelShop: {fileID: 0}
 --- !u!1001 &843153961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1981,7 +1972,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 1, b: 0.58431375, a: 0.6}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.6}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2582,7 +2573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 1, b: 0.58431375, a: 0.6}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.6}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3057,7 +3048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 1, b: 0.58431375, a: 0.8}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7067,7 +7058,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 1, b: 0.58431375, a: 0.8}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.8}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:

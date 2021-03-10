@@ -1,0 +1,1292 @@
+fileFormatVersion: 2
+guid: cb2eb8259334ade43af6aebd82a0f8ee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6723147671491516056
+    second: transparentLight00.png
+  - first:
+      213: -4852661172186405591
+    second: transparentLight01.png
+  - first:
+      213: -6521837944597817090
+    second: transparentLight02.png
+  - first:
+      213: 2222154772105116457
+    second: transparentLight03.png
+  - first:
+      213: 2610903156284448123
+    second: transparentLight04.png
+  - first:
+      213: -4027798629796350120
+    second: transparentLight05.png
+  - first:
+      213: 2256013238575068831
+    second: transparentLight06.png
+  - first:
+      213: 1819269219545595074
+    second: transparentLight07.png
+  - first:
+      213: 707285625268001570
+    second: transparentLight08.png
+  - first:
+      213: -8841137473391217937
+    second: transparentLight09.png
+  - first:
+      213: 221259562548343784
+    second: transparentLight10.png
+  - first:
+      213: 5853843737465059281
+    second: transparentLight11.png
+  - first:
+      213: -7700215768482535853
+    second: transparentLight12.png
+  - first:
+      213: -4339356458347789161
+    second: transparentLight13.png
+  - first:
+      213: -7409034626697389500
+    second: transparentLight14.png
+  - first:
+      213: -8711152299414123589
+    second: transparentLight15.png
+  - first:
+      213: 6204489548487111297
+    second: transparentLight16.png
+  - first:
+      213: -7220850406531380147
+    second: transparentLight17.png
+  - first:
+      213: -7727738354124668422
+    second: transparentLight18.png
+  - first:
+      213: -7767752773789289716
+    second: transparentLight19.png
+  - first:
+      213: -7318313962437296834
+    second: transparentLight20.png
+  - first:
+      213: -4802647170961079291
+    second: transparentLight21.png
+  - first:
+      213: -1760673770548569281
+    second: transparentLight22.png
+  - first:
+      213: -7888941924246289741
+    second: transparentLight23.png
+  - first:
+      213: 433291197741042502
+    second: transparentLight24.png
+  - first:
+      213: 735120490139963640
+    second: transparentLight25.png
+  - first:
+      213: 141907183163713019
+    second: transparentLight26.png
+  - first:
+      213: -5207687533459912739
+    second: transparentLight27.png
+  - first:
+      213: -6482293859208090114
+    second: transparentLight28.png
+  - first:
+      213: -3032237618938819687
+    second: transparentLight29.png
+  - first:
+      213: 1157488083635744661
+    second: transparentLight30.png
+  - first:
+      213: 8610028861208983918
+    second: transparentLight31.png
+  - first:
+      213: -4676594844203659353
+    second: transparentLight32.png
+  - first:
+      213: 2711963015757934386
+    second: transparentLight33.png
+  - first:
+      213: 774804504520536059
+    second: transparentLight34.png
+  - first:
+      213: 7346714300842425356
+    second: transparentLight35.png
+  - first:
+      213: 1324921848287523880
+    second: transparentLight36.png
+  - first:
+      213: -2973517655618615518
+    second: transparentLight37.png
+  - first:
+      213: 8511749367149659055
+    second: transparentLight38.png
+  - first:
+      213: 3439854609783671045
+    second: transparentLight39.png
+  - first:
+      213: -7654180829600759032
+    second: transparentLight40.png
+  - first:
+      213: -2511022163634287159
+    second: transparentLight41.png
+  - first:
+      213: 8905122527216360899
+    second: transparentLight42.png
+  - first:
+      213: 8700685000812463044
+    second: transparentLight43.png
+  - first:
+      213: 2202255284455700537
+    second: transparentLight44.png
+  - first:
+      213: -3509066729575229030
+    second: transparentLight45.png
+  - first:
+      213: 7697730084375648808
+    second: transparentLight46.png
+  - first:
+      213: 3826923935404945619
+    second: transparentLight47.png
+  - first:
+      213: 7656222048727014346
+    second: transparentLight48.png
+  - first:
+      213: -8729693474770786409
+    second: transparentLight49.png
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: -1
+    aniso: -1
+    mipBias: -100
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: transparentLight00.png
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 204
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8961fbbbf2b6d4d50800000000000000
+      internalID: 6723147671491516056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight01.png
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 68
+        width: 61
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925af78df52e7acb0800000000000000
+      internalID: -4852661172186405591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight02.png
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 125
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef8559d81f6cd75a0800000000000000
+      internalID: -6521837944597817090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight03.png
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 16
+        width: 76
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bb343edfda6de10800000000000000
+      internalID: 2222154772105116457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight04.png
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 144
+        width: 75
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7dd745669acb3420800000000000000
+      internalID: 2610903156284448123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight05.png
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 285
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857fe248c726a18c0800000000000000
+      internalID: -4027798629796350120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight06.png
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 125
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9678dd6618fe4f10800000000000000
+      internalID: 2256013238575068831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight07.png
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 445
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc31dd57b75f3910800000000000000
+      internalID: 1819269219545595074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight08.png
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 129
+        width: 61
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bd6d06788c0d900800000000000000
+      internalID: 707285625268001570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight09.png
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 445
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe23f107f48fd4580800000000000000
+      internalID: -8841137473391217937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight10.png
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 365
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e33adc5662121300800000000000000
+      internalID: 221259562548343784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight11.png
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 413
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7ff3e3dd70d3150800000000000000
+      internalID: 5853843737465059281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight12.png
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 157
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356acb95e86532590800000000000000
+      internalID: -7700215768482535853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight13.png
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 317
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7940262ca4287c3c0800000000000000
+      internalID: -4339356458347789161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight14.png
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 413
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a12230342dd2990800000000000000
+      internalID: -7409034626697389500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight15.png
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 20
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb08192325cb1780800000000000000
+      internalID: -8711152299414123589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight16.png
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 397
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182b23e1f56ca1650800000000000000
+      internalID: 6204489548487111297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight17.png
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 237
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c467e10d26acb90800000000000000
+      internalID: -7220850406531380147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight18.png
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 509
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1cc3509ee81c490800000000000000
+      internalID: -7727738354124668422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight19.png
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 20
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c03fb3fe106633490800000000000000
+      internalID: -7767752773789289716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight20.png
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 557
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3db42aa930207a90800000000000000
+      internalID: -7318313962437296834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight21.png
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 461
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5048451f7d1995db0800000000000000
+      internalID: -4802647170961079291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight22.png
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 205
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bda1db884d097e0800000000000000
+      internalID: -1760673770548569281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight23.png
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 285
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b20d970e19d48290800000000000000
+      internalID: -7888941924246289741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight24.png
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 365
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b88a57c0c530600800000000000000
+      internalID: 433291197741042502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight25.png
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 445
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f057e1e03ca33a00800000000000000
+      internalID: 735120490139963640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight26.png
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 525
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5ac8bc4d728f100800000000000000
+      internalID: 141907183163713019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight27.png
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 45
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd744e2a7c39ab7b0800000000000000
+      internalID: -5207687533459912739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight28.png
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efda43864144a06a0800000000000000
+      internalID: -6482293859208090114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight29.png
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 317
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b439873f35be5d0800000000000000
+      internalID: -3032237618938819687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight30.png
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 557
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f2bd88749301010800000000000000
+      internalID: 1157488083635744661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight31.png
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 509
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69f832a1a7fc7770800000000000000
+      internalID: 8610028861208983918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight32.png
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 461
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af41d054c5691fb0800000000000000
+      internalID: -4676594844203659353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight33.png
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 365
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23faf368ef3d2a520800000000000000
+      internalID: 2711963015757934386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight34.png
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 205
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bffa15e7798a0ca00800000000000000
+      internalID: 774804504520536059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight35.png
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 157
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cbef76bb5c4f560800000000000000
+      internalID: 7346714300842425356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight36.png
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 237
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 824f45ab661136210800000000000000
+      internalID: 1324921848287523880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight37.png
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 317
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22700835271fbb6d0800000000000000
+      internalID: -2973517655618615518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight38.png
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 44
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa38c16c3fecf1670800000000000000
+      internalID: 8511749367149659055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight39.png
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 125
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509452fda81dcbf20800000000000000
+      internalID: 3439854609783671045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight40.png
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 77
+        width: 108
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803ca0dc613e6c590800000000000000
+      internalID: -7654180829600759032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight41.png
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 29
+        width: 108
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd027965ae072dd0800000000000000
+      internalID: -2511022163634287159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight42.png
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 397
+        width: 108
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd5f04d1c9559b70800000000000000
+      internalID: 8905122527216360899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight43.png
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 77
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c30ff7f8ea0fb870800000000000000
+      internalID: 8700685000812463044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight44.png
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 124
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93875be538bff8e10800000000000000
+      internalID: 2202255284455700537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight45.png
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 525
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a99d68ab66a4d4fc0800000000000000
+      internalID: -3509066729575229030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight46.png
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 445
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a5c083ab4d3da60800000000000000
+      internalID: 7697730084375648808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight47.png
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 365
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d070481b07fb1530800000000000000
+      internalID: 3826923935404945619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight48.png
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 285
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb13ef836d504a60800000000000000
+      internalID: 7656222048727014346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: transparentLight49.png
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 300
+        width: 96
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797ed3e5906e9d680800000000000000
+      internalID: -8729693474770786409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

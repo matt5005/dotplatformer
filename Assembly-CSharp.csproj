@@ -118,9 +118,10 @@
     <None Include="Assets\Externals\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro_Surface.cginc" />
+    <None Include="Assets\Resources\UI\transparentLight_sheet.xml" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\Resources\UI\yellowSheet.xml" />
-    <None Include="Assets\Resources\transparentDark_sheet.xml" />
+    <None Include="Assets\Resources\UI\transparentDark_sheet.xml" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_Bitmap-Mobile.shader" />
