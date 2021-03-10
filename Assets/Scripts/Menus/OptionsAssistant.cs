@@ -5,6 +5,8 @@ using UnityEngine.UI;
 public class OptionsAssistant : MonoBehaviour
 {
     public const string PlayerSkinKey = "PlayerSkin";
+    public const string EnemyWalkerSkinKey = "EnemyWalkerSkin";
+    public const string EnemyFlySkinKey = "EnemyFlySkin";
 
     [SerializeField] private Toggle playerSkinZeroToggle;
     [SerializeField] private Toggle playerSkinOneToggle;
@@ -25,7 +27,7 @@ public class OptionsAssistant : MonoBehaviour
     {
         _gameSettings = FindObjectOfType<GameSettings>();
         InvalidateSkinToggles();
-        UpdateStoredUserSkinPreferences();
+        UpdateStoredPlayerSkinPreferences();
     }
 
     public void InvalidateSkinToggles()
@@ -42,12 +44,54 @@ public class OptionsAssistant : MonoBehaviour
         playerSkinTwoToggle.interactable = purchases.IsPlayerSkinTwoBought;
         playerSkinThreeToggle.interactable = purchases.IsPlayerSkinThreeBought;
 
-        //enemySkinWalkerZeroToggle.interactable = true;
-        //enemySkinWalkerOneToggle.interactable = purchases.IsEnemySkinOneBought;
-        //enemySkinWalkerTwoToggle.interactable = purchases.IsEnemySkinTwoBought;
+        enemySkinWalkerZeroToggle.interactable = true;
+        enemySkinWalkerOneToggle.interactable = purchases.IsEnemySkinOneBought;
+        enemySkinWalkerTwoToggle.interactable = purchases.IsEnemySkinTwoBought;
 
-        //enemySkinFlyZeroToggle.interactable = true;
-        //enemySkinFlyOneToggle.interactable = purchases.IsEnemySkinThreeBought;
+        enemySkinFlyZeroToggle.interactable = true;
+        enemySkinFlyOneToggle.interactable = purchases.IsEnemySkinThreeBought;
+    }
+
+    public void EnemyFlySkinToggleChanged(Toggle skinToggle)
+    {
+        if (_isLockOn)
+        {
+            return;
+        }
+
+        if (!enemySkinFlyZeroToggle.isOn && !enemySkinFlyOneToggle.isOn)
+        {
+            skinToggle.isOn = true;
+            return;
+        }
+
+        _isLockOn = true;
+        enemySkinFlyZeroToggle.isOn = enemySkinFlyOneToggle.isOn = false;
+        skinToggle.isOn = true;
+        _isLockOn = false;
+
+        UpdateStoredEnemyFlySkinPreferences();
+    }
+
+    public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
+    {
+        if (_isLockOn)
+        {
+            return;
+        }
+
+        if (!enemySkinWalkerZeroToggle.isOn && !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn)
+        {
+            skinToggle.isOn = true;
+            return;
+        }
+
+        _isLockOn = true;
+        enemySkinWalkerZeroToggle.isOn = enemySkinWalkerOneToggle.isOn = enemySkinWalkerTwoToggle.isOn = false;
+        skinToggle.isOn = true;
+        _isLockOn = false;
+
+        UpdateStoredEnemyWalkerSkinPreferences();
     }
 
     public void PlayerSkinToggleChenged(Toggle skinToggle)
@@ -68,10 +112,22 @@ public class OptionsAssistant : MonoBehaviour
         skinToggle.isOn = true;
         _isLockOn = false;
 
-        UpdateStoredUserSkinPreferences();
+        UpdateStoredPlayerSkinPreferences();
     }
 
-    private void UpdateStoredUserSkinPreferences()
+    private void UpdateStoredEnemyWalkerSkinPreferences()
+    {
+        var enemySkinId = enemySkinWalkerZeroToggle.isOn ? 0 : enemySkinWalkerOneToggle.isOn ? 1 : enemySkinWalkerTwoToggle.isOn ? 2 : 0;
+        PlayerPrefs.SetInt(EnemyWalkerSkinKey, enemySkinId);
+    }
+
+    private void UpdateStoredEnemyFlySkinPreferences()
+    {
+        var enemySkinId = enemySkinFlyZeroToggle.isOn ? 0 : enemySkinFlyOneToggle.isOn ? 1 : 0;
+        PlayerPrefs.SetInt(EnemyFlySkinKey, enemySkinId);
+    }
+
+    private void UpdateStoredPlayerSkinPreferences()
     {
         var playerSkinId = playerSkinZeroToggle.isOn ? 0 : playerSkinOneToggle.isOn ? 1 : playerSkinTwoToggle.isOn ? 2 : playerSkinThreeToggle.isOn ? 3 : 0;
         PlayerPrefs.SetInt(PlayerSkinKey, playerSkinId);
