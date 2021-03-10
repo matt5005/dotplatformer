@@ -2877,6 +2877,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: SkinOne
       objectReference: {fileID: 0}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1742460797}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyEnemySkinOne
+      objectReference: {fileID: 0}
     - target: {fileID: 1025700022382372869, guid: 31c8406319b6d9a4581115db5c2666a3,
         type: 3}
       propertyPath: panelShop
@@ -6733,6 +6743,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: SkinTwo
       objectReference: {fileID: 0}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1742460797}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyEnemySkinTwo
+      objectReference: {fileID: 0}
     - target: {fileID: 1025700022382372869, guid: 31c8406319b6d9a4581115db5c2666a3,
         type: 3}
       propertyPath: panelShop
@@ -7570,18 +7590,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c03ed9733440be4e96c97e27c55b1ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerScore: {fileID: 2139214491}
-  buttonPlayerSkinOne: {fileID: 2126869747}
-  buttonPlayerSkinTwo: {fileID: 121183489}
-  buttonPlayerSkinThree: {fileID: 1567075113}
-  buttonEnemySkinOne: {fileID: 335071343}
-  buttonEnemySkinTwo: {fileID: 22414149}
-  buttonEnemySkinThree: {fileID: 527103505}
+  AdvertismentMoneyBoostMax: 500
+  AdvertismentMoneyBoostMin: 10
   PanelMain: {fileID: 516121628}
   PanelOptions: {fileID: 1316229942}
   PanelShop: {fileID: 152534756}
-  AdvertismentMoneyBoostMin: 10
-  AdvertismentMoneyBoostMax: 500
+  buttonEnemySkinOne: {fileID: 335071343}
+  buttonEnemySkinThree: {fileID: 527103505}
+  buttonEnemySkinTwo: {fileID: 22414149}
+  buttonPlayerSkinOne: {fileID: 2126869747}
+  buttonPlayerSkinThree: {fileID: 1567075113}
+  buttonPlayerSkinTwo: {fileID: 121183489}
+  playerScore: {fileID: 2139214491}
 --- !u!4 &1742460798
 Transform:
   m_ObjectHideFlags: 0
@@ -16254,6 +16274,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: SkinThree
+      objectReference: {fileID: 0}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1742460797}
+    - target: {fileID: 1025700022382372868, guid: 31c8406319b6d9a4581115db5c2666a3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyEnemySkinThree
       objectReference: {fileID: 0}
     - target: {fileID: 1025700022382372869, guid: 31c8406319b6d9a4581115db5c2666a3,
         type: 3}

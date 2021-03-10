@@ -44,7 +44,6 @@ namespace Common
         internal void SpendPoints(int amount)
         {
             StoredData.Score -= amount;
-            UpdateSavedData();
         }
 
         private void Awake()

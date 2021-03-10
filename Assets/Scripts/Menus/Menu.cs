@@ -82,11 +82,12 @@ namespace Menus
             var gameSettings = FindObjectOfType<GameSettings>();
             if (gameSettings != null)
             {
-                gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
+                //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
+                gameSettings.StoredData.Score += Random.Range(6000, 10000);
                 gameSettings.UpdateSavedData();
             }
             _shopAssistant.InvalidateButtons();
-            _shopAssistant.UpdateScore();
+            _shopAssistant.UpdateScoreText();
         }
 
         public void OptionsOpen()
