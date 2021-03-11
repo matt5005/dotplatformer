@@ -41,6 +41,15 @@ public class TouchControls : MonoBehaviour
         _isMovingRight = false;
     }
 
+    public void Pause()
+    {
+        var assistant = FindObjectOfType<PauseAssistant>();
+        if(assistant != null)
+        {
+            assistant.PauseGame();
+        }
+    }
+
     private void Update()
     {
         var player = FindObjectOfType<Player>();

@@ -38,14 +38,8 @@ namespace Menus
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
 
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession != null)
-            {
-                gameSession.ShowHUD();
-                gameSession.GamePlayedIncrement();
-            }
-
             var gameSettings = FindObjectOfType<GameSettings>();
+            var gameSession = FindObjectOfType<GameSession>();
             if (gameSettings != null && gameSession != null)
             {
                 gameSettings.StoredData.Score += gameSession.GetScore();
