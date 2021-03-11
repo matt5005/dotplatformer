@@ -51,12 +51,4 @@ public class PauseAssistant : MonoBehaviour
     {
         PauseGame();
     }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            PauseGame();
-        }
-    }
 }
