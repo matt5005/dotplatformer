@@ -88,6 +88,11 @@ public class ShopAssistant : MonoBehaviour
 
     public void InvalidateButtons()
     {
+        if (_gameSettings?.StoredData == null)
+        {
+            _gameSettings.LoadUserData();
+        }
+
         var isEnoughMoneyForEnemySkin = _gameSettings.StoredData.Score >= EnemySkinCost;
         buttonEnemySkinOne.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinOneBought ?? false) || !isEnoughMoneyForEnemySkin);
         buttonEnemySkinTwo.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinTwoBought ?? false) || !isEnoughMoneyForEnemySkin);

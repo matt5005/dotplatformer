@@ -30,7 +30,7 @@ namespace Common
         public void LoadUserData()
         {
             var data = LoadSavedData();
-            StoredData = data;
+            StoredData = data ?? new SavedData();
         }
 
         public SavedData GetStoredData()
