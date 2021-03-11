@@ -74,7 +74,8 @@ public class AnimatedSceneLoader : MonoBehaviour
         HideAnimatedScene(animator);
 
         yield return new WaitForSeconds(TransitionTime);
-        SceneManager.LoadScene(sceneIndex);
+        var asyncOperation = SceneManager.LoadSceneAsync(sceneIndex, LoadSceneMode.Single);
+        asyncOperation.allowSceneActivation = true;
 
         System.Array.Find(FindObjectsOfType<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(true);
     }

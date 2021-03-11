@@ -19,13 +19,11 @@ namespace Menus
             session.ClearScore();
             session.GainLife(3);
             Destroy(session);
-            StartCoroutine(LoadFirstSceneAtEndOfFrame());
+            LoadFirstSceneAtEndOfFrame();
         }
 
-        private IEnumerator LoadFirstSceneAtEndOfFrame()
+        private void LoadFirstSceneAtEndOfFrame()
         {
-            yield return new WaitForEndOfFrame();
-
             var scenePersists = FindObjectsOfType<ScenePersist>();
             if (scenePersists != null)
             {
