@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
 using Common;
-using Externals.Input;
 using UnityEngine;
 
 namespace Entities.Player

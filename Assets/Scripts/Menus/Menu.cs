@@ -117,5 +117,10 @@ namespace Menus
             _shopAssistant.PanelShop.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
         }
+
+        public void Quit()
+        {
+            Application.Quit();
+        }
     }
 }

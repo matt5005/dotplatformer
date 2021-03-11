@@ -1,5 +1,6 @@
 ﻿using Common;
 using Menus;
+using System;
 using UnityEngine;
 
 public class PauseAssistant : MonoBehaviour
@@ -15,6 +16,8 @@ public class PauseAssistant : MonoBehaviour
 
     [SerializeField]
     private Menu menu;
+
+    private InputMaster _controls;
 
     public void PauseGame()
     {
@@ -38,5 +41,22 @@ public class PauseAssistant : MonoBehaviour
     {
         _gameSession = FindObjectOfType<GameSession>();
         GameSpeed = _gameSession.gameSpeed;
+
+        Input.backButtonLeavesApp = true;
+        _controls = new InputMaster();
+        _controls.Player.Quit.performed += BackButtonPressed;
+    }
+
+    private void BackButtonPressed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        PauseGame();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            PauseGame();
+        }
     }
 }
