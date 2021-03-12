@@ -17,8 +17,6 @@ public class PauseAssistant : MonoBehaviour
     [SerializeField]
     private Menu menu;
 
-    private InputMaster _controls;
-
     public void PauseGame()
     {
         _gameSession.gameSpeed = PauseGameSpeedValue;
@@ -43,12 +41,5 @@ public class PauseAssistant : MonoBehaviour
         GameSpeed = _gameSession.gameSpeed;
 
         Input.backButtonLeavesApp = true;
-        _controls = new InputMaster();
-        _controls.Player.Quit.performed += BackButtonPressed;
-    }
-
-    private void BackButtonPressed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
-    {
-        PauseGame();
     }
 }

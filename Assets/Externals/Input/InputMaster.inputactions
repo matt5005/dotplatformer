@@ -22,9 +22,9 @@
                     "interactions": "Press"
                 },
                 {
-                    "name": "Quit",
+                    "name": "Attack",
                     "type": "Button",
-                    "id": "6a116f40-f34e-4253-a80e-bc39c7e4ccce",
+                    "id": "63e586f4-753b-4e79-b485-27b3d39e1a8e",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "Press"
@@ -52,17 +52,6 @@
                     "action": "Move",
                     "isComposite": true,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "up",
-                    "id": "663194a0-00ad-48ec-b807-f6fa9496b46e",
-                    "path": "<Keyboard>/w",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Player",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 },
                 {
                     "name": "left",
@@ -98,17 +87,6 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "49d22359-e75b-4596-8a34-5d3d0d151f46",
-                    "path": "<Keyboard>/upArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Player",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
                     "name": "left",
                     "id": "09dbbde8-1cd3-477f-9dd7-906bc0a9f590",
                     "path": "<Keyboard>/leftArrow",
@@ -132,12 +110,12 @@
                 },
                 {
                     "name": "",
-                    "id": "b2536a93-ee64-4f3a-94e0-85353cf638e5",
-                    "path": "*/{Back}",
+                    "id": "4f4f3339-187a-475e-8dd0-120d737feb31",
+                    "path": "<Keyboard>/ctrl",
                     "interactions": "",
                     "processors": "",
                     "groups": "Player",
-                    "action": "Quit",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

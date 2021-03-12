@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Entities.Player
 {
@@ -11,6 +12,7 @@ namespace Entities.Player
         private const int HazardsDamageSustained = 200;
         private const float DeathDelay = 0.75f;
         private const float DeathKickUp = 12f;
+        private const float BoltOffset = 0.4f;
 
         [Header("Input controls")]
         private InputMaster _controls;
@@ -18,6 +20,14 @@ namespace Entities.Player
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
         private Vector2 _movementDirection = Vector2.zero;
+
+        private Button _attackButton;
+
+        [SerializeField]
+        private AttackBolt bolt;
+
+        [SerializeField]
+        private float BoltPropelPower = 2f;
 
         private static readonly int Hurt = Animator.StringToHash("Hurt");
 
@@ -43,6 +53,20 @@ namespace Entities.Player
             var speedHorizontalFraction = velocity.x * Time.deltaTime;
             velocity += new Vector2(-speedHorizontalFraction, jumpPower);
             Rigidbody.velocity = velocity;
+        }
+
+        public void Attack()
+        {
+            if(_movementDirection.magnitude <= 0.01f)
+            {
+                return;
+            }
+
+            var attackReady = Instantiate(bolt,
+                transform.position,
+                Quaternion.identity);
+
+            attackReady.Propel(new Vector2(BoltPropelPower * Mathf.Sign(transform.localScale.x), 0f));
         }
 
         public void ClearMovementData()
@@ -77,6 +101,7 @@ namespace Entities.Player
             {
                 _movementDirection = Vector2.zero;
             };
+            _controls.Player.Attack.performed += _ => Attack();
 
             IsAlive = true;
             _movementDirection = Vector2.zero;
@@ -101,6 +126,9 @@ namespace Entities.Player
             _playerFeetCollider = GetComponent<BoxCollider2D>();
 
             StartCoroutine(InitiationCoroutine());
+
+            var buttons = FindObjectsOfType<Button>();
+            _attackButton = buttons?.FirstOrDefault(x => x.tag == "Attack");
         }
 
         private void Update()
@@ -111,6 +139,9 @@ namespace Entities.Player
             }
 
             Move(_movementDirection);
+
+            _attackButton.interactable = _movementDirection.magnitude > 0.01f;
+
             Flip();
             UpdateState();
             CollisionWithEnemyHandler();

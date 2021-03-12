@@ -230,12 +230,13 @@ GameObject:
   - component: {fileID: 4157955826993288846}
   - component: {fileID: 4157955826993288845}
   - component: {fileID: 2088452432}
+  - component: {fileID: 6746816696200546379}
   - component: {fileID: 1986750743153225635}
   - component: {fileID: 6937368903631806272}
   - component: {fileID: 475538463}
   m_Layer: 10
   m_Name: EnemyWalker
-  m_TagString: Untagged
+  m_TagString: Undefined
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -387,6 +388,22 @@ CircleCollider2D:
   m_Offset: {x: 0.4, y: -0.55}
   serializedVersion: 2
   m_Radius: 0.1
+--- !u!58 &6746816696200546379
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4157955826993288851}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.18}
+  serializedVersion: 2
+  m_Radius: 0.27968162
 --- !u!114 &1986750743153225635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,9 +416,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62311b1e8efa5844988c73d2ed2b17af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 2
-  JumpPower: 10
-  Durability: 100
+  speed: 2
+  jumpPower: 10
+  durability: 100
+  groundScannerCollider: {fileID: 2088452432}
 --- !u!95 &6937368903631806272
 Animator:
   serializedVersion: 3

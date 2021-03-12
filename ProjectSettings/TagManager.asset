@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 2
   tags:
   - HUD
+  - Enemy
+  - Attack
   layers:
   - Default
   - TransparentFX
@@ -19,7 +21,7 @@ TagManager:
   - Enemy
   - Hazards
   - LampLight
-  - 
+  - Attacks
   - 
   - 
   - 
@@ -68,4 +70,7 @@ TagManager:
     locked: 0
   - name: Enemy
     uniqueID: 3239316433
+    locked: 0
+  - name: Attack
+    uniqueID: 182280679
     locked: 0

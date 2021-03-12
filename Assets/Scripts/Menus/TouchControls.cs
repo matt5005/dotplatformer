@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Entities.Player;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TouchControls : MonoBehaviour
 {
@@ -19,6 +20,17 @@ public class TouchControls : MonoBehaviour
         }
 
         player.Jump();
+    }
+
+    public void Attack()
+    {
+        var player = FindObjectOfType<Player>();
+        if (player == null)
+        {
+            return;
+        }
+
+        player.Attack();
     }
 
     public void MoveLeftDown()

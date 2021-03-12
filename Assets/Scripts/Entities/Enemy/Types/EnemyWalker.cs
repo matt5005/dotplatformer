@@ -7,13 +7,14 @@ namespace Entities.Enemy.Types
     {
         private const float OffsetOnChangeDirection = 0.1f;
 
-        private CircleCollider2D _groundScannerCollider;
+        [SerializeField]
+        private CircleCollider2D groundScannerCollider;
+
         private BoxCollider2D _feetCollider;
 
         private void Start()
         {
             Initialize();
-            _groundScannerCollider = GetComponent<CircleCollider2D>();
             _feetCollider = GetComponent<BoxCollider2D>();
         }
 
@@ -50,7 +51,7 @@ namespace Entities.Enemy.Types
                 return;
             }
 
-            var isGroundInFront = _groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var isGroundInFront = groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (isGroundInFront)
             {
                 return;

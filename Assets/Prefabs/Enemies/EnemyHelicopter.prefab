@@ -234,7 +234,7 @@ GameObject:
   - component: {fileID: 2261282628181860057}
   m_Layer: 10
   m_Name: EnemyHelicopter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -407,12 +407,12 @@ MonoBehaviour:
   speed: 1.5
   jumpPower: 1
   durability: 100
+  DistanceToFlyHorizontally: 1
+  DistanceToFlyVertically: 0.5
   fumesParticleSystem: {fileID: 1985655384566585}
-  distanceToFlyHorizontally: 2
-  distanceToFlyVertically: 0.5
-  tiltAngleOnMove: 5
   moveHorizontally: 1
   moveVertically: 1
+  tiltAngleOnMove: 5
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0
