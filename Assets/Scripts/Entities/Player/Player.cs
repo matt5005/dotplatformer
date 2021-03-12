@@ -162,7 +162,11 @@ namespace Entities.Player
             UpdateState();
             CollisionWithEnemyHandler();
             SlowDownJump();
-            _wasPreviouslyMovingRight = _movementDirection.x > 0;
+
+            if (Mathf.Abs(_movementDirection.x) > 0.01f)
+            {
+                _wasPreviouslyMovingRight = _movementDirection.x > 0;
+            }
         }
 
         private void SlowDownJump()
