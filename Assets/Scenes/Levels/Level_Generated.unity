@@ -98,7 +98,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_UseShadowmask: 1
+  m_UseShadowmask: 0
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -810,6 +810,18 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &438992597 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7196071518069602225, guid: 5594e9035624c5e42bfdc744e6ce7d54,
+    type: 3}
+  m_PrefabInstance: {fileID: 1280903131}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &685256829
 GameObject:
   m_ObjectHideFlags: 0
@@ -1557,6 +1569,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1999706253, guid: 5594e9035624c5e42bfdc744e6ce7d54, type: 3}
+      propertyPath: goLeftButton
+      value: 
+      objectReference: {fileID: 438992597}
+    - target: {fileID: 1999706253, guid: 5594e9035624c5e42bfdc744e6ce7d54, type: 3}
+      propertyPath: goRightButton
+      value: 
+      objectReference: {fileID: 2078844705}
     - target: {fileID: 7196071517359900338, guid: 5594e9035624c5e42bfdc744e6ce7d54,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2362,6 +2382,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6b1b6858d1fbb1d4f8cc097f28a3b609, type: 3}
+--- !u!114 &2078844705 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7196071517685340332, guid: 5594e9035624c5e42bfdc744e6ce7d54,
+    type: 3}
+  m_PrefabInstance: {fileID: 1280903131}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2083921354
 PrefabInstance:
   m_ObjectHideFlags: 0

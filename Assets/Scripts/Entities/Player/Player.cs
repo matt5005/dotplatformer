@@ -1,6 +1,6 @@
-﻿using System.Collections;
+﻿using Common;
+using System.Collections;
 using System.Linq;
-using Common;
 using UnityEngine;
 
 namespace Entities.Player
@@ -43,6 +43,11 @@ namespace Entities.Player
             var speedHorizontalFraction = velocity.x * Time.deltaTime;
             velocity += new Vector2(-speedHorizontalFraction, jumpPower);
             Rigidbody.velocity = velocity;
+        }
+
+        public void ClearMovementData()
+        {
+            _movementDirection = Vector2.zero;
         }
 
         protected override void Die()
@@ -109,7 +114,11 @@ namespace Entities.Player
             Flip();
             UpdateState();
             CollisionWithEnemyHandler();
+            SlowDownJump();
+        }
 
+        private void SlowDownJump()
+        {
             var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (!isTouchingGround)
             {
@@ -117,7 +126,7 @@ namespace Entities.Player
                 Rigidbody.velocity = velocity;
             }
         }
-        
+
         private IEnumerator InitiationCoroutine()
         {
             yield return new WaitForEndOfFrame();
