@@ -40,7 +40,7 @@ namespace Entities.Player
             }
 
             var velocity = Rigidbody.velocity;
-            var speedHorizontalFraction = velocity.x * 0.33f;
+            var speedHorizontalFraction = velocity.x * Time.deltaTime;
             velocity += new Vector2(-speedHorizontalFraction, jumpPower);
             Rigidbody.velocity = velocity;
         }
@@ -74,6 +74,7 @@ namespace Entities.Player
             };
 
             IsAlive = true;
+            _movementDirection = Vector2.zero;
         }
 
         private void OnEnable()
@@ -108,6 +109,13 @@ namespace Entities.Player
             Flip();
             UpdateState();
             CollisionWithEnemyHandler();
+
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            if (!isTouchingGround)
+            {
+                var velocity = new Vector2(Rigidbody.velocity.x * 0.98f, Rigidbody.velocity.y);
+                Rigidbody.velocity = velocity;
+            }
         }
         
         private IEnumerator InitiationCoroutine()
