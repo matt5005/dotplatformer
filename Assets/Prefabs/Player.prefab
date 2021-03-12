@@ -332,7 +332,8 @@ MonoBehaviour:
   jumpPower: 15
   durability: 100
   bolt: {fileID: 4237521495951672089, guid: 9f9e1e993ce17da44a437187f47c41c2, type: 3}
-  BoltPropelPower: 10
+  boltPropelPower: 10
+  attackCost: 150
 --- !u!114 &1338403251
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -92,6 +92,13 @@ namespace Common
             textScore.text = _playerScore.ToString();
         }
 
+        public void SpendScore(int score)
+        {
+            _playerScore -= score;
+            Debug.Log($"Score spent ({score}), total score: {_playerScore}");
+            textScore.text = _playerScore.ToString();
+        }
+
         public void ClearScore()
         {
             _playerScore = 0;

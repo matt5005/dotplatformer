@@ -62,6 +62,12 @@ namespace Entities.Enemy.Types
 
         private void Update()
         {
+            if (IsStunned())
+            {
+                Rigidbody.velocity = Vector2.zero;
+                return;
+            }
+
             if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
             {
                 var position = transform.position;

@@ -20,6 +20,7 @@ namespace Entities.Player
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
         private Vector2 _movementDirection = Vector2.zero;
+        private bool _wasPreviouslyMovingRight;
 
         private Button _attackButton;
 
@@ -27,7 +28,13 @@ namespace Entities.Player
         private AttackBolt bolt;
 
         [SerializeField]
-        private float BoltPropelPower = 2f;
+        private float boltPropelPower = 10f;
+
+        [SerializeField]
+        private int attackCost = 150;
+
+        [SerializeField]
+        private bool restrictAttackWhenStanding = false;
 
         private static readonly int Hurt = Animator.StringToHash("Hurt");
 
@@ -57,7 +64,10 @@ namespace Entities.Player
 
         public void Attack()
         {
-            if(_movementDirection.magnitude <= 0.01f)
+            var gameSession = FindObjectOfType<GameSession>();
+            var enoughMoney = gameSession.GetScore();
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            if (enoughMoney < attackCost || (restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= 0.01f))
             {
                 return;
             }
@@ -66,7 +76,9 @@ namespace Entities.Player
                 transform.position,
                 Quaternion.identity);
 
-            attackReady.Propel(new Vector2(BoltPropelPower * Mathf.Sign(transform.localScale.x), 0f));
+            attackReady.Propel(new Vector2(boltPropelPower * (_wasPreviouslyMovingRight ? 1 : -1), 0f));
+
+            gameSession.SpendScore(attackCost);
         }
 
         public void ClearMovementData()
@@ -140,12 +152,17 @@ namespace Entities.Player
 
             Move(_movementDirection);
 
-            _attackButton.interactable = _movementDirection.magnitude > 0.01f;
+            if (restrictAttackWhenStanding)
+            {
+                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+                _attackButton.interactable = !isTouchingGround || _movementDirection.magnitude > 0.01f;
+            }
 
             Flip();
             UpdateState();
             CollisionWithEnemyHandler();
             SlowDownJump();
+            _wasPreviouslyMovingRight = _movementDirection.x > 0;
         }
 
         private void SlowDownJump()

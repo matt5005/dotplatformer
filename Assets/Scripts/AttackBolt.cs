@@ -1,11 +1,17 @@
 ﻿using Common;
+using Entities.Enemy;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class AttackBolt : MonoBehaviour
 {
     [SerializeField]
     public float LifetimeInSeconds = 2f;
+
+    [SerializeField]
+    private float SplashDamageRange = 1f;
 
     [SerializeField]
     private CircleCollider2D circleCollider;
@@ -38,6 +44,15 @@ public class AttackBolt : MonoBehaviour
         Destroy(gameObject);
         var explosion = Instantiate(explosionParticleSystem, transform.position, Quaternion.identity);
         Destroy(explosion, 1f);
+
+        var enemies = GetEnemiesInRange();
+        if (enemies?.Any() ?? false)
+        {
+            foreach (var enemy in enemies)
+            {
+                enemy.Stun();
+            }
+        }
     }
 
     private void Update()
@@ -49,5 +64,12 @@ public class AttackBolt : MonoBehaviour
 
         var trail = Instantiate(boltTrailParticleSystem, transform.position, Quaternion.identity);
         Destroy(trail, 1f);
+    }
+
+    private List<Enemy> GetEnemiesInRange()
+    {
+        return FindObjectsOfType<Enemy>()
+            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SplashDamageRange)
+            .ToList();
     }
 }
