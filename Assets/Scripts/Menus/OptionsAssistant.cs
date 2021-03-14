@@ -27,7 +27,25 @@ public class OptionsAssistant : MonoBehaviour
     {
         _gameSettings = FindObjectOfType<GameSettings>();
         InvalidateSkinToggles();
-        UpdateStoredPlayerSkinPreferences();
+        UpdateSelectionFromUserPrefs();
+    }
+
+    private void UpdateSelectionFromUserPrefs()
+    {
+        var enemyWalkerSkin = PlayerPrefs.GetInt(EnemyWalkerSkinKey);
+        enemySkinWalkerOneToggle.isOn = enemyWalkerSkin == 1;
+        enemySkinWalkerTwoToggle.isOn = enemyWalkerSkin == 2;
+        enemySkinWalkerZeroToggle.isOn = !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn;
+
+        var enemyFlySkin = PlayerPrefs.GetInt(EnemyFlySkinKey);
+        enemySkinFlyOneToggle.isOn = enemyFlySkin == 1;
+        enemySkinFlyZeroToggle.isOn = !enemySkinFlyOneToggle.isOn;
+
+        var playerSkin = PlayerPrefs.GetInt(PlayerSkinKey);
+        playerSkinOneToggle.isOn = playerSkin == 1;
+        playerSkinTwoToggle.isOn = playerSkin == 2;
+        playerSkinThreeToggle.isOn = playerSkin == 3;
+        playerSkinZeroToggle.isOn = !playerSkinOneToggle.isOn && !playerSkinTwoToggle.isOn && !playerSkinThreeToggle.isOn;
     }
 
     public void InvalidateSkinToggles()
