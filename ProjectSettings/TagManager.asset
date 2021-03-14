@@ -7,7 +7,9 @@ TagManager:
   - HUD
   - Enemy
   - Attack
-  - Undefined
+  - Score
+  - Lives
+  - Pause
   layers:
   - Default
   - TransparentFX

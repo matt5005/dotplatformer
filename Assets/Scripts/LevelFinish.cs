@@ -10,6 +10,10 @@ public class LevelFinish : MonoBehaviour
         var player = FindObjectOfType<Player>();
         if (player?.IsAlive ?? true)
         {
+            if (player != null)
+            {
+                player.CanMove = false;
+            }
             LoadNextLevel();
         }
     }

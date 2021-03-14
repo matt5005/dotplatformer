@@ -1,16 +1,70 @@
 ﻿using Common;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Menus
 {
     public class Menu : MonoBehaviour
     {
+        private Button _retryButton;
         private ShopAssistant _shopAssistant;
 
-        private void Start()
+        public void MainMenu()
         {
-            _shopAssistant = FindObjectOfType<ShopAssistant>();
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
+            var gameSession = FindObjectOfType<GameSession>();
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null && gameSession != null)
+            {
+                gameSettings.StoredData.Score += gameSession.GetScore();
+                gameSettings.StoreUserData();
+            }
+        }
+
+        public void OptionsClose()
+        {
+            _shopAssistant.PanelOptions.SetActive(false);
+            _shopAssistant.PanelMain.SetActive(true);
+        }
+
+        public void OptionsOpen()
+        {
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelOptions.SetActive(true);
+        }
+
+        public void Quit()
+        {
+            Application.Quit();
+        }
+
+        public void ShopClose()
+        {
+            _shopAssistant.PanelShop.SetActive(false);
+            _shopAssistant.PanelMain.SetActive(true);
+        }
+
+        public void ShopOpen()
+        {
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelShop.SetActive(true);
+        }
+
+        public void ShowAdvertismentAndRestartLevel()
+        {
+            //TODO: play advertisment before loading current level
+            var gameSettings = FindObjectOfType<GameSettings>();
+            var index = gameSettings.restartToSceneIndex;
+
+            var gameSession = FindObjectOfType<GameSession>();
+            if (gameSession != null)
+            {
+                gameSession.GainLife(1);
+            }
+
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
         }
 
         public void StartFirstLevel()
@@ -20,6 +74,22 @@ namespace Menus
             session.GainLife(3);
             Destroy(session);
             LoadFirstSceneAtEndOfFrame();
+        }
+
+        public void WatchAdToGetMoney()
+        {
+            _retryButton.interactable = false;
+
+            //TODO: play advertisment to get money
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null)
+            {
+                //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
+                gameSettings.StoredData.Score += Random.Range(6000, 10000);
+                gameSettings.StoreUserData();
+            }
+            _shopAssistant.InvalidateButtons();
+            _shopAssistant.UpdateScoreText();
         }
 
         private void LoadFirstSceneAtEndOfFrame()
@@ -47,80 +117,17 @@ namespace Menus
             }
         }
 
-        public void MainMenu()
+        private IEnumerator ReanableWatchingAdvertismentButtonAfterThreeSeconds()
         {
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession != null)
-            {
-                gameSession.HideHUD();
-            }
+            yield return new WaitForSeconds(3);
 
-            var gameSettings = FindObjectOfType<GameSettings>();
-            if (gameSettings != null && gameSession != null)
-            {
-                gameSettings.StoredData.Score += gameSession.GetScore();
-                gameSettings.StoreUserData();
-            }
+            _retryButton.interactable = true;
         }
 
-        public void ShowAdvertismentAndRestartLevel()
+        private void Start()
         {
-            //TODO: play advertisment before loading current level
-            var gameSettings = FindObjectOfType<GameSettings>();
-            var index = gameSettings.restartToSceneIndex;
-
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession != null)
-            {
-                gameSession.GainLife(1);
-                gameSession.ShowHUD();
-            }
-
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
-        }
-
-        public void WatchAdToGetMoney()
-        {
-            //TODO: play advertisment to get money
-            var gameSettings = FindObjectOfType<GameSettings>();
-            if (gameSettings != null)
-            {
-                //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
-                gameSettings.StoredData.Score += Random.Range(6000, 10000);
-                gameSettings.StoreUserData();
-            }
-            _shopAssistant.InvalidateButtons();
-            _shopAssistant.UpdateScoreText();
-        }
-
-        public void OptionsOpen()
-        {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelOptions.SetActive(true);
-        }
-
-        public void OptionsClose()
-        {
-            _shopAssistant.PanelOptions.SetActive(false);
-            _shopAssistant.PanelMain.SetActive(true);
-        }
-
-        public void ShopOpen()
-        {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelShop.SetActive(true);
-        }
-
-        public void ShopClose()
-        {
-            _shopAssistant.PanelShop.SetActive(false);
-            _shopAssistant.PanelMain.SetActive(true);
-        }
-
-        public void Quit()
-        {
-            Application.Quit();
+            _shopAssistant = FindObjectOfType<ShopAssistant>();
+            _retryButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("Pause"));
         }
     }
 }

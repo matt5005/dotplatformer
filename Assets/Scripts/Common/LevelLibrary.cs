@@ -428,7 +428,6 @@ public class LevelLibrary : MonoBehaviour
         var gameSession = FindObjectOfType<GameSession>();
         if (gameSession != null)
         {
-            gameSession.ShowHUD();
             gameSession.GamePlayedIncrement();
         }
     }
