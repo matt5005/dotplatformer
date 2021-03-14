@@ -1,4 +1,5 @@
 ﻿using Common;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -12,7 +13,9 @@ public class HeadUpDisplay : MonoBehaviour
 
     private void Start()
     {
-        var session = FindObjectOfType<GameSession>();
+        var gameSessions = FindObjectsOfType<GameSession>();
+        var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
+
         TextLives.text = session.GetLifes().ToString();
         TextScore.text = session.GetScore().ToString();
     }

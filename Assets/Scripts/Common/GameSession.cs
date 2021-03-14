@@ -41,7 +41,7 @@ namespace Common
 
         public bool IsChunksAndTilesDataSaved => (_entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null);
 
-        private DateTime SessionCreatedTime { get; } = DateTime.Now;
+        public DateTime SessionCreatedTime { get; } = DateTime.Now;
 
         private TextMeshProUGUI TextLives
         {

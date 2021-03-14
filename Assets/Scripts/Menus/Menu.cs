@@ -54,6 +54,8 @@ namespace Menus
 
         public void ShowAdvertismentAndRestartLevel()
         {
+            StartCoroutine(DisableWatchingAdvertismentButtonForThreeSeconds());
+
             //TODO: play advertisment before loading current level
             var gameSettings = FindObjectOfType<GameSettings>();
             var index = gameSettings.restartToSceneIndex;
@@ -78,8 +80,6 @@ namespace Menus
 
         public void WatchAdToGetMoney()
         {
-            _retryButton.interactable = false;
-
             //TODO: play advertisment to get money
             var gameSettings = FindObjectOfType<GameSettings>();
             if (gameSettings != null)
@@ -90,6 +90,14 @@ namespace Menus
             }
             _shopAssistant.InvalidateButtons();
             _shopAssistant.UpdateScoreText();
+        }
+
+        private IEnumerator DisableWatchingAdvertismentButtonForThreeSeconds()
+        {
+            _retryButton.interactable = false;
+            yield return new WaitForSeconds(3);
+
+            _retryButton.interactable = true;
         }
 
         private void LoadFirstSceneAtEndOfFrame()
@@ -115,13 +123,6 @@ namespace Menus
                 gameSettings.StoredData.Score += gameSession.GetScore();
                 gameSettings.StoreUserData();
             }
-        }
-
-        private IEnumerator ReanableWatchingAdvertismentButtonAfterThreeSeconds()
-        {
-            yield return new WaitForSeconds(3);
-
-            _retryButton.interactable = true;
         }
 
         private void Start()
