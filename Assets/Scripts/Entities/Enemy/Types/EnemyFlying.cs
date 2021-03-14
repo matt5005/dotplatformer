@@ -58,6 +58,9 @@ namespace Entities.Enemy.Types
         {
             Initialize();
             _initialPosition = transform.position;
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyFlySkinKey);
+            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
         }
 
         private void Update()

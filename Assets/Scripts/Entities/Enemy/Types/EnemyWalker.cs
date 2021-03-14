@@ -16,6 +16,9 @@ namespace Entities.Enemy.Types
         {
             Initialize();
             _feetCollider = GetComponent<BoxCollider2D>();
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyWalkerSkinKey);
+            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
         }
 
         private void Update()

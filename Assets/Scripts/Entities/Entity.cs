@@ -5,6 +5,10 @@ namespace Entities
 {
     public abstract class Entity : MonoBehaviour
     {
+        [Header("Skins")]
+        [SerializeField]
+        protected RuntimeAnimatorController[] animatorControllers;
+
         [FormerlySerializedAs("Speed")]
         [Header("Basic attributes")]
         [SerializeField]
