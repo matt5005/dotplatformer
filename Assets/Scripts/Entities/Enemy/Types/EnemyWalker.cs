@@ -20,13 +20,12 @@ namespace Entities.Enemy.Types
 
         private void Update()
         {
-            if (IsStunned())
+            if (!IsStunned())
             {
-                return;
+                Move();
+                AdjustDirection();
             }
 
-            Move();
-            AdjustDirection();
             UpdateAnimationStatus();
         }
 

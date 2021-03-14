@@ -62,33 +62,32 @@ namespace Entities.Enemy.Types
 
         private void Update()
         {
-            if (IsStunned())
+            if (!IsStunned())
             {
-                Rigidbody.velocity = Vector2.zero;
-                return;
+                if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
+                {
+                    var position = transform.position;
+                    var distance = Mathf.Abs((_initialPosition - position).x) - DistanceToFlyHorizontally;
+                    position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
+                    transform.position = position;
+                    _horizontalMovementSign = -_horizontalMovementSign;
+                }
+
+                if (Mathf.Abs((_initialPosition - transform.position).y) > DistanceToFlyVertically)
+                {
+                    var position = transform.position;
+                    var distance = Mathf.Abs((_initialPosition - position).y) - DistanceToFlyVertically;
+                    position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
+                    transform.position = position;
+                    _verticalMovementSign = -_verticalMovementSign;
+                }
+
+                Move(moveHorizontally ? _horizontalMovementSign : 0, moveVertically ? _verticalMovementSign : 0);
+
+                CleanupAfterDeath();
             }
 
-            if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
-            {
-                var position = transform.position;
-                var distance = Mathf.Abs((_initialPosition - position).x) - DistanceToFlyHorizontally;
-                position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
-                transform.position = position;
-                _horizontalMovementSign = -_horizontalMovementSign;
-            }
-
-            if (Mathf.Abs((_initialPosition - transform.position).y) > DistanceToFlyVertically)
-            {
-                var position = transform.position;
-                var distance = Mathf.Abs((_initialPosition - position).y) - DistanceToFlyVertically;
-                position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
-                transform.position = position;
-                _verticalMovementSign = -_verticalMovementSign;
-            }
-
-            Move(moveHorizontally ? _horizontalMovementSign : 0, moveVertically ? _verticalMovementSign : 0);
-
-            CleanupAfterDeath();
+            UpdateAnimationStatus();
         }
     }
 }

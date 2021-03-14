@@ -12,6 +12,7 @@ namespace Entities.Enemy
         private static readonly int DieAction = Animator.StringToHash("Die");
         private static readonly int RunAction = Animator.StringToHash("Run");
         private static readonly int IdleAction = Animator.StringToHash("Idle");
+        private static readonly int StunnedAction = Animator.StringToHash("Stunned");
 
         protected float timeStunned = 0f;
         private bool _isStunned = false;
@@ -23,7 +24,7 @@ namespace Entities.Enemy
             {
                 _isStunned = value;
                 gameObject.layer = LayerMask.NameToLayer(value ? NameConstants.Layers.StunnedEnemy : NameConstants.Layers.Enemy);
-             }
+            }
         }
 
         public void SetSpeed(float speedValue)
@@ -40,6 +41,7 @@ namespace Entities.Enemy
         {
             IsStunnedState = true;
             timeStunned = 0f;
+            Rigidbody.velocity = Vector2.zero;
         }
 
         protected override void Die()
@@ -68,6 +70,12 @@ namespace Entities.Enemy
             {
                 Die();
                 Animator.SetTrigger(DieAction);
+                return;
+            }
+
+            if (IsStunnedState)
+            {
+                Animator.SetTrigger(StunnedAction);
                 return;
             }
 
