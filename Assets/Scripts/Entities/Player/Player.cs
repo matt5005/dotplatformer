@@ -41,6 +41,11 @@ namespace Entities.Player
 
         public void Move(Vector2 direction)
         {
+            if (!IsAlive)
+            {
+                return;
+            }
+
             if (direction == Vector2.zero)
             {
                 return;
