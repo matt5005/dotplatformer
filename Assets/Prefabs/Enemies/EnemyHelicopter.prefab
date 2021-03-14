@@ -413,6 +413,9 @@ MonoBehaviour:
   moveHorizontally: 1
   moveVertically: 1
   tiltAngleOnMove: 5
+  animatorControllers:
+  - {fileID: 22100000, guid: 4e7940f3817d57c43b6dbc3ba3b9fa51, type: 2}
+  - {fileID: 22100000, guid: fd52fd3bb5658a34ea82a48e7499da12, type: 2}
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0

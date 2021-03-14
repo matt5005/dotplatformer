@@ -419,6 +419,10 @@ MonoBehaviour:
   speed: 2
   jumpPower: 10
   durability: 100
+  animatorControllers:
+  - {fileID: 9100000, guid: a481c82c7db44b342b256e033807a0f6, type: 2}
+  - {fileID: 22100000, guid: 69e8722fe396c2c428d0867df0c0c7b5, type: 2}
+  - {fileID: 22100000, guid: 0d84a4e49cf00f74d8e20bcbf43b0429, type: 2}
   groundScannerCollider: {fileID: 2088452432}
 --- !u!95 &6937368903631806272
 Animator:

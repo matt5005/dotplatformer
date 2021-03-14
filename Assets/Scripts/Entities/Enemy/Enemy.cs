@@ -5,6 +5,9 @@ namespace Entities.Enemy
 {
     public abstract class Enemy : Entity
     {
+        [SerializeField]
+        protected RuntimeAnimatorController[] animatorControllers;
+
         protected const float StunTimeInSeconds = 2f;
 
         protected CapsuleCollider2D BodyCollider;
