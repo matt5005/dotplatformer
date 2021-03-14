@@ -57,7 +57,7 @@ namespace Entities.Player
 
         public void Jump()
         {
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground, NameConstants.Layers.StunnedEnemy));
             if (!IsAlive || !isTouchingGround)
             {
                 return;
