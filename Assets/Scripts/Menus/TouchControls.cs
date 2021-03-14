@@ -1,26 +1,12 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using Entities.Player;
+﻿using Entities.Player;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class TouchControls : MonoBehaviour
 {
     private const float MovementSpeed = 1f;
 
-    private bool _isMovingLeft = false;
-    private bool _isMovingRight = false;
-
-    public void Jump()
-    {
-        var player = FindObjectOfType<Player>();
-        if (player == null)
-        {
-            return;
-        }
-
-        player.Jump();
-    }
+    private bool _isMovingLeft;
+    private bool _isMovingRight;
 
     public void Attack()
     {
@@ -31,6 +17,17 @@ public class TouchControls : MonoBehaviour
         }
 
         player.Attack();
+    }
+
+    public void Jump()
+    {
+        var player = FindObjectOfType<Player>();
+        if (player == null)
+        {
+            return;
+        }
+
+        player.Jump();
     }
 
     public void MoveLeftDown()
@@ -56,10 +53,15 @@ public class TouchControls : MonoBehaviour
     public void Pause()
     {
         var assistant = FindObjectOfType<PauseAssistant>();
-        if(assistant != null)
+        if (assistant != null)
         {
             assistant.PauseGame();
         }
+    }
+
+    private void Start()
+    {
+        _isMovingLeft = _isMovingRight = false;
     }
 
     private void Update()

@@ -29,9 +29,6 @@ namespace Common
         [SerializeField]
         private GameObject HUD;
 
-        [SerializeField]
-        private GameObject TouchControls;
-
         [FormerlySerializedAs("PlayerLifes")]
         [Header("Player")]
         [Range(1, 6)]
@@ -46,6 +43,24 @@ namespace Common
         public Chunk _exitChunk;
 
         private Tile _backgroundTile;
+        private TouchControls _touchControls;
+
+        private TouchControls TouchControls
+        {
+            get
+            {
+                if (_touchControls == null)
+                {
+                    _touchControls = FindObjectOfType<TouchControls>();
+                }
+                return _touchControls;
+            }
+
+            set
+            {
+                _touchControls = value;
+            }
+        }
 
         private DateTime SessionCreatedTime { get; } = DateTime.Now;
 
@@ -69,13 +84,13 @@ namespace Common
         public void ShowHUD()
         {
             HUD.SetActive(true);
-            TouchControls.SetActive(true);
+            TouchControls.gameObject.SetActive(true);
         }
 
         public void HideHUD()
         {
             HUD.SetActive(false);
-            TouchControls.SetActive(false);
+            TouchControls.gameObject.SetActive(false);
         }
 
         public void GamePlayedIncrement()
@@ -186,6 +201,8 @@ namespace Common
 
             textLives.text = PlayerLifes.ToString();
             textScore.text = _playerScore.ToString();
+
+            TouchControls = FindObjectOfType<TouchControls>();
         }
 
         private void Update()
