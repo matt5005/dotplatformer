@@ -148,6 +148,9 @@ namespace Entities.Player
             _attackButton = buttons?.FirstOrDefault(x => x.tag == "Attack");
 
             _gameSession = FindObjectOfType<GameSession>();
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
+            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
         }
 
         private void Update()

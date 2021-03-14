@@ -328,12 +328,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 214fdde0cfcebd74baff2568bf787152, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animatorControllers:
+  - {fileID: 9100000, guid: 43a627276eae0fa4aa6ea47dca17bc3c, type: 2}
+  - {fileID: 22100000, guid: 96e40a8a9aa76d94ea1d2dd50f19b8a1, type: 2}
+  - {fileID: 22100000, guid: fe371e661bfad66488ac2e44e7be220e, type: 2}
+  - {fileID: 22100000, guid: e8a9e780cda6c054f939b5d7f8a70685, type: 2}
   speed: 4
   jumpPower: 15
   durability: 100
   bolt: {fileID: 4237521495951672089, guid: 9f9e1e993ce17da44a437187f47c41c2, type: 3}
   boltPropelPower: 10
   attackCost: 150
+  restrictAttackWhenStanding: 0
 --- !u!114 &1338403251
 MonoBehaviour:
   m_ObjectHideFlags: 0
