@@ -1,4 +1,7 @@
 ﻿using Common;
+using Entities.Enemy.Types;
+using Entities.Player;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -89,6 +92,15 @@ public class OptionsAssistant : MonoBehaviour
         _isLockOn = false;
 
         UpdateStoredEnemyFlySkinPreferences();
+
+        var enemies = FindObjectsOfType<EnemyFlying>();
+        if (enemies?.Any() ?? false)
+        {
+            foreach (var enemy in enemies)
+            {
+                enemy.UpdateSkin();
+            }
+        }
     }
 
     public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
@@ -110,6 +122,15 @@ public class OptionsAssistant : MonoBehaviour
         _isLockOn = false;
 
         UpdateStoredEnemyWalkerSkinPreferences();
+
+        var enemies = FindObjectsOfType<EnemyWalker>();
+        if (enemies?.Any() ?? false)
+        {
+            foreach (var enemy in enemies)
+            {
+                enemy.UpdateSkin();
+            }
+        }
     }
 
     public void PlayerSkinToggleChenged(Toggle skinToggle)
@@ -131,6 +152,12 @@ public class OptionsAssistant : MonoBehaviour
         _isLockOn = false;
 
         UpdateStoredPlayerSkinPreferences();
+
+        var player = FindObjectOfType<Player>();
+        if (player != null)
+        {
+            player.UpdateSkin();
+        }
     }
 
     private void UpdateStoredEnemyWalkerSkinPreferences()

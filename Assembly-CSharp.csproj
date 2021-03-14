@@ -87,12 +87,11 @@
     <Compile Include="Assets\Scripts\Common\Scenes.cs" />
     <Compile Include="Assets\Scripts\Dissolve.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Enemy.cs" />
-    <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyBurrowed.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyFlying.cs" />
-    <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyHanging.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyWalker.cs" />
     <Compile Include="Assets\Scripts\Entities\Entity.cs" />
     <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
+    <Compile Include="Assets\Scripts\Entities\Player\PlayerIdle.cs" />
     <Compile Include="Assets\Scripts\Lamp.cs" />
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
     <Compile Include="Assets\Scripts\Menus\Menu.cs" />

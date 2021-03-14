@@ -1,4 +1,5 @@
 ﻿using Common;
+using Entities.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,7 +7,11 @@ public class LevelFinish : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D other)
     {
-        LoadNextLevel();
+        var player = FindObjectOfType<Player>();
+        if (player?.IsAlive ?? true)
+        {
+            LoadNextLevel();
+        }
     }
 
     private void Start()

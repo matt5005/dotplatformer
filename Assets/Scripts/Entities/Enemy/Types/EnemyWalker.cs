@@ -7,34 +7,15 @@ namespace Entities.Enemy.Types
     {
         private const float OffsetOnChangeDirection = 0.1f;
 
+        private BoxCollider2D _feetCollider;
+
         [SerializeField]
         private CircleCollider2D groundScannerCollider;
 
-        private BoxCollider2D _feetCollider;
-
-        private void Start()
+        public override void UpdateSkin()
         {
-            Initialize();
-            _feetCollider = GetComponent<BoxCollider2D>();
-
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyWalkerSkinKey);
             Animator.runtimeAnimatorController = animatorControllers[skinIndex];
-        }
-
-        private void Update()
-        {
-            if (!IsStunned())
-            {
-                Move();
-                AdjustDirection();
-            }
-
-            UpdateAnimationStatus();
-        }
-
-        private void Move()
-        {
-            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(transform.localScale.x), Rigidbody.velocity.y);
         }
 
         private void AdjustDirection()
@@ -65,6 +46,31 @@ namespace Entities.Enemy.Types
             }
             Flip();
             Rigidbody.velocity = -Rigidbody.velocity;
+        }
+
+        private void Move()
+        {
+            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(transform.localScale.x), Rigidbody.velocity.y);
+        }
+
+        private void Start()
+        {
+            Initialize();
+            _feetCollider = GetComponent<BoxCollider2D>();
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyWalkerSkinKey);
+            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+        }
+
+        private void Update()
+        {
+            if (!IsStunned())
+            {
+                Move();
+                AdjustDirection();
+            }
+
+            UpdateAnimationStatus();
         }
     }
 }

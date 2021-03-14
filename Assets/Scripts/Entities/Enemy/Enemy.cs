@@ -44,6 +44,8 @@ namespace Entities.Enemy
             Rigidbody.velocity = Vector2.zero;
         }
 
+        public abstract void UpdateSkin();
+
         protected override void Die()
         {
             IsAlive = false;

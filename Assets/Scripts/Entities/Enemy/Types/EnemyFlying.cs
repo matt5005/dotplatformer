@@ -35,6 +35,12 @@ namespace Entities.Enemy.Types
         [SerializeField]
         private int tiltAngleOnMove = 5;
 
+        public override void UpdateSkin()
+        {
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyFlySkinKey);
+            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+        }
+
         private void CleanupAfterDeath()
         {
             if (IsAlive)

@@ -8,11 +8,10 @@ namespace Entities.Player
 {
     public class Player : Entity
     {
-        private const int EnemyDamageSustained = 60;
+        private const int EnemyDamageSustained = 100;
         private const int HazardsDamageSustained = 200;
         private const float DeathDelay = 0.75f;
         private const float DeathKickUp = 12f;
-        private const float BoltOffset = 0.4f;
         private const float MovementMagnitudeThreshold = 0.1f;
 
         [Header("Input controls")]
@@ -85,6 +84,14 @@ namespace Entities.Player
             attackReady.Propel(new Vector2(boltPropelPower * (_wasPreviouslyMovingRight ? 1 : -1), 0f));
 
             _gameSession.SpendScore(attackCost);
+        }
+
+        public void UpdateSkin()
+        {
+            var animator = GetComponent<Animator>();
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
+            animator.runtimeAnimatorController = animatorControllers[skinIndex];
         }
 
         public void ClearMovementData()
