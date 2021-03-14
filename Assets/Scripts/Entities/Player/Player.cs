@@ -42,13 +42,17 @@ namespace Entities.Player
 
         public void Move(Vector2 direction)
         {
-            _movementDirection = direction;
             if (direction == Vector2.zero)
             {
                 return;
             }
 
             Rigidbody.velocity = new Vector2(speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
+
+            if (Mathf.Abs(direction.x) > MovementMagnitudeThreshold)
+            {
+                _wasPreviouslyMovingRight = direction.x > 0;
+            }
         }
 
         public void Jump()
@@ -169,11 +173,6 @@ namespace Entities.Player
             UpdateState();
             CollisionWithEnemyHandler();
             SlowDownJump();
-
-            if (Mathf.Abs(_movementDirection.x) > MovementMagnitudeThreshold)
-            {
-                _wasPreviouslyMovingRight = _movementDirection.x > 0;
-            }
         }
 
         private void SlowDownJump()
