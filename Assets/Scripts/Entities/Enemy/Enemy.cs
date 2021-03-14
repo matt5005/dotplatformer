@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Common;
+using UnityEngine;
 
 namespace Entities.Enemy
 {
@@ -13,7 +14,17 @@ namespace Entities.Enemy
         private static readonly int IdleAction = Animator.StringToHash("Idle");
 
         protected float timeStunned = 0f;
-        protected bool isStunned = false;
+        private bool _isStunned = false;
+
+        public bool IsStunnedState
+        {
+            get => _isStunned;
+            protected set
+            {
+                _isStunned = value;
+                gameObject.layer = LayerMask.NameToLayer(value ? NameConstants.Layers.StunnedEnemy : NameConstants.Layers.Enemy);
+             }
+        }
 
         public void SetSpeed(float speedValue)
         {
@@ -23,6 +34,12 @@ namespace Entities.Enemy
         public void SetJumpPower(float jumpValue)
         {
             jumpPower = jumpValue;
+        }
+
+        public void Stun()
+        {
+            IsStunnedState = true;
+            timeStunned = 0f;
         }
 
         protected override void Die()
@@ -63,20 +80,14 @@ namespace Entities.Enemy
             Animator.SetTrigger(IdleAction);
         }
 
-        public void Stun()
-        {
-            isStunned = true;
-            timeStunned = 0f;
-        }
-
         protected bool IsStunned()
         {
-            if (isStunned)
+            if (IsStunnedState)
             {
                 timeStunned += Time.deltaTime;
                 if (timeStunned >= StunTimeInSeconds)
                 {
-                    isStunned = false;
+                    IsStunnedState = false;
                     timeStunned = 0f;
                 }
                 else

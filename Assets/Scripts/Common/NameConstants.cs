@@ -9,6 +9,7 @@
             public const string Ground = "Ground";
             public const string Hazards = "Hazards";
             public const string Player = "Player";
+            public const string StunnedEnemy = "StunnedEnemy";
         }
     }
 }
