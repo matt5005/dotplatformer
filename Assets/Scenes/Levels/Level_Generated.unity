@@ -1678,26 +1678,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 3049252054188431445, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_TagString
-      value: Pause
-      objectReference: {fileID: 0}
     - target: {fileID: 7875677050113513145, guid: 4ff0a8c1f360c554598e873927acb2af,
         type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1541466097}
-    - target: {fileID: 7875677050113513145, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_RenderMode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7875677050113513145, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: -1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ff0a8c1f360c554598e873927acb2af, type: 3}
 --- !u!1 &1203871971

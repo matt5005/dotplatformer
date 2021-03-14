@@ -94,6 +94,7 @@
     <Compile Include="Assets\Scripts\Entities\Player\PlayerIdle.cs" />
     <Compile Include="Assets\Scripts\Lamp.cs" />
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
+    <Compile Include="Assets\Scripts\Menus\HeadUpDisplay.cs" />
     <Compile Include="Assets\Scripts\Menus\Menu.cs" />
     <Compile Include="Assets\Scripts\Menus\Options.cs" />
     <Compile Include="Assets\Scripts\Menus\OptionsAssistant.cs" />

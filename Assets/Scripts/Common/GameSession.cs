@@ -127,6 +127,11 @@ namespace Common
             return _playerScore;
         }
 
+        public int GetLifes()
+        {
+            return PlayerLifes;
+        }
+
         public IEnumerator ProcessPlayerInjury(float delay)
         {
             yield return new WaitForSecondsRealtime(delay);
