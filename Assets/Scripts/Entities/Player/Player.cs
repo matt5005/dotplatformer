@@ -61,6 +61,11 @@ namespace Entities.Player
 
         public void Jump()
         {
+            if (!IsAlive)
+            {
+                return;
+            }
+
             var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground, NameConstants.Layers.StunnedEnemy));
             if (!IsAlive || !isTouchingGround)
             {
@@ -75,6 +80,11 @@ namespace Entities.Player
 
         public void Attack()
         {
+            if (!IsAlive)
+            {
+                return;
+            }
+
             var enoughMoney = _gameSession.GetScore();
             var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
             if (enoughMoney < attackCost || (restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= MovementMagnitudeThreshold))
