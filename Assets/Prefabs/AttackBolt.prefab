@@ -46,7 +46,7 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 0.2632069, b: 0, a: 1}
+  m_Color: {r: 0, g: 0.65882355, b: 0.54901963, a: 1}
   m_Intensity: 2
   m_LightVolumeOpacity: 0
   m_ApplyToSortingLayers: e761dd0a
@@ -151,7 +151,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: 1226704174640407301, guid: 94e497c62731ff849aa3397043833470,
     type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.95000005, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -227,6 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   LifetimeInSeconds: 1
+  SplashDamageRange: 1
   circleCollider: {fileID: 571761397787300557}
   explosionParticleSystem: {fileID: 5492718679982210668, guid: 4fbc343929e70654ab586207894c9dd8,
     type: 3}
@@ -278,7 +279,7 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 0.7348436, b: 0, a: 1}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 1}
   m_Intensity: 0.15
   m_LightVolumeOpacity: 0
   m_ApplyToSortingLayers: e761dd0ad10b14c1637dd57e511d3f797bbe80989f49822cbbd280692f722335
@@ -362,32 +363,32 @@ PrefabInstance:
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.minColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.minColor.g
-      value: 0.42199475
+      value: 0.65882355
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.minColor.b
-      value: 0
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.9811193
+      value: 0.047058824
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 1
+      value: 0.96862745
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 0.8156863
       objectReference: {fileID: 0}
     - target: {fileID: 198437972640931972, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}

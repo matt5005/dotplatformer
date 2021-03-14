@@ -13,6 +13,7 @@ namespace Entities.Player
         private const float DeathDelay = 0.75f;
         private const float DeathKickUp = 12f;
         private const float BoltOffset = 0.4f;
+        private const float MovementMagnitudeThreshold = 0.1f;
 
         [Header("Input controls")]
         private InputMaster _controls;
@@ -20,6 +21,7 @@ namespace Entities.Player
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
         private Vector2 _movementDirection = Vector2.zero;
+        private GameSession _gameSession;
         private bool _wasPreviouslyMovingRight;
 
         private Button _attackButton;
@@ -64,10 +66,9 @@ namespace Entities.Player
 
         public void Attack()
         {
-            var gameSession = FindObjectOfType<GameSession>();
-            var enoughMoney = gameSession.GetScore();
+            var enoughMoney = _gameSession.GetScore();
             var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
-            if (enoughMoney < attackCost || (restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= 0.01f))
+            if (enoughMoney < attackCost || (restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= MovementMagnitudeThreshold))
             {
                 return;
             }
@@ -78,7 +79,7 @@ namespace Entities.Player
 
             attackReady.Propel(new Vector2(boltPropelPower * (_wasPreviouslyMovingRight ? 1 : -1), 0f));
 
-            gameSession.SpendScore(attackCost);
+            _gameSession.SpendScore(attackCost);
         }
 
         public void ClearMovementData()
@@ -97,8 +98,7 @@ namespace Entities.Player
         {
             IsAlive = false;
 
-            var gameSession = FindObjectOfType<GameSession>();
-            StartCoroutine(gameSession.ProcessPlayerInjury(DeathDelay));
+            StartCoroutine(_gameSession.ProcessPlayerInjury(DeathDelay));
         }
 
         private void Awake()
@@ -141,6 +141,8 @@ namespace Entities.Player
 
             var buttons = FindObjectsOfType<Button>();
             _attackButton = buttons?.FirstOrDefault(x => x.tag == "Attack");
+
+            _gameSession = FindObjectOfType<GameSession>();
         }
 
         private void Update()
@@ -152,18 +154,22 @@ namespace Entities.Player
 
             Move(_movementDirection);
 
+            var shallAllowAttack = true;
             if (restrictAttackWhenStanding)
             {
                 var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
-                _attackButton.interactable = !isTouchingGround || _movementDirection.magnitude > 0.01f;
+                shallAllowAttack = !isTouchingGround || _movementDirection.magnitude > MovementMagnitudeThreshold;
             }
+
+            var enoughMoney = _gameSession.GetScore();
+            _attackButton.interactable = enoughMoney >= attackCost && shallAllowAttack;
 
             Flip();
             UpdateState();
             CollisionWithEnemyHandler();
             SlowDownJump();
 
-            if (Mathf.Abs(_movementDirection.x) > 0.01f)
+            if (Mathf.Abs(_movementDirection.x) > MovementMagnitudeThreshold)
             {
                 _wasPreviouslyMovingRight = _movementDirection.x > 0;
             }
