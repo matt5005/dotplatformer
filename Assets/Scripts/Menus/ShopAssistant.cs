@@ -33,6 +33,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinOneBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 1);
         ProcessSkinBought();
     }
 
@@ -43,6 +44,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinThreeBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.EnemyFlySkinKey, 1);
         ProcessSkinBought();
     }
 
@@ -53,6 +55,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsEnemySkinTwoBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 2);
         ProcessSkinBought();
     }
 
@@ -63,6 +66,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinOneBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 1);
         ProcessSkinBought();
     }
 
@@ -73,6 +77,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 3);
         ProcessSkinBought();
     }
 
@@ -83,6 +88,7 @@ public class ShopAssistant : MonoBehaviour
         {
             _gameSettings.StoredData.Purchases.IsPlayerSkinTwoBought = true;
         }
+        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 2);
         ProcessSkinBought();
     }
 
