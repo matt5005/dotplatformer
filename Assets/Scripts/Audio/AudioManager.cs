@@ -9,13 +9,8 @@ public class AudioManager : MonoBehaviour
 
     public Sound[] Sounds;
 
-    public void PlayMusic(string soundName)
+    public void ChangeVolume(string soundName, float volume)
     {
-        if(PlayerPrefs.GetInt(Options.IsMusicVolumeOnKey) == 0)
-        {
-            return;
-        }
-
         var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
         if (sound == null)
         {
@@ -23,9 +18,17 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        var volume = PlayerPrefs.GetInt(Options.MusicVolumeKey) / 10f;
         sound.Source.volume = volume;
-        sound.Source.Play();
+    }
+
+    public void PlayMusic(string soundName)
+    {
+        Play(soundName, Options.MusicVolumeKey, Options.IsMusicVolumeOnKey);
+    }
+
+    public void PlaySoundEffect(string soundName)
+    {
+        Play(soundName, Options.SoundEffectsVolumeKey, Options.AreSoundEffectsVolumeOnKey);
     }
 
     public void Stop(string soundName)
@@ -38,18 +41,6 @@ public class AudioManager : MonoBehaviour
         }
 
         sound.Source.Stop();
-    }
-
-    public void ChangeVolume(string soundName, float volume)
-    {
-        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
-        if (sound == null)
-        {
-            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
-            return;
-        }
-
-        sound.Source.volume = volume;
     }
 
     private void Awake()
@@ -76,5 +67,24 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Play(string soundName, string volumeKey, string muteKey)
+    {
+        if (PlayerPrefs.GetInt(muteKey) == 0)
+        {
+            return;
+        }
+
+        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+        if (sound == null)
+        {
+            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
+            return;
+        }
+
+        var volume = PlayerPrefs.GetInt(volumeKey) / 10f;
+        sound.Source.volume = volume;
+        sound.Source.Play();
     }
 }

@@ -67,6 +67,8 @@ namespace Menus
             {
                 AudioManager.Instance.Stop(NameConstants.Music.MenuTheme);
             }
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
         }
 
         public void SoundEffectsVolumeChanged(Slider slider)
@@ -81,6 +83,8 @@ namespace Menus
             var isSoundOn = toggle.isOn ? 1 : 0;
             PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isSoundOn);
             Debug.Log($"Sound effects are {(toggle.isOn ? "on" : "off")}");
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
         }
     }
 }

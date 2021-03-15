@@ -101,6 +101,8 @@ public class OptionsAssistant : MonoBehaviour
                 enemy.UpdateSkin();
             }
         }
+
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
     }
 
     public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
@@ -131,6 +133,8 @@ public class OptionsAssistant : MonoBehaviour
                 enemy.UpdateSkin();
             }
         }
+
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
     }
 
     public void PlayerSkinToggleChenged(Toggle skinToggle)
@@ -158,6 +162,8 @@ public class OptionsAssistant : MonoBehaviour
         {
             player.UpdateSkin();
         }
+
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
     }
 
     private void UpdateStoredEnemyWalkerSkinPreferences()
