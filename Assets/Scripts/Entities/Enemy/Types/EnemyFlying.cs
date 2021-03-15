@@ -35,10 +35,36 @@ namespace Entities.Enemy.Types
         [SerializeField]
         private int tiltAngleOnMove = 5;
 
+        [SerializeField]
+        private CircleCollider2D bodyCollider;
+
+        private Color _defaultBodyColor;
+
         public override void UpdateSkin()
         {
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyFlySkinKey);
             Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+        }
+
+        public override void Stun()
+        {
+            bodyCollider.enabled = false;
+
+            var spriteRenderer = GetComponent<SpriteRenderer>();
+            _defaultBodyColor = spriteRenderer.color;
+            spriteRenderer.color = new Color(_defaultBodyColor.r, _defaultBodyColor.g, _defaultBodyColor.b, 0.75f);
+
+            base.Stun();
+        }
+
+        protected override void Unstun()
+        {
+            bodyCollider.enabled = true;
+
+            var spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer.color = new Color(_defaultBodyColor.r, _defaultBodyColor.g, _defaultBodyColor.b, 1f);
+
+            base.Unstun();
         }
 
         private void CleanupAfterDeath()

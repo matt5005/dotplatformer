@@ -404,6 +404,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 429d9dd48965e984bb866a33cfe5636c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animatorControllers:
+  - {fileID: 22100000, guid: 4e7940f3817d57c43b6dbc3ba3b9fa51, type: 2}
+  - {fileID: 22100000, guid: fd52fd3bb5658a34ea82a48e7499da12, type: 2}
   speed: 1.5
   jumpPower: 1
   durability: 100
@@ -413,9 +416,7 @@ MonoBehaviour:
   moveHorizontally: 1
   moveVertically: 1
   tiltAngleOnMove: 5
-  animatorControllers:
-  - {fileID: 22100000, guid: 4e7940f3817d57c43b6dbc3ba3b9fa51, type: 2}
-  - {fileID: 22100000, guid: fd52fd3bb5658a34ea82a48e7499da12, type: 2}
+  bodyCollider: {fileID: 7157425240953169730}
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0

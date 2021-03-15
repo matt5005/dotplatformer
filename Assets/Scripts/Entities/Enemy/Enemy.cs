@@ -37,11 +37,17 @@ namespace Entities.Enemy
             jumpPower = jumpValue;
         }
 
-        public void Stun()
+        public virtual void Stun()
         {
             IsStunnedState = true;
             timeStunned = 0f;
             Rigidbody.velocity = Vector2.zero;
+        }
+
+        protected virtual void Unstun()
+        {
+            IsStunnedState = false;
+            timeStunned = 0f;
         }
 
         public abstract void UpdateSkin();
@@ -97,8 +103,7 @@ namespace Entities.Enemy
                 timeStunned += Time.deltaTime;
                 if (timeStunned >= StunTimeInSeconds)
                 {
-                    IsStunnedState = false;
-                    timeStunned = 0f;
+                    Unstun();
                 }
                 else
                 {
