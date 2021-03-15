@@ -8,18 +8,21 @@ namespace Menus
 {
     public class Menu : MonoBehaviour
     {
-        private Button _retryButton;
+        private Button _retryButton, _newGameButton, _mainMenuButton;
         private ShopAssistant _shopAssistant;
 
         public void MainMenu()
         {
+            StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
+
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
-            var gameSession = FindObjectOfType<GameSession>();
-            var gameSettings = FindObjectOfType<GameSettings>();
-            if (gameSettings != null && gameSession != null)
+
+            var session = FindObjectOfType<GameSession>();
+            var settings = FindObjectOfType<GameSettings>();
+            if (settings != null && session != null)
             {
-                gameSettings.StoredData.Score += gameSession.GetScore();
-                gameSettings.StoreUserData();
+                settings.StoredData.Score += session.GetScore();
+                settings.StoreUserData();
             }
         }
 
@@ -54,7 +57,7 @@ namespace Menus
 
         public void ShowAdvertismentAndRestartLevel()
         {
-            StartCoroutine(DisableWatchingAdvertismentButtonForThreeSeconds());
+            StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             //TODO: play advertisment before loading current level
             var gameSettings = FindObjectOfType<GameSettings>();
@@ -71,11 +74,33 @@ namespace Menus
 
         public void StartFirstLevel()
         {
+            StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
+
+            var scenePersists = FindObjectsOfType<ScenePersist>();
+            if (scenePersists != null)
+            {
+                foreach (var scenePersist in scenePersists)
+                {
+                    foreach (Transform child in scenePersist.transform)
+                    {
+                        Destroy(child.gameObject);
+                    }
+                }
+            }
+
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
+
             var session = FindObjectOfType<GameSession>();
+            var settings = FindObjectOfType<GameSettings>();
+            if (settings != null && session != null)
+            {
+                settings.StoredData.Score += session.GetScore();
+                settings.StoreUserData();
+            }
+
             session.ClearScore();
             session.GainLife(3);
             Destroy(session);
-            LoadFirstSceneAtEndOfFrame();
         }
 
         public void WatchAdToGetMoney()
@@ -92,43 +117,32 @@ namespace Menus
             _shopAssistant.UpdateScoreText();
         }
 
-        private IEnumerator DisableWatchingAdvertismentButtonForThreeSeconds()
+        private IEnumerator DisableSceneTransitionButtonsForThreeSeconds()
         {
-            _retryButton.interactable = false;
+            if (_retryButton != null)
+                _retryButton.interactable = false;
+            if (_newGameButton != null)
+                _newGameButton.interactable = false;
+            if (_mainMenuButton != null)
+                _mainMenuButton.interactable = false;
+
             yield return new WaitForSeconds(3);
 
-            _retryButton.interactable = true;
-        }
-
-        private void LoadFirstSceneAtEndOfFrame()
-        {
-            var scenePersists = FindObjectsOfType<ScenePersist>();
-            if (scenePersists != null)
-            {
-                foreach (var scenePersist in scenePersists)
-                {
-                    foreach (Transform child in scenePersist.transform)
-                    {
-                        Destroy(child.gameObject);
-                    }
-                }
-            }
-
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
-
-            var gameSettings = FindObjectOfType<GameSettings>();
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSettings != null && gameSession != null)
-            {
-                gameSettings.StoredData.Score += gameSession.GetScore();
-                gameSettings.StoreUserData();
-            }
+            if (_retryButton != null)
+                _retryButton.interactable = true;
+            if (_newGameButton != null)
+                _newGameButton.interactable = true;
+            if (_mainMenuButton != null)
+                _mainMenuButton.interactable = true;
         }
 
         private void Start()
         {
             _shopAssistant = FindObjectOfType<ShopAssistant>();
-            _retryButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("Pause"));
+
+            _retryButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("Retry"));
+            _newGameButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("NewGame"));
+            _mainMenuButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("MainMenu"));
         }
     }
 }

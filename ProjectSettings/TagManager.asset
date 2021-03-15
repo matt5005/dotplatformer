@@ -10,6 +10,9 @@ TagManager:
   - Score
   - Lives
   - Pause
+  - Retry
+  - NewGame
+  - MainMenu
   layers:
   - Default
   - TransparentFX
