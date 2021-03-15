@@ -14,18 +14,17 @@ public class InstructionsAssistant : MonoBehaviour
     private GameSession _gameSession;
     private float _gameSpeed;
 
-    private DateTime _timeShown;
-
     private void Start()
     {
         _gameSession = FindObjectOfType<GameSession>();
         _gameSpeed = _gameSession.gameSpeed;
     }
 
-    public void ShowInstuction(string text)
+    public void ShowInstuction(string text, int fontSize)
     {
         instructionsPanel.SetActive(true);
         instructionsText.text = text;
+        instructionsText.fontSize = fontSize;
 
         _gameSession.gameSpeed = 0f;
     }

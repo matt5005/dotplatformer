@@ -49,7 +49,7 @@ public class InstructionPoint : MonoBehaviour
             return;
         }
 
-        _instructionsAssistant.ShowInstuction(Instructions.text);
+        _instructionsAssistant.ShowInstuction(Instructions.text, Instructions.fontSize);
         StartCoroutine(DisableInstructionsForTwentySeconds());
     }
 
