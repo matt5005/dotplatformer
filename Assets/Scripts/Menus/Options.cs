@@ -28,19 +28,39 @@ namespace Menus
             var isMusicMuteKey = PlayerPrefs.HasKey(IsMusicVolumeOnKey);
             MusicToggle.isOn = !isMusicMuteKey || PlayerPrefs.GetInt(IsMusicVolumeOnKey) == 1;
 
+            if (!isMusicMuteKey)
+            {
+                var isMute = MusicToggle.isOn ? 1 : 0;
+                PlayerPrefs.SetInt(IsMusicVolumeOnKey, isMute);
+            }
+
             var isMusicVolumeKey = PlayerPrefs.HasKey(MusicVolumeKey);
             if (isMusicVolumeKey)
             {
                 MusicSlider.value = PlayerPrefs.GetInt(MusicVolumeKey);
             }
+            else
+            {
+                PlayerPrefs.SetInt(MusicVolumeKey, (int)MusicSlider.value);
+            }
 
             var areSoundEffectsMuteKey = PlayerPrefs.HasKey(AreSoundEffectsVolumeOnKey);
             SoundEffectsToggle.isOn = !areSoundEffectsMuteKey || PlayerPrefs.GetInt(AreSoundEffectsVolumeOnKey) == 1;
+
+            if (!areSoundEffectsMuteKey)
+            {
+                var isMute = SoundEffectsToggle.isOn ? 1 : 0;
+                PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isMute);
+            }
 
             var isSoundEffectsVolumeKey = PlayerPrefs.HasKey(SoundEffectsVolumeKey);
             if (isSoundEffectsVolumeKey)
             {
                 SoundEffectsSlider.value = PlayerPrefs.GetInt(SoundEffectsVolumeKey);
+            }
+            else
+            {
+                PlayerPrefs.SetInt(SoundEffectsVolumeKey, (int)SoundEffectsSlider.value);
             }
         }
 
