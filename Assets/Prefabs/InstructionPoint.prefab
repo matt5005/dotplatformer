@@ -100,8 +100,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   VerticalAmplitude: 0.15
   Step: 0.4
-  Instructions: {fileID: 6591680956589491058}
-  Collider: {fileID: 241072346645568902}
+  instructions: {fileID: 6591680956589491058}
+  capsuleCollider: {fileID: 241072346645568902}
+  timeToReload: 20
+  disabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  isEnabled: 1
+  instructionPointToActivate: {fileID: 0}
 --- !u!70 &241072346645568902
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -135,7 +139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3089056579937265794
 RectTransform:
   m_ObjectHideFlags: 0
@@ -176,7 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.8}
+  m_Color: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0}
   m_RaycastTarget: 1
   m_Maskable: 1
   m_OnCullStateChanged:

@@ -1,5 +1,4 @@
 ﻿using Common;
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +9,10 @@ public class InstructionsAssistant : MonoBehaviour
 
     [SerializeField]
     private Text instructionsText;
+
+    [SerializeField]
+    [Range(0.00f, 1.00f)]
+    private float instructionsMenuGameSpeed = 0f;
 
     private GameSession _gameSession;
     private float _gameSpeed;
@@ -26,7 +29,7 @@ public class InstructionsAssistant : MonoBehaviour
         instructionsText.text = text;
         instructionsText.fontSize = fontSize;
 
-        _gameSession.gameSpeed = 0f;
+        _gameSession.gameSpeed = instructionsMenuGameSpeed;
     }
 
     public void HideInstructions()

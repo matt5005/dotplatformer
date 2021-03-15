@@ -5,6 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class LevelFinish : MonoBehaviour
 {
+    [SerializeField]
+    private int DestinationSceneIndex = -1;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         var player = FindObjectOfType<Player>();
@@ -38,8 +41,8 @@ public class LevelFinish : MonoBehaviour
             }
         }
 
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        AnimatedSceneLoader.Instance.LoadAnimatedScene(currentSceneIndex);
+        var destinationSceneIndex = DestinationSceneIndex > 0 ? DestinationSceneIndex : SceneManager.GetActiveScene().buildIndex;
+        AnimatedSceneLoader.Instance.LoadAnimatedScene(destinationSceneIndex);
     }
 
     private void AssignSceneRestartPoint()

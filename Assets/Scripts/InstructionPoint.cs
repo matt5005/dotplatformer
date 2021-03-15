@@ -2,44 +2,48 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InstructionPoint : MonoBehaviour
+public class InstructionPoint : FloatingItem
 {
     [SerializeField]
-    private float VerticalAmplitude = 0.2f;
+    private Text instructions;
 
     [SerializeField]
-    private float Step = 0.5f;
+    private CapsuleCollider2D capsuleCollider;
 
     [SerializeField]
-    private Text Instructions;
+    private float timeToReload = 20f;
 
     [SerializeField]
-    private CapsuleCollider2D Collider;
+    private Color disabledColor = Color.grey;
 
-    private float _currentDisplacement;
-    private bool _isRising = true;
-    private Vector3 _initialPosition;
+    [SerializeField]
+    private bool isEnabled = true;
+
+    [SerializeField]
+    private InstructionPoint instructionPointToActivate = null;
+
     private InstructionsAssistant _instructionsAssistant;
     private SpriteRenderer _spriteRenderer;
     private Color _defaultColor;
 
+    public void Activate()
+    {
+        capsuleCollider.enabled = true;
+        _spriteRenderer.color = _defaultColor;
+    }
+
     private void Start()
     {
-        _initialPosition = transform.position;
+        Initialize();
+
         _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _defaultColor = _spriteRenderer.color;
-    }
 
-    private void Update()
-    {
-        _currentDisplacement += (_isRising ? Step : -Step) * Time.deltaTime;
-        if (Mathf.Abs(_currentDisplacement) > VerticalAmplitude)
+        if (!isEnabled)
         {
-            _isRising = !_isRising;
+            _spriteRenderer.color = disabledColor;
         }
-
-        transform.position = new Vector3(_initialPosition.x, _initialPosition.y + _currentDisplacement, _initialPosition.z);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -49,18 +53,23 @@ public class InstructionPoint : MonoBehaviour
             return;
         }
 
-        _instructionsAssistant.ShowInstuction(Instructions.text, Instructions.fontSize);
+        _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
         StartCoroutine(DisableInstructionsForTwentySeconds());
     }
 
     private IEnumerator DisableInstructionsForTwentySeconds()
     {
-        Collider.enabled = false;
+        capsuleCollider.enabled = false;
         _spriteRenderer.color = Color.grey;
 
-        yield return new WaitForSeconds(20);
+        if (instructionPointToActivate != null)
+        {
+            instructionPointToActivate.Activate();
+        }
+
+        yield return new WaitForSeconds(timeToReload);
 
         _spriteRenderer.color = _defaultColor;
-        Collider.enabled = true;
+        capsuleCollider.enabled = true;
     }
 }
