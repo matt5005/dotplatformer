@@ -140,9 +140,9 @@ namespace Menus
         {
             _shopAssistant = FindObjectOfType<ShopAssistant>();
 
-            _retryButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("Retry"));
-            _newGameButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("NewGame"));
-            _mainMenuButton = FindObjectsOfType<Button>().FirstOrDefault(b => b.CompareTag("MainMenu"));
+            _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
+            _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
+            _mainMenuButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
         }
     }
 }
