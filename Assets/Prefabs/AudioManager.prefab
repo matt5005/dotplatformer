@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1516302798341401757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1516302798341401759}
+  - component: {fileID: 1516302798341401758}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1516302798341401759
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516302798341401757}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1516302798341401758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516302798341401757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 633b4d65cfd5f484fb85ef8c5d099bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Sounds:
+  - Clip: {fileID: 8300000, guid: 096d9b45643e3b546bf104c0925b0ebd, type: 3}
+    IsLooped: 1
+    Name: MenuTheme
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 72f46f5846c50be45a848d205a759be3, type: 3}
+    IsLooped: 1
+    Name: GameTheme
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 4e662ab24ff9ab349b00f64fa562c336, type: 3}
+    IsLooped: 0
+    Name: ButtonClick
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 45c7bc40fd55d2a4bbf1a16363a28450, type: 3}
+    IsLooped: 0
+    Name: ToggleSwitch
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 143df6618a7e423438620dbae448aef8, type: 3}
+    IsLooped: 0
+    Name: PlayerStep
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: b76eceee2df8daf43bb5ffc54a633bae, type: 3}
+    IsLooped: 0
+    Name: PickupCoin
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 149e371d387882245b953f9a2d7e50b5, type: 3}
+    IsLooped: 0
+    Name: PickupHeart
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 38f9e679903427d46ac9189f22163148, type: 3}
+    IsLooped: 0
+    Name: AttackBoltShot
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 09456ff2a27b78f48bf6aa162488880f, type: 3}
+    IsLooped: 0
+    Name: AttackBoltExplode
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: aeb0baa39a52f4a40b65f65b944cafdc, type: 3}
+    IsLooped: 0
+    Name: EnemyHit
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: a38405bd6846d2143921b9df10549a60, type: 3}
+    IsLooped: 0
+    Name: WinLevel
+    Pitch: 1
+    Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: 28049684402814448976d1ba95e38b39, type: 3}
+    IsLooped: 1
+    Name: LoseLevelTheme
+    Pitch: 1
+    Source: {fileID: 0}

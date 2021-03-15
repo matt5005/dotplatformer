@@ -11,5 +11,12 @@
             public const string Player = "Player";
             public const string StunnedEnemy = "StunnedEnemy";
         }
+
+        public static class Sounds
+        {
+            public const string MenuTheme = "MenuTheme";
+            public const string GameTheme = "GameTheme";
+            public const string LoseTheme = "LoseLevelTheme";
+        }
     }
 }

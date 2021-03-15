@@ -591,6 +591,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eadd2bef4864d0b4190c72b6b10ac4cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  goLeftButton: {fileID: 2704613021781900896}
+  goRightButton: {fileID: 2704613022468166013}
 --- !u!1 &2999343361718745795
 GameObject:
   m_ObjectHideFlags: 0
