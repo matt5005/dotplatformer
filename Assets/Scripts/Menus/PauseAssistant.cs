@@ -7,8 +7,7 @@ public class PauseAssistant : MonoBehaviour
     private const float PauseGameSpeedValue = 0f;
 
     private GameSession _gameSession;
-
-    private float GameSpeed;
+    private float _gameSpeed;
 
     [SerializeField]
     private GameObject pausePanel;
@@ -28,21 +27,19 @@ public class PauseAssistant : MonoBehaviour
     {
         AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
 
-        _gameSession.gameSpeed = GameSpeed;
+        _gameSession.gameSpeed = _gameSpeed;
         pausePanel.SetActive(false);
     }
 
     public void GoToMainMenu()
     {
-        _gameSession.gameSpeed = GameSpeed;
+        _gameSession.gameSpeed = _gameSpeed;
         menu.MainMenu();
     }
 
     private void Start()
     {
         _gameSession = FindObjectOfType<GameSession>();
-        GameSpeed = _gameSession.gameSpeed;
-
-        Input.backButtonLeavesApp = true;
+        _gameSpeed = _gameSession.gameSpeed;
     }
 }

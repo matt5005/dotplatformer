@@ -65,6 +65,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Externals\Input\InputMaster.cs" />
+    <Compile Include="Assets\InstructionPoint.cs" />
     <Compile Include="Assets\Scripts\AnimatedSceneLoader.cs" />
     <Compile Include="Assets\Scripts\AttackBolt.cs" />
     <Compile Include="Assets\Scripts\Audio\AudioManager.cs" />
@@ -100,6 +101,7 @@
     <Compile Include="Assets\Scripts\Lamp.cs" />
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
     <Compile Include="Assets\Scripts\Menus\HeadUpDisplay.cs" />
+    <Compile Include="Assets\Scripts\Menus\InstructionsAssistant.cs" />
     <Compile Include="Assets\Scripts\Menus\Menu.cs" />
     <Compile Include="Assets\Scripts\Menus\Options.cs" />
     <Compile Include="Assets\Scripts\Menus\OptionsAssistant.cs" />
