@@ -16,6 +16,7 @@ public class LevelFinish : MonoBehaviour
             if (player != null)
             {
                 player.CanMove = false;
+                player.IsImmune = true;
             }
             LoadNextLevel();
 

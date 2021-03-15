@@ -50,6 +50,8 @@ namespace Entities.Player
             }
         }
 
+        public bool IsImmune { get; set; } = false;
+
         public void Attack()
         {
             if (!CanMove)
@@ -267,7 +269,10 @@ namespace Entities.Player
 
             Flip();
             UpdateState();
-            CollisionWithEnemyHandler();
+            if (!IsImmune)
+            {
+                CollisionWithEnemyHandler();
+            }
             SlowDownJump();
         }
 
