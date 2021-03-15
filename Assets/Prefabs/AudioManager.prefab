@@ -91,7 +91,7 @@ MonoBehaviour:
     Source: {fileID: 0}
   - Clip: {fileID: 8300000, guid: aeb0baa39a52f4a40b65f65b944cafdc, type: 3}
     IsLooped: 0
-    Name: EnemyHit
+    Name: EnemyHitMusic
     Pitch: 1
     Source: {fileID: 0}
   - Clip: {fileID: 8300000, guid: a38405bd6846d2143921b9df10549a60, type: 3}
@@ -104,8 +104,13 @@ MonoBehaviour:
     Name: LoseLevelTheme
     Pitch: 1
     Source: {fileID: 0}
+  - Clip: {fileID: 8300000, guid: ecdce4f96fa90964680216e8fba7f46b, type: 3}
+    IsLooped: 0
+    Name: EnemyHit
+    Pitch: 1
+    Source: {fileID: 0}
   - Clip: {fileID: 8300000, guid: 3a6eddaa9ffdd1e4d85f0244a7ef30d6, type: 3}
     IsLooped: 0
     Name: PlayerJump
-    Pitch: 1
+    Pitch: 0.75
     Source: {fileID: 0}

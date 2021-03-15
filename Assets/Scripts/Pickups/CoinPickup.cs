@@ -6,7 +6,8 @@ namespace Pickups
 {
     public class CoinPickup : Pickup
     {
-        [FormerlySerializedAs("Amount")] [SerializeField]
+        [FormerlySerializedAs("Amount")]
+        [SerializeField]
         private int amount = 100;
 
         private CircleCollider2D _collider = null;
@@ -23,7 +24,9 @@ namespace Pickups
             {
                 return;
             }
-        
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.PickupCoin);
+
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.GainScore(amount);
             base.Pick();

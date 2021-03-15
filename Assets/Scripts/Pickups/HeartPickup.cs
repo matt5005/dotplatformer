@@ -6,7 +6,8 @@ namespace Pickups
 {
     public class HeartPickup : Pickup
     {
-        [FormerlySerializedAs("LifeGranted")] [SerializeField]
+        [FormerlySerializedAs("LifeGranted")]
+        [SerializeField]
         private int lifeGranted = 1;
 
         private CircleCollider2D _collider = null;
@@ -23,6 +24,8 @@ namespace Pickups
             {
                 return;
             }
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.PickupHeart);
 
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.GainLife(lifeGranted);

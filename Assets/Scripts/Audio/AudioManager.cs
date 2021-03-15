@@ -83,6 +83,11 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
+        if (sound.Source.isPlaying)
+        {
+            return;
+        }
+
         var volume = PlayerPrefs.GetInt(volumeKey) / 10f;
         sound.Source.volume = volume;
         sound.Source.Play();

@@ -15,6 +15,8 @@ public class LevelFinish : MonoBehaviour
                 player.CanMove = false;
             }
             LoadNextLevel();
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.WinLevel);
         }
     }
 

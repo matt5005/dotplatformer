@@ -41,6 +41,8 @@ public class AttackBolt : MonoBehaviour
 
     private void Selfdestruct()
     {
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.AttackExplode);
+
         Destroy(gameObject);
         var explosion = Instantiate(explosionParticleSystem, transform.position, Quaternion.identity);
         Destroy(explosion, 1f);

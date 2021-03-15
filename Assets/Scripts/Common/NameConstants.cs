@@ -25,6 +25,11 @@
             public const string AttackShot = "AttackBoltShot";
             public const string PlayerJump = "PlayerJump";
             public const string PlayerStep = "PlayerStep";
+            public const string PickupCoin = "PickupCoin";
+            public const string PickupHeart = "PickupHeart";
+            public const string EnemyHit = "EnemyHit";
+            public const string EnemyHitMusic = "EnemyHitMusic";
+            public const string WinLevel = "WinLevel";
 
             public const string UI_Button = "ButtonClick";
             public const string UI_Toggle = "ToggleSwitch";

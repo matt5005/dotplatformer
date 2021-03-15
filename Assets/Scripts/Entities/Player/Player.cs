@@ -64,6 +64,8 @@ namespace Entities.Player
                 return;
             }
 
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.AttackShot);
+
             var attackReady = Instantiate(bolt,
                 transform.position,
                 Quaternion.identity);
@@ -90,6 +92,8 @@ namespace Entities.Player
             {
                 return;
             }
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.PlayerJump);
 
             var velocity = Rigidbody.velocity;
             var speedHorizontalFraction = velocity.x * Time.deltaTime;
@@ -160,6 +164,7 @@ namespace Entities.Player
             var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Hazards));
             if (isCollidingWithHazard)
             {
+                AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHit);
                 GetDamage(HazardsDamageSustained);
                 return;
             }
@@ -170,6 +175,7 @@ namespace Entities.Player
                 return;
             }
 
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHit);
             GetDamage(EnemyDamageSustained);
         }
 
@@ -186,11 +192,21 @@ namespace Entities.Player
 
         private void OnDisable()
         {
+            if (_controls == null)
+            {
+                return;
+            }
+
             _controls.Disable();
         }
 
         private void OnEnable()
         {
+            if (_controls == null)
+            {
+                return;
+            }
+
             _controls.Enable();
         }
 

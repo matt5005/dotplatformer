@@ -142,6 +142,7 @@ namespace Common
             }
             else
             {
+                AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHitMusic);
                 PlayerLoseLife();
                 LoseMenu();
             }

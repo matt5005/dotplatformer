@@ -1,6 +1,5 @@
 ﻿using Common;
 using Menus;
-using System;
 using UnityEngine;
 
 public class PauseAssistant : MonoBehaviour
@@ -19,12 +18,16 @@ public class PauseAssistant : MonoBehaviour
 
     public void PauseGame()
     {
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
         _gameSession.gameSpeed = PauseGameSpeedValue;
         pausePanel.SetActive(true);
     }
 
     public void UnPauseGame()
     {
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
         _gameSession.gameSpeed = GameSpeed;
         pausePanel.SetActive(false);
     }

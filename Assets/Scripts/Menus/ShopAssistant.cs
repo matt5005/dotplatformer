@@ -121,6 +121,8 @@ public class ShopAssistant : MonoBehaviour
 
     private void ProcessSkinBought()
     {
+        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
         _gameSettings.StoreUserData();
         InvalidateButtons();
         UpdateScoreText();

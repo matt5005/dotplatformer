@@ -13,6 +13,8 @@ namespace Menus
 
         public void MainMenu()
         {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
@@ -30,16 +32,21 @@ namespace Menus
         {
             _shopAssistant.PanelOptions.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
         public void OptionsOpen()
         {
             _shopAssistant.PanelMain.SetActive(false);
             _shopAssistant.PanelOptions.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
         public void Quit()
         {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
             Application.Quit();
         }
 
@@ -47,16 +54,22 @@ namespace Menus
         {
             _shopAssistant.PanelShop.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
         public void ShopOpen()
         {
             _shopAssistant.PanelMain.SetActive(false);
             _shopAssistant.PanelShop.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
         public void ShowAdvertismentAndRestartLevel()
         {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             //TODO: play advertisment before loading current level
@@ -74,6 +87,8 @@ namespace Menus
 
         public void StartFirstLevel()
         {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             var scenePersists = FindObjectsOfType<ScenePersist>();
@@ -105,6 +120,8 @@ namespace Menus
 
         public void WatchAdToGetMoney()
         {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
             //TODO: play advertisment to get money
             var gameSettings = FindObjectOfType<GameSettings>();
             if (gameSettings != null)

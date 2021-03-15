@@ -15,7 +15,10 @@ namespace Entities.Enemy.Types
         public override void UpdateSkin()
         {
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyWalkerSkinKey);
-            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+            if (Animator != null && animatorControllers?.Length >= (skinIndex + 1))
+            {
+                Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+            }
         }
 
         private void AdjustDirection()
