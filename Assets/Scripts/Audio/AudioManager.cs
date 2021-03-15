@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Audio;
+using Menus;
 using System;
 using UnityEngine;
 
@@ -8,8 +9,13 @@ public class AudioManager : MonoBehaviour
 
     public Sound[] Sounds;
 
-    public void Play(string soundName)
+    public void PlayMusic(string soundName)
     {
+        if(PlayerPrefs.GetInt(Options.IsMusicVolumeOnKey) == 0)
+        {
+            return;
+        }
+
         var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
         if (sound == null)
         {
@@ -17,7 +23,8 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        sound.Source.volume = 1f;
+        var volume = PlayerPrefs.GetInt(Options.MusicVolumeKey) / 10f;
+        sound.Source.volume = volume;
         sound.Source.Play();
     }
 
@@ -31,6 +38,18 @@ public class AudioManager : MonoBehaviour
         }
 
         sound.Source.Stop();
+    }
+
+    public void ChangeVolume(string soundName, float volume)
+    {
+        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+        if (sound == null)
+        {
+            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
+            return;
+        }
+
+        sound.Source.volume = volume;
     }
 
     private void Awake()

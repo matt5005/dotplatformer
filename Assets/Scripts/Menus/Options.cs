@@ -1,14 +1,15 @@
-﻿using UnityEngine;
+﻿using Common;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Menus
 {
     public class Options : MonoBehaviour
     {
-        private const string IsMusicVolumeOnKey = "IsMusicVolumeOn";
-        private const string MusicVolumeKey = "MusicVolume";
-        private const string AreSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
-        private const string SoundEffectsVolumeKey = "SoundEffectsVolume";
+        public const string IsMusicVolumeOnKey = "IsMusicVolumeOn";
+        public const string MusicVolumeKey = "MusicVolume";
+        public const string AreSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
+        public const string SoundEffectsVolumeKey = "SoundEffectsVolume";
 
         [SerializeField]
         private Slider MusicSlider;
@@ -48,6 +49,8 @@ namespace Menus
             var volume = (int)slider.value;
             PlayerPrefs.SetInt(MusicVolumeKey, volume);
             Debug.Log($"Music volume: {volume}");
+
+            AudioManager.Instance.ChangeVolume(NameConstants.Music.MenuTheme, volume / 10f);
         }
 
         public void MusicVolumeChecked(Toggle toggle)
@@ -55,6 +58,15 @@ namespace Menus
             var isMusicOn = toggle.isOn ? 1 : 0;
             PlayerPrefs.SetInt(IsMusicVolumeOnKey, isMusicOn);
             Debug.Log($"Music is {(toggle.isOn ? "on" : "off")}");
+
+            if (toggle.isOn)
+            {
+                AudioManager.Instance.PlayMusic(NameConstants.Music.MenuTheme);
+            }
+            else
+            {
+                AudioManager.Instance.Stop(NameConstants.Music.MenuTheme);
+            }
         }
 
         public void SoundEffectsVolumeChanged(Slider slider)

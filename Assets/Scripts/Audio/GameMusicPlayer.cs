@@ -5,8 +5,8 @@ public class GameMusicPlayer : MonoBehaviour
 {
     private void Start()
     {
-        AudioManager.Instance.Stop(NameConstants.Sounds.LoseTheme);
-        AudioManager.Instance.Stop(NameConstants.Sounds.MenuTheme);
-        AudioManager.Instance.Play(NameConstants.Sounds.GameTheme);
+        AudioManager.Instance.Stop(NameConstants.Music.LoseTheme);
+        AudioManager.Instance.Stop(NameConstants.Music.MenuTheme);
+        AudioManager.Instance.PlayMusic(NameConstants.Music.GameTheme);
     }
 }

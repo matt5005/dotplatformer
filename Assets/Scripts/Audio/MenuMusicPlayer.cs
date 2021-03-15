@@ -7,8 +7,8 @@ public class MenuMusicPlayer : MonoBehaviour
 {
     private void Start()
     {
-        AudioManager.Instance.Stop(NameConstants.Sounds.LoseTheme);
-        AudioManager.Instance.Stop(NameConstants.Sounds.GameTheme);
-        AudioManager.Instance.Play(NameConstants.Sounds.MenuTheme);
+        AudioManager.Instance.Stop(NameConstants.Music.LoseTheme);
+        AudioManager.Instance.Stop(NameConstants.Music.GameTheme);
+        AudioManager.Instance.PlayMusic(NameConstants.Music.MenuTheme);
     }
 }
