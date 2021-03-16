@@ -65,7 +65,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Externals\Input\InputMaster.cs" />
-    <Compile Include="Assets\FloatingItem.cs" />
     <Compile Include="Assets\Scripts\AnimatedSceneLoader.cs" />
     <Compile Include="Assets\Scripts\AttackBolt.cs" />
     <Compile Include="Assets\Scripts\Audio\AudioManager.cs" />
@@ -98,6 +97,7 @@
     <Compile Include="Assets\Scripts\Entities\Entity.cs" />
     <Compile Include="Assets\Scripts\Entities\Player\Player.cs" />
     <Compile Include="Assets\Scripts\Entities\Player\PlayerIdle.cs" />
+    <Compile Include="Assets\Scripts\FloatingItem.cs" />
     <Compile Include="Assets\Scripts\InstructionPoint.cs" />
     <Compile Include="Assets\Scripts\Lamp.cs" />
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
@@ -109,6 +109,9 @@
     <Compile Include="Assets\Scripts\Menus\PauseAssistant.cs" />
     <Compile Include="Assets\Scripts\Menus\ShopAssistant.cs" />
     <Compile Include="Assets\Scripts\Menus\TouchControls.cs" />
+    <Compile Include="Assets\Scripts\Money\AdsManager.cs" />
+    <Compile Include="Assets\Scripts\Money\Listeners\ExtraLifeAdsListener.cs" />
+    <Compile Include="Assets\Scripts\Money\Listeners\RewardType.cs" />
     <Compile Include="Assets\Scripts\Pickups\CoinPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\HeartPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />
@@ -793,6 +796,12 @@
     </Reference>
     <Reference Include="UnityEditor.UI">
       <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Monetization">
+      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/UnityEngine.Monetization.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Advertisements">
+      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/UnityEngine.Advertisements.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,5 @@
 ﻿using Common;
 using System.Collections;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +9,7 @@ namespace Menus
     {
         private Button _retryButton, _newGameButton, _mainMenuButton;
         private ShopAssistant _shopAssistant;
+        private AdsManager _adsManager;
 
         public void MainMenu()
         {
@@ -69,20 +69,9 @@ namespace Menus
         public void ShowAdvertismentAndRestartLevel()
         {
             AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
-
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
-            //TODO: play advertisment before loading current level
-            var gameSettings = FindObjectOfType<GameSettings>();
-            var index = gameSettings.restartToSceneIndex;
-
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession != null)
-            {
-                gameSession.GainLife(1);
-            }
-
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(index);
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraLife);
         }
 
         public void StartFirstLevel()
@@ -127,7 +116,7 @@ namespace Menus
             if (gameSettings != null)
             {
                 //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
-                gameSettings.StoredData.Score += Random.Range(6000, 10000);
+                gameSettings.StoredData.Score += UnityEngine.Random.Range(6000, 10000);
                 gameSettings.StoreUserData();
             }
             _shopAssistant.InvalidateButtons();
@@ -156,6 +145,7 @@ namespace Menus
         private void Start()
         {
             _shopAssistant = FindObjectOfType<ShopAssistant>();
+            _adsManager = FindObjectOfType<AdsManager>();
 
             _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
             _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));

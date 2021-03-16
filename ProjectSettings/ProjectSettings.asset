@@ -727,10 +727,10 @@ PlayerSettings:
     m_VersionCode: 1
     m_VersionName: 
   apiCompatibilityLevel: 6
-  cloudProjectId: 
+  cloudProjectId: aa2bcd2d-9cbe-4b8e-86d6-33bcfa1f1ebe
   framebufferDepthMemorylessMode: 0
-  projectName: 
-  organizationId: 
+  projectName: Retros
+  organizationId: matt5005
   cloudEnabled: 0
   enableNativePlatformBackendsForNewInputSystem: 1
   disableOldInputManagerSupport: 1
