@@ -22,8 +22,13 @@ public class AdsManager : MonoBehaviour
                     adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
                     break;
                 }
-            default:
-                break;
+            case RewardType.ExtraMoney:
+                {
+                    var gameSettings = FindObjectOfType<GameSettings>();
+                    var shopAssistant = FindObjectOfType<ShopAssistant>();
+                    adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant);
+                    break;
+                }
         }
         Advertisement.AddListener(adsListener);
         Advertisement.Show(placementId);

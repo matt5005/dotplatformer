@@ -111,16 +111,7 @@ namespace Menus
         {
             AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
 
-            //TODO: play advertisment to get money
-            var gameSettings = FindObjectOfType<GameSettings>();
-            if (gameSettings != null)
-            {
-                //gameSettings.StoredData.Score += Random.Range(_shopAssistant.AdvertismentMoneyBoostMin, _shopAssistant.AdvertismentMoneyBoostMax + 1);
-                gameSettings.StoredData.Score += UnityEngine.Random.Range(6000, 10000);
-                gameSettings.StoreUserData();
-            }
-            _shopAssistant.InvalidateButtons();
-            _shopAssistant.UpdateScoreText();
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraMoney);
         }
 
         private IEnumerator DisableSceneTransitionButtonsForThreeSeconds()

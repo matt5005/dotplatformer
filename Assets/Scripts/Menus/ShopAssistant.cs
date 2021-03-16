@@ -4,9 +4,6 @@ using UnityEngine.UI;
 
 public class ShopAssistant : MonoBehaviour
 {
-    [SerializeField] public int AdvertismentMoneyBoostMax = 500;
-    [SerializeField] public int AdvertismentMoneyBoostMin = 10;
-
     [SerializeField] public GameObject PanelMain;
     [SerializeField] public GameObject PanelOptions;
     [SerializeField] public GameObject PanelShop;

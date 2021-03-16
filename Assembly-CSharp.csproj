@@ -111,6 +111,7 @@
     <Compile Include="Assets\Scripts\Menus\TouchControls.cs" />
     <Compile Include="Assets\Scripts\Money\AdsManager.cs" />
     <Compile Include="Assets\Scripts\Money\Listeners\ExtraLifeAdsListener.cs" />
+    <Compile Include="Assets\Scripts\Money\Listeners\ExtraMoneyAdsListener.cs" />
     <Compile Include="Assets\Scripts\Money\Listeners\RewardType.cs" />
     <Compile Include="Assets\Scripts\Pickups\CoinPickup.cs" />
     <Compile Include="Assets\Scripts\Pickups\HeartPickup.cs" />
