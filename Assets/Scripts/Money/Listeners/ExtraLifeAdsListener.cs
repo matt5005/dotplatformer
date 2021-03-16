@@ -27,7 +27,7 @@ namespace Assets.Scripts.Money
                 Debug.Log($"Ad did not finish (id:{placementId} / result:{showResult}");
             }
 
-            _gameSession.GainLife(1);
+            _gameSession.SetLifes(1);
             AnimatedSceneLoader.Instance.LoadAnimatedScene(_gameSettings.restartToSceneIndex);
         }
 

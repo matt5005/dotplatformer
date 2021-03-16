@@ -43,7 +43,11 @@ namespace Entities.Enemy.Types
         public override void UpdateSkin()
         {
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.EnemyFlySkinKey);
-            Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+
+            if (Animator != null)
+            {
+                Animator.runtimeAnimatorController = animatorControllers[skinIndex];
+            }
         }
 
         public override void Stun()

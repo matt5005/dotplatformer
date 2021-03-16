@@ -95,6 +95,16 @@ namespace Common
             }
         }
 
+        public void SetLifes(int lifesCount = 1)
+        {
+            PlayerLifes = lifesCount;
+            Debug.Log($"Player lifes set to {lifesCount}");
+            if (TextLives != null)
+            {
+                TextLives.text = PlayerLifes.ToString();
+            }
+        }
+
         public void GainScore(int score)
         {
             _playerScore += score;
