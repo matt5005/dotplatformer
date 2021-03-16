@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2704613021035165270}
   - component: {fileID: 2704613021035165269}
   - component: {fileID: 770743741059580301}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ButtonJump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 2704613021781900897}
   - component: {fileID: 2704613021781900896}
   - component: {fileID: 2704613021781900899}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ButtonLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -324,7 +324,7 @@ GameObject:
   - component: {fileID: 2704613022468166014}
   - component: {fileID: 2704613022468166013}
   - component: {fileID: 2704613022468166008}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ButtonRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -487,7 +487,7 @@ GameObject:
   - component: {fileID: 2704613022638262698}
   - component: {fileID: 2704613022638262697}
   - component: {fileID: 2704613022638262708}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TouchControls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -591,8 +591,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eadd2bef4864d0b4190c72b6b10ac4cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  goLeftButton: {fileID: 2704613021781900896}
-  goRightButton: {fileID: 2704613022468166013}
 --- !u!1 &2999343361718745795
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,7 +604,7 @@ GameObject:
   - component: {fileID: 6793564898200600540}
   - component: {fileID: 8148059832590304808}
   - component: {fileID: 4085855052265698960}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ButtonAttack
   m_TagString: Attack
   m_Icon: {fileID: 0}
@@ -752,7 +750,7 @@ GameObject:
   - component: {fileID: 2788187702988713290}
   - component: {fileID: 48715756086379690}
   - component: {fileID: 8352990375128465463}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: EventSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -839,7 +837,7 @@ GameObject:
   - component: {fileID: 1049419205585061585}
   - component: {fileID: 4056456838344093096}
   - component: {fileID: 3197838837194039913}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ButtonPause
   m_TagString: Untagged
   m_Icon: {fileID: 0}

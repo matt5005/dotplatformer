@@ -934,6 +934,28 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &404444705 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4267683702205947498, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
+    type: 3}
+  m_PrefabInstance: {fileID: 2010875953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &404444706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404444705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 32
+  m_MaxRayIntersections: 20
 --- !u!1 &685256829
 GameObject:
   m_ObjectHideFlags: 0
