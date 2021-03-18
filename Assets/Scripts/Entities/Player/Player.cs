@@ -242,7 +242,7 @@ namespace Entities.Player
             var buttons = FindObjectsOfType<Button>();
             _attackButton = buttons?.FirstOrDefault(x => x.tag == "Attack");
 
-            _gameSession = FindObjectOfType<GameSession>();
+            _gameSession = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
 
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
             Animator.runtimeAnimatorController = animatorControllers[skinIndex];

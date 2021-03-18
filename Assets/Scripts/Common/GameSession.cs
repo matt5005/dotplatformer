@@ -206,6 +206,11 @@ namespace Common
                         Destroy(gameObject);
                     }
                 }
+
+                if (this.SessionCreatedTime != minDate)
+                {
+                    return;
+                }
             }
             else
             {
