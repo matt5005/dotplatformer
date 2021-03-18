@@ -6908,7 +6908,7 @@ PrefabInstance:
     - target: {fileID: 6591680956589491058, guid: 88dccf35103a4654490de59cdf5a0f74,
         type: 3}
       propertyPath: m_FontData.m_FontSize
-      value: 16
+      value: 17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 88dccf35103a4654490de59cdf5a0f74, type: 3}
@@ -14608,7 +14608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 1901137187, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -14629,12 +14629,12 @@ PrefabInstance:
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.8146734
+      value: -1.8170738
       objectReference: {fileID: 0}
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.801765
+      value: -2.456963
       objectReference: {fileID: 0}
     - target: {fileID: 4267683702205947542, guid: 5b7d8159e7ef4ef4f8572ccdb4c13eb4,
         type: 3}
@@ -14870,7 +14870,7 @@ PrefabInstance:
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 7385882595679919334, guid: b6e09174ed4148a4e9f0a3d06347a095,
         type: 3}

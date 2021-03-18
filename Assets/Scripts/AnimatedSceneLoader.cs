@@ -87,7 +87,7 @@ public class AnimatedSceneLoader : MonoBehaviour
             { TransitionAnimationType.Crossfade, CrossfadeTransition },
             { TransitionAnimationType.CircleWipe, CircleWipeTransition },
             { TransitionAnimationType.SwipeFromTop, SwipeFromTopTransition },
-            { TransitionAnimationType.BitesSwipe, BitesSwipeTransition }
+            //{ TransitionAnimationType.BitesSwipe, BitesSwipeTransition }
         };
 
         UnvailAnimatedScene(GetAnimator());
