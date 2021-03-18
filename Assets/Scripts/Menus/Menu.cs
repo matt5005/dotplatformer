@@ -11,7 +11,7 @@ namespace Menus
         private const int GainLifeCost = 1000;
 
         private AdsManager _adsManager;
-        private Button _retryButton, _newGameButton, _mainMenuButton, _tutorialButton;
+        private Button _retryButton, _newGameButton, _mainMenuButton, _tutorialButton, _continueButton;
         private ShopAssistant _shopAssistant;
 
         public void MainMenu()
@@ -122,6 +122,8 @@ namespace Menus
         {
             if (_retryButton != null)
                 _retryButton.interactable = false;
+            if (_continueButton != null)
+                _continueButton.interactable = false;
             if (_newGameButton != null)
                 _newGameButton.interactable = false;
             if (_mainMenuButton != null)
@@ -133,6 +135,8 @@ namespace Menus
 
             if (_retryButton != null)
                 _retryButton.interactable = true;
+            if (_continueButton != null)
+                _continueButton.interactable = true;
             if (_newGameButton != null)
                 _newGameButton.interactable = true;
             if (_mainMenuButton != null)
@@ -191,6 +195,7 @@ namespace Menus
             _shopAssistant = FindObjectOfType<ShopAssistant>();
             _adsManager = FindObjectOfType<AdsManager>();
 
+            _continueButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Continue"));
             _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
             _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
             _mainMenuButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));

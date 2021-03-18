@@ -2474,7 +2474,7 @@ GameObject:
   - component: {fileID: 1811246694}
   m_Layer: 5
   m_Name: ButtonContinue
-  m_TagString: Retry
+  m_TagString: Continue
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
