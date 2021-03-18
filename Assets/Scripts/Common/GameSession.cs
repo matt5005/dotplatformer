@@ -118,6 +118,14 @@ namespace Common
         public void GamePlayedIncrement()
         {
             _gamesPlayed++;
+            var settings = FindObjectOfType<GameSettings>();
+            if(settings?.StoredData == null)
+            {
+                return;
+            }
+
+            settings.StoredData.GamesPlayed = _gamesPlayed;
+            settings.StoreUserData();
         }
 
         public int GetGamesPlayed() => _gamesPlayed;

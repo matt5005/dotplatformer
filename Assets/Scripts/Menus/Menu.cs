@@ -10,9 +10,9 @@ namespace Menus
     {
         private const int GainLifeCost = 1000;
 
-        private Button _retryButton, _newGameButton, _mainMenuButton;
-        private ShopAssistant _shopAssistant;
         private AdsManager _adsManager;
+        private Button _retryButton, _newGameButton, _mainMenuButton, _tutorialButton;
+        private ShopAssistant _shopAssistant;
 
         public void MainMenu()
         {
@@ -47,6 +47,22 @@ namespace Menus
             AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
+        public void NewGameClose()
+        {
+            _shopAssistant.PanelNewGame.SetActive(false);
+            _shopAssistant.PanelMain.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        }
+
+        public void NewGameOpen()
+        {
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelNewGame.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        }
+
         public void Quit()
         {
             AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
@@ -69,6 +85,16 @@ namespace Menus
             AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
         }
 
+        public void StartFirstLevel()
+        {
+            LoadLevel();
+        }
+
+        public void StartTutorialLevel()
+        {
+            LoadLevel(SceneIndexes.Tutorial);
+        }
+
         public void WatchAdAndRestartLevel()
         {
             var session = GetSession();
@@ -83,39 +109,6 @@ namespace Menus
 
             session.SpendScore(GainLifeCost);
             _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraLife);
-        }
-
-        public void StartFirstLevel()
-        {
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
-
-            StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
-
-            var scenePersists = FindObjectsOfType<ScenePersist>();
-            if (scenePersists != null)
-            {
-                foreach (var scenePersist in scenePersists)
-                {
-                    foreach (Transform child in scenePersist.transform)
-                    {
-                        Destroy(child.gameObject);
-                    }
-                }
-            }
-
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.FirstLevel);
-
-            var session = FindObjectOfType<GameSession>();
-            var settings = FindObjectOfType<GameSettings>();
-            if (settings != null && session != null)
-            {
-                settings.StoredData.Score += session.GetScore();
-                settings.StoreUserData();
-            }
-
-            session.ClearScore();
-            session.GainLife(3);
-            Destroy(session);
         }
 
         public void WatchAdToGetMoney()
@@ -133,6 +126,8 @@ namespace Menus
                 _newGameButton.interactable = false;
             if (_mainMenuButton != null)
                 _mainMenuButton.interactable = false;
+            if (_tutorialButton != null)
+                _tutorialButton.interactable = false;
 
             yield return new WaitForSeconds(3);
 
@@ -142,27 +137,8 @@ namespace Menus
                 _newGameButton.interactable = true;
             if (_mainMenuButton != null)
                 _mainMenuButton.interactable = true;
-        }
-
-        private void Start()
-        {
-            _shopAssistant = FindObjectOfType<ShopAssistant>();
-            _adsManager = FindObjectOfType<AdsManager>();
-
-            _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
-            _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
-            _mainMenuButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
-
-            if (_retryButton == null)
-            {
-                return;
-            }
-
-            var sessionScore = GetSession()?.GetScore();
-            if (sessionScore == null || sessionScore < GainLifeCost)
-            {
-                _retryButton.interactable = false;
-            }
+            if (_tutorialButton != null)
+                _tutorialButton.interactable = true;
         }
 
         private GameSession GetSession()
@@ -175,6 +151,61 @@ namespace Menus
 
             var session = sessions.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
             return session;
+        }
+
+        private void LoadLevel(int sceneIndex = SceneIndexes.FirstLevel)
+        {
+            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+
+            StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
+
+            var scenePersists = FindObjectsOfType<ScenePersist>();
+            if (scenePersists != null)
+            {
+                foreach (var scenePersist in scenePersists)
+                {
+                    foreach (Transform child in scenePersist.transform)
+                    {
+                        Destroy(child.gameObject);
+                    }
+                }
+            }
+
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(sceneIndex);
+
+            var session = FindObjectOfType<GameSession>();
+            var settings = FindObjectOfType<GameSettings>();
+            if (settings != null && session != null)
+            {
+                settings.StoredData.Score += session.GetScore();
+                settings.StoreUserData();
+            }
+
+            session.ClearScore();
+            session.GainLife(3);
+            Destroy(session);
+        }
+
+        private void Start()
+        {
+            _shopAssistant = FindObjectOfType<ShopAssistant>();
+            _adsManager = FindObjectOfType<AdsManager>();
+
+            _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
+            _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
+            _mainMenuButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
+            _tutorialButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Tutorial"));
+
+            if (_retryButton == null)
+            {
+                return;
+            }
+
+            var sessionScore = GetSession()?.GetScore();
+            if (sessionScore == null || sessionScore < GainLifeCost)
+            {
+                _retryButton.interactable = false;
+            }
         }
     }
 }

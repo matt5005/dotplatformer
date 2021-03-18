@@ -7,6 +7,7 @@ public class ShopAssistant : MonoBehaviour
     [SerializeField] public GameObject PanelMain;
     [SerializeField] public GameObject PanelOptions;
     [SerializeField] public GameObject PanelShop;
+    [SerializeField] public GameObject PanelNewGame;
 
     private const int EnemySkinCost = 12500;
     private const int PlayerSkinCost = 15750;
