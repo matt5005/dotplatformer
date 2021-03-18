@@ -110,7 +110,10 @@ public class ShopAssistant : MonoBehaviour
     public void UpdateScoreText()
     {
         var score = _gameSettings.StoredData.Score;
-        playerScore.text = score.ToString();
+        if (playerScore != null)
+        {
+            playerScore.text = score.ToString();
+        }
     }
 
     private void Start()
