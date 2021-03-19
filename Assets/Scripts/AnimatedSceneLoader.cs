@@ -61,11 +61,13 @@ public class AnimatedSceneLoader : MonoBehaviour
 
     private void HideAnimatedScene(Animator animator)
     {
+        Debug.Log("Transition animation started");
         animator.SetTrigger("Start");
     }
 
     private void UnvailAnimatedScene(Animator animator)
     {
+        Debug.Log("Transition animation end / unvail");
         animator.SetTrigger("End");
     }
 

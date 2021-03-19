@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class InstructionPoint : FloatingItem
@@ -50,15 +49,17 @@ public class InstructionPoint : FloatingItem
     {
         if (_instructionsAssistant == null)
         {
+            Debug.LogWarning($"No {nameof(InstructionsAssistant)} assigned");
+            return;
+        }
+        else if (capsuleCollider?.enabled != true)
+        {
+            _instructionsAssistant.HideInstructions();
             return;
         }
 
         _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
-        StartCoroutine(DisableInstructionsForTwentySeconds());
-    }
 
-    private IEnumerator DisableInstructionsForTwentySeconds()
-    {
         capsuleCollider.enabled = false;
         _spriteRenderer.color = Color.grey;
 
@@ -66,10 +67,5 @@ public class InstructionPoint : FloatingItem
         {
             instructionPointToActivate.Activate();
         }
-
-        yield return new WaitForSeconds(timeToReload);
-
-        _spriteRenderer.color = _defaultColor;
-        capsuleCollider.enabled = true;
     }
 }
