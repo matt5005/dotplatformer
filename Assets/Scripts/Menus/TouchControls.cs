@@ -53,6 +53,9 @@ public class TouchControls : MonoBehaviour
         }
 
         if (_joystick.Horizontal != 0f)
-            player.Move(new Vector2(_joystick.Horizontal * Time.deltaTime, 0f));
+        {
+            var speed = Mathf.Clamp(_joystick.Horizontal * Time.deltaTime, -1f, 1f);
+            player.Move(new Vector2(speed, 0f));
+        }
     }
 }
