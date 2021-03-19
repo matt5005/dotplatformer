@@ -84,8 +84,12 @@ namespace Common
         private void Start()
         {
             var savedData = LoadSavedData();
-
             StoredData = savedData ?? new SavedData();
+
+            if(savedData == null)
+            {
+                StoreUserData();
+            }
         }
     }
 }
