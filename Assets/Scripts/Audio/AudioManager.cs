@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
+    public const int DefaultVolume = 5;
+
     public static AudioManager Instance;
 
     public Sound[] Sounds;
@@ -71,7 +73,7 @@ public class AudioManager : MonoBehaviour
 
     private void Play(string soundName, string volumeKey, string muteKey)
     {
-        if (PlayerPrefs.GetInt(muteKey) == 0)
+        if (PlayerPrefs.HasKey(muteKey) && PlayerPrefs.GetInt(muteKey) == 0)
         {
             return;
         }
@@ -88,7 +90,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        var volume = PlayerPrefs.GetInt(volumeKey) / 10f;
+        float volume = PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) / 10f : DefaultVolume;
         sound.Source.volume = volume;
         sound.Source.Play();
     }
