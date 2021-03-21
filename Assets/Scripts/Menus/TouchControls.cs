@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class TouchControls : MonoBehaviour
 {
-    private Joystick _joystick;
-    private PauseAssistant _pauseAssistant;
+    private const float MovementSpeed = 1f;
+
+    private bool _isMovingLeft;
+    private bool _isMovingRight;
 
     public void Attack()
     {
@@ -28,34 +30,56 @@ public class TouchControls : MonoBehaviour
         player.Jump();
     }
 
+    public void MoveLeftDown()
+    {
+        _isMovingLeft = true;
+    }
+
+    public void MoveLeftUp()
+    {
+        _isMovingLeft = false;
+    }
+
+    public void MoveRightDown()
+    {
+        _isMovingRight = true;
+    }
+
+    public void MoveRightUp()
+    {
+        _isMovingRight = false;
+    }
+
     public void Pause()
     {
-        if (_pauseAssistant == null)
+        var assistant = FindObjectOfType<PauseAssistant>();
+        if (assistant != null)
         {
-            return;
+            assistant.PauseGame();
         }
-
-        _pauseAssistant.PauseGame();
     }
 
     private void Start()
     {
-        _joystick = FindObjectOfType<Joystick>();
-        _pauseAssistant = FindObjectOfType<PauseAssistant>();
+        _isMovingLeft = _isMovingRight = false;
     }
 
     private void Update()
     {
         var player = FindObjectOfType<Player>();
-        if (player == null || _joystick == null)
+        if (player == null)
         {
             return;
         }
 
-        if (_joystick.Horizontal != 0f)
+        if (_isMovingLeft)
         {
-            var speed = Mathf.Clamp(_joystick.Horizontal * Time.deltaTime, -1f, 1f);
-            player.Move(new Vector2(speed, 0f));
+            player.Move(new Vector2(-MovementSpeed, 0f));
+        }
+
+        if (_isMovingRight)
+        {
+            player.Move(new Vector2(MovementSpeed, 0f));
         }
     }
 }

@@ -117,7 +117,7 @@ namespace Entities.Player
 
             Rigidbody.velocity = new Vector2(speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
 
-            if (Mathf.Abs(direction.x) > 0f)
+            if (Mathf.Abs(direction.x) > MovementMagnitudeThreshold)
             {
                 _wasPreviouslyMovingRight = direction.x > 0;
             }
