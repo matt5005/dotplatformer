@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.Audio;
-using Assets.Scripts.Entities;
 using Assets.Scripts.Menus;
 using System.Collections;
 using System.Linq;
@@ -18,18 +17,18 @@ namespace Assets.Scripts.Entities.Player
 
         private static readonly int Hurt = Animator.StringToHash("Hurt");
 
-        [Header("Input controls")]
-        private InputMaster _controls;
-
         private Button _attackButton;
 
         private bool _canMove = true;
-        private bool _wasPreviouslyMovingRight;
+
+        [Header("Input controls")]
+        private InputMaster _controls;
 
         private GameSession _gameSession;
         private Vector2 _movementDirection = Vector2.zero;
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
+        private bool _wasPreviouslyMovingRight;
 
         [SerializeField]
         private int attackCost = 150;
@@ -77,11 +76,6 @@ namespace Assets.Scripts.Entities.Player
             attackReady.Propel(new Vector2(boltPropelPower * (_wasPreviouslyMovingRight ? 1 : -1), 0f));
 
             _gameSession.SpendScore(attackCost);
-        }
-
-        public void ClearMovementData()
-        {
-            _movementDirection = Vector2.zero;
         }
 
         public void Jump()
