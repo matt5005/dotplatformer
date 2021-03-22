@@ -93,10 +93,10 @@ Material:
     m_Colors:
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
     - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _FaceColor: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 1}
+    - _FaceColor: {r: 0.047058824, g: 0.96862745, b: 0.8156863, a: 0.8}
     - _GlowColor: {r: 1, g: 0.18279758, b: 0, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0, g: 0.65882355, b: 0.54901963, a: 1}
+    - _OutlineColor: {r: 0, g: 0.65882355, b: 0.54901963, a: 0.8}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
