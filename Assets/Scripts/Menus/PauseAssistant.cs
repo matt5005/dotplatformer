@@ -7,14 +7,21 @@ namespace Assets.Scripts.Menus
     {
         private const float PauseGameSpeedValue = 0f;
 
+        private InputMaster _controls;
         private GameSession _gameSession;
         private float _gameSpeed;
 
         [SerializeField]
-        private GameObject pausePanel;
+        private Menu menu;
 
         [SerializeField]
-        private Menu menu;
+        private GameObject pausePanel;
+
+        public void GoToMainMenu()
+        {
+            _gameSession.gameSpeed = _gameSpeed;
+            menu.MainMenu();
+        }
 
         public void PauseGame()
         {
@@ -32,16 +39,23 @@ namespace Assets.Scripts.Menus
             pausePanel.SetActive(false);
         }
 
-        public void GoToMainMenu()
+        private void PauseUnpauseOnOneKey()
         {
-            _gameSession.gameSpeed = _gameSpeed;
-            menu.MainMenu();
+            if (pausePanel.activeInHierarchy)
+            {
+                UnPauseGame();
+                return;
+            }
+            PauseGame();
         }
 
         private void Start()
         {
             _gameSession = FindObjectOfType<GameSession>();
             _gameSpeed = _gameSession.gameSpeed;
+
+            _controls = new InputMaster();
+            _controls.Player.Pause.performed += _ => PauseUnpauseOnOneKey();
         }
     }
 }
