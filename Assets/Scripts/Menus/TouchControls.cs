@@ -35,12 +35,6 @@ public class TouchControls : MonoBehaviour
         _movementDirectionCoefficient = isMovingRight ? 1 : -1;
     }
 
-    public void StopMovement()
-    {
-        Debug.Log("Stopped character movement");
-        _movementDirectionCoefficient = 0;
-    }
-
     public void Pause()
     {
         var assistant = FindObjectOfType<PauseAssistant>();
@@ -50,6 +44,21 @@ public class TouchControls : MonoBehaviour
         }
 
         assistant.PauseGame();
+    }
+
+    public void StopMovement()
+    {
+        Debug.Log("Stopped character movement");
+        _movementDirectionCoefficient = 0;
+    }
+
+    private void Awake()
+    {
+        if (Application.platform != RuntimePlatform.Android && Application.platform != RuntimePlatform.IPhonePlayer)
+        {
+            Debug.Log($"Non-mobile platform detected ({Application.platform}), touch controls will be disabled.");
+            gameObject.SetActive(false);
+        }
     }
 
     private void Update()

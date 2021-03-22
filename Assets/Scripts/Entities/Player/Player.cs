@@ -265,7 +265,11 @@ namespace Entities.Player
             }
 
             var enoughMoney = _gameSession.GetScore();
-            _attackButton.interactable = enoughMoney >= attackCost && shallAllowAttack;
+
+            if (_attackButton != null)
+            {
+                _attackButton.interactable = enoughMoney >= attackCost && shallAllowAttack;
+            }
 
             Flip();
             UpdateState();
