@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Common
+namespace Assets.Scripts
 {
     public class ScenePersist : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace Common
                 {
                     return _instance;
                 }
-                
+
                 _instance = FindObjectOfType<ScenePersist>();
                 DontDestroyOnLoad(_instance.gameObject);
                 return _instance;

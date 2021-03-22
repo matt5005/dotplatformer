@@ -1,59 +1,62 @@
-﻿using Common;
-using Entities.Player;
+﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Entities.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class LevelFinish : MonoBehaviour
+namespace Assets.Scripts
 {
-    [SerializeField]
-    private int DestinationSceneIndex = -1;
-
-    private void OnTriggerEnter2D(Collider2D other)
+    public class LevelFinish : MonoBehaviour
     {
-        var player = FindObjectOfType<Player>();
-        if (player?.IsAlive ?? true)
+        [SerializeField]
+        private int DestinationSceneIndex = -1;
+
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            if (player != null)
+            var player = FindObjectOfType<Player>();
+            if (player?.IsAlive ?? true)
             {
-                player.CanMove = false;
-                player.IsImmune = true;
-            }
-            LoadNextLevel();
+                if (player != null)
+                {
+                    player.CanMove = false;
+                    player.IsImmune = true;
+                }
+                LoadNextLevel();
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.WinLevel);
-        }
-    }
-
-    private void Start()
-    {
-        AssignSceneRestartPoint();
-    }
-
-    private void LoadNextLevel()
-    {
-        var gameSession = FindObjectOfType<GameSession>();
-        gameSession.ClearSavedChunksAndTiles();
-
-        foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
-        {
-            foreach (Transform child in scenePersist.transform)
-            {
-                Destroy(child.gameObject);
+                AudioManager.Instance.PlaySoundEffect(Names.Sounds.WinLevel);
             }
         }
 
-        var destinationSceneIndex = DestinationSceneIndex > 0 ? DestinationSceneIndex : SceneManager.GetActiveScene().buildIndex;
-        AnimatedSceneLoader.Instance.LoadAnimatedScene(destinationSceneIndex);
-    }
-
-    private void AssignSceneRestartPoint()
-    {
-        var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-
-        var gameSettings = FindObjectOfType<GameSettings>();
-        if (gameSettings != null)
+        private void Start()
         {
-            gameSettings.restartToSceneIndex = currentSceneIndex;
+            AssignSceneRestartPoint();
+        }
+
+        private void LoadNextLevel()
+        {
+            var gameSession = FindObjectOfType<GameSession>();
+            gameSession.ClearSavedChunksAndTiles();
+
+            foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
+            {
+                foreach (Transform child in scenePersist.transform)
+                {
+                    Destroy(child.gameObject);
+                }
+            }
+
+            var destinationSceneIndex = DestinationSceneIndex > 0 ? DestinationSceneIndex : SceneManager.GetActiveScene().buildIndex;
+            AnimatedSceneLoader.Instance.LoadAnimatedScene(destinationSceneIndex);
+        }
+
+        private void AssignSceneRestartPoint()
+        {
+            var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+            var gameSettings = FindObjectOfType<GameSettings>();
+            if (gameSettings != null)
+            {
+                gameSettings.restartToSceneIndex = currentSceneIndex;
+            }
         }
     }
 }

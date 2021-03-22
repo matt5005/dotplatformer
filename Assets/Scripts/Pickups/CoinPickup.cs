@@ -1,8 +1,8 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace Pickups
+namespace Assets.Scripts.Pickups
 {
     public class CoinPickup : Pickup
     {
@@ -19,13 +19,13 @@ namespace Pickups
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
+            var isTouchingPlayer = _collider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Player));
             if (!isTouchingPlayer)
             {
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.PickupCoin);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.PickupCoin);
 
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.GainScore(amount);

@@ -1,6 +1,6 @@
-﻿namespace Common
+﻿namespace Assets.Scripts
 {
-    public static class NameConstants
+    public static class Names
     {
         public static class Layers
         {

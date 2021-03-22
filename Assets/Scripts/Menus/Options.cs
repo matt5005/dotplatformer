@@ -1,8 +1,8 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Menus
+namespace Assets.Scripts.Menus
 {
     public class Options : MonoBehaviour
     {
@@ -70,7 +70,7 @@ namespace Menus
             PlayerPrefs.SetInt(MusicVolumeKey, volume);
             Debug.Log($"Music volume: {volume}");
 
-            AudioManager.Instance.ChangeVolume(NameConstants.Music.MenuTheme, volume / 10f);
+            AudioManager.Instance.ChangeVolume(Names.Music.MenuTheme, volume / 10f);
         }
 
         public void MusicVolumeChecked(Toggle toggle)
@@ -81,14 +81,14 @@ namespace Menus
 
             if (toggle.isOn)
             {
-                AudioManager.Instance.PlayMusic(NameConstants.Music.MenuTheme);
+                AudioManager.Instance.PlayMusic(Names.Music.MenuTheme);
             }
             else
             {
-                AudioManager.Instance.Stop(NameConstants.Music.MenuTheme);
+                AudioManager.Instance.Stop(Names.Music.MenuTheme);
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
         }
 
         public void SoundEffectsVolumeChanged(Slider slider)
@@ -104,7 +104,7 @@ namespace Menus
             PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isSoundOn);
             Debug.Log($"Sound effects are {(toggle.isOn ? "on" : "off")}");
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
         }
     }
 }

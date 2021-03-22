@@ -1,139 +1,142 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ShopAssistant : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    [SerializeField] public GameObject PanelMain;
-    [SerializeField] public GameObject PanelOptions;
-    [SerializeField] public GameObject PanelShop;
-    [SerializeField] public GameObject PanelNewGame;
-
-    private const int EnemySkinCost = 12500;
-    private const int PlayerSkinCost = 15750;
-
-    private GameSettings _gameSettings;
-    private OptionsAssistant _optionsAssistant;
-
-    [SerializeField] private Button buttonEnemySkinOne;
-    [SerializeField] private Button buttonEnemySkinThree;
-    [SerializeField] private Button buttonEnemySkinTwo;
-    [SerializeField] private Button buttonPlayerSkinOne;
-    [SerializeField] private Button buttonPlayerSkinThree;
-    [SerializeField] private Button buttonPlayerSkinTwo;
-
-    [SerializeField] private Text playerScore;
-
-    public void BuyEnemySkinOne()
+    public class ShopAssistant : MonoBehaviour
     {
-        _gameSettings.SpendPoints(EnemySkinCost);
-        if (_gameSettings?.StoredData != null)
-        {
-            _gameSettings.StoredData.Purchases.IsEnemySkinOneBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 1);
-        ProcessSkinBought();
-    }
+        [SerializeField] public GameObject PanelMain;
+        [SerializeField] public GameObject PanelOptions;
+        [SerializeField] public GameObject PanelShop;
+        [SerializeField] public GameObject PanelNewGame;
 
-    public void BuyEnemySkinThree()
-    {
-        _gameSettings.SpendPoints(EnemySkinCost);
-        if (_gameSettings?.StoredData != null)
-        {
-            _gameSettings.StoredData.Purchases.IsEnemySkinThreeBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.EnemyFlySkinKey, 1);
-        ProcessSkinBought();
-    }
+        private const int EnemySkinCost = 12500;
+        private const int PlayerSkinCost = 15750;
 
-    public void BuyEnemySkinTwo()
-    {
-        _gameSettings.SpendPoints(EnemySkinCost);
-        if (_gameSettings?.StoredData != null)
-        {
-            _gameSettings.StoredData.Purchases.IsEnemySkinTwoBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 2);
-        ProcessSkinBought();
-    }
+        private GameSettings _gameSettings;
+        private OptionsAssistant _optionsAssistant;
 
-    public void BuyPlayerSkinOne()
-    {
-        _gameSettings.SpendPoints(PlayerSkinCost);
-        if (_gameSettings?.StoredData != null)
-        {
-            _gameSettings.StoredData.Purchases.IsPlayerSkinOneBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 1);
-        ProcessSkinBought();
-    }
+        [SerializeField] private Button buttonEnemySkinOne;
+        [SerializeField] private Button buttonEnemySkinThree;
+        [SerializeField] private Button buttonEnemySkinTwo;
+        [SerializeField] private Button buttonPlayerSkinOne;
+        [SerializeField] private Button buttonPlayerSkinThree;
+        [SerializeField] private Button buttonPlayerSkinTwo;
 
-    public void BuyPlayerSkinThree()
-    {
-        _gameSettings.SpendPoints(PlayerSkinCost);
-        if (_gameSettings?.StoredData != null)
-        {
-            _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 3);
-        ProcessSkinBought();
-    }
+        [SerializeField] private Text playerScore;
 
-    public void BuyPlayerSkinTwo()
-    {
-        _gameSettings.SpendPoints(PlayerSkinCost);
-        if (_gameSettings?.StoredData != null)
+        public void BuyEnemySkinOne()
         {
-            _gameSettings.StoredData.Purchases.IsPlayerSkinTwoBought = true;
-        }
-        PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 2);
-        ProcessSkinBought();
-    }
-
-    public void InvalidateButtons()
-    {
-        if (_gameSettings?.StoredData == null)
-        {
-            _gameSettings.LoadUserData();
+            _gameSettings.SpendPoints(EnemySkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsEnemySkinOneBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 1);
+            ProcessSkinBought();
         }
 
-        var isEnoughMoneyForEnemySkin = _gameSettings.StoredData.Score >= EnemySkinCost;
-        buttonEnemySkinOne.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinOneBought ?? false) || !isEnoughMoneyForEnemySkin);
-        buttonEnemySkinTwo.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinTwoBought ?? false) || !isEnoughMoneyForEnemySkin);
-        buttonEnemySkinThree.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinThreeBought ?? false) || !isEnoughMoneyForEnemySkin);
-
-        var isEnoughMoneyForPlayerSkin = _gameSettings.StoredData.Score >= PlayerSkinCost;
-        buttonPlayerSkinOne.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinOneBought ?? false) || !isEnoughMoneyForPlayerSkin);
-        buttonPlayerSkinTwo.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinTwoBought ?? false) || !isEnoughMoneyForPlayerSkin);
-        buttonPlayerSkinThree.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinThreeBought ?? false) || !isEnoughMoneyForPlayerSkin);
-    }
-
-    public void UpdateScoreText()
-    {
-        var score = _gameSettings.StoredData.Score;
-        if (playerScore != null)
+        public void BuyEnemySkinThree()
         {
-            playerScore.text = score.ToString();
+            _gameSettings.SpendPoints(EnemySkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsEnemySkinThreeBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.EnemyFlySkinKey, 1);
+            ProcessSkinBought();
         }
-    }
 
-    private void Start()
-    {
-        _gameSettings = FindObjectOfType<GameSettings>();
-        _optionsAssistant = FindObjectOfType<OptionsAssistant>();
+        public void BuyEnemySkinTwo()
+        {
+            _gameSettings.SpendPoints(EnemySkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsEnemySkinTwoBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 2);
+            ProcessSkinBought();
+        }
 
-        InvalidateButtons();
-        UpdateScoreText();
-    }
+        public void BuyPlayerSkinOne()
+        {
+            _gameSettings.SpendPoints(PlayerSkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsPlayerSkinOneBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 1);
+            ProcessSkinBought();
+        }
 
-    private void ProcessSkinBought()
-    {
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        public void BuyPlayerSkinThree()
+        {
+            _gameSettings.SpendPoints(PlayerSkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsPlayerSkinThreeBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 3);
+            ProcessSkinBought();
+        }
 
-        _gameSettings.StoreUserData();
-        InvalidateButtons();
-        UpdateScoreText();
+        public void BuyPlayerSkinTwo()
+        {
+            _gameSettings.SpendPoints(PlayerSkinCost);
+            if (_gameSettings?.StoredData != null)
+            {
+                _gameSettings.StoredData.Purchases.IsPlayerSkinTwoBought = true;
+            }
+            PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 2);
+            ProcessSkinBought();
+        }
 
-        _optionsAssistant.InvalidateSkinToggles();
+        public void InvalidateButtons()
+        {
+            if (_gameSettings?.StoredData == null)
+            {
+                _gameSettings.LoadUserData();
+            }
+
+            var isEnoughMoneyForEnemySkin = _gameSettings.StoredData.Score >= EnemySkinCost;
+            buttonEnemySkinOne.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinOneBought ?? false) || !isEnoughMoneyForEnemySkin);
+            buttonEnemySkinTwo.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinTwoBought ?? false) || !isEnoughMoneyForEnemySkin);
+            buttonEnemySkinThree.interactable = !((_gameSettings.StoredData?.Purchases.IsEnemySkinThreeBought ?? false) || !isEnoughMoneyForEnemySkin);
+
+            var isEnoughMoneyForPlayerSkin = _gameSettings.StoredData.Score >= PlayerSkinCost;
+            buttonPlayerSkinOne.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinOneBought ?? false) || !isEnoughMoneyForPlayerSkin);
+            buttonPlayerSkinTwo.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinTwoBought ?? false) || !isEnoughMoneyForPlayerSkin);
+            buttonPlayerSkinThree.interactable = !((_gameSettings.StoredData?.Purchases.IsPlayerSkinThreeBought ?? false) || !isEnoughMoneyForPlayerSkin);
+        }
+
+        public void UpdateScoreText()
+        {
+            var score = _gameSettings.StoredData.Score;
+            if (playerScore != null)
+            {
+                playerScore.text = score.ToString();
+            }
+        }
+
+        private void Start()
+        {
+            _gameSettings = FindObjectOfType<GameSettings>();
+            _optionsAssistant = FindObjectOfType<OptionsAssistant>();
+
+            InvalidateButtons();
+            UpdateScoreText();
+        }
+
+        private void ProcessSkinBought()
+        {
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+
+            _gameSettings.StoreUserData();
+            InvalidateButtons();
+            UpdateScoreText();
+
+            _optionsAssistant.InvalidateSkinToggles();
+        }
     }
 }

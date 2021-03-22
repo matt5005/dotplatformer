@@ -1,7 +1,6 @@
-﻿using Common.Levels;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
-namespace Assets.Scripts.Common.Levels.Serialization
+namespace Assets.Scripts.Levels.Serialization
 {
     public class Chunk
     {

@@ -1,77 +1,80 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
 using Entities.Enemy;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class AttackBolt : MonoBehaviour
+namespace Assets.Scripts
 {
-    [SerializeField]
-    public float LifetimeInSeconds = 2f;
-
-    [SerializeField]
-    private float SplashDamageRange = 1f;
-
-    [SerializeField]
-    private CircleCollider2D circleCollider;
-
-    [SerializeField]
-    private GameObject explosionParticleSystem;
-
-    [SerializeField]
-    private GameObject boltTrailParticleSystem;
-
-    public void Propel(Vector2 direction)
+    public class AttackBolt : MonoBehaviour
     {
-        var rigidbody = GetComponent<Rigidbody2D>();
-        rigidbody.velocity += direction;
-    }
+        [SerializeField]
+        public float LifetimeInSeconds = 2f;
 
-    private void Awake()
-    {
-        StartCoroutine(SelfdestructOnLifetimeEnd());
-    }
+        [SerializeField]
+        private float SplashDamageRange = 1f;
 
-    private IEnumerator SelfdestructOnLifetimeEnd()
-    {
-        yield return new WaitForSeconds(LifetimeInSeconds);
-        Selfdestruct();
-    }
+        [SerializeField]
+        private CircleCollider2D circleCollider;
 
-    private void Selfdestruct()
-    {
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.AttackExplode);
+        [SerializeField]
+        private GameObject explosionParticleSystem;
 
-        Destroy(gameObject);
-        var explosion = Instantiate(explosionParticleSystem, transform.position, Quaternion.identity);
-        Destroy(explosion, 1f);
+        [SerializeField]
+        private GameObject boltTrailParticleSystem;
 
-        var enemies = GetEnemiesInRange();
-        if (enemies?.Any() ?? false)
+        public void Propel(Vector2 direction)
         {
-            foreach (var enemy in enemies)
-            {
-                enemy.Stun();
-            }
+            var rigidbody = GetComponent<Rigidbody2D>();
+            rigidbody.velocity += direction;
         }
-    }
 
-    private void Update()
-    {
-        if (circleCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Enemy, NameConstants.Layers.Attack)))
+        private void Awake()
         {
+            StartCoroutine(SelfdestructOnLifetimeEnd());
+        }
+
+        private IEnumerator SelfdestructOnLifetimeEnd()
+        {
+            yield return new WaitForSeconds(LifetimeInSeconds);
             Selfdestruct();
         }
 
-        var trail = Instantiate(boltTrailParticleSystem, transform.position, Quaternion.identity);
-        Destroy(trail, 1f);
-    }
+        private void Selfdestruct()
+        {
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.AttackExplode);
 
-    private List<Enemy> GetEnemiesInRange()
-    {
-        return FindObjectsOfType<Enemy>()
-            .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SplashDamageRange)
-            .ToList();
+            Destroy(gameObject);
+            var explosion = Instantiate(explosionParticleSystem, transform.position, Quaternion.identity);
+            Destroy(explosion, 1f);
+
+            var enemies = GetEnemiesInRange();
+            if (enemies?.Any() ?? false)
+            {
+                foreach (var enemy in enemies)
+                {
+                    enemy.Stun();
+                }
+            }
+        }
+
+        private void Update()
+        {
+            if (circleCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Enemy, Names.Layers.Attack)))
+            {
+                Selfdestruct();
+            }
+
+            var trail = Instantiate(boltTrailParticleSystem, transform.position, Quaternion.identity);
+            Destroy(trail, 1f);
+        }
+
+        private List<Enemy> GetEnemiesInRange()
+        {
+            return FindObjectsOfType<Enemy>()
+                .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= SplashDamageRange)
+                .ToList();
+        }
     }
 }

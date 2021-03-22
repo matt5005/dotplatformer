@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace Entities
+namespace Assets.Scripts.Entities
 {
     public abstract class Entity : MonoBehaviour
     {
@@ -13,9 +13,13 @@ namespace Entities
         [Header("Basic attributes")]
         [SerializeField]
         protected float speed = 3.2f;
-        [FormerlySerializedAs("JumpPower")] [SerializeField]
+
+        [FormerlySerializedAs("JumpPower")]
+        [SerializeField]
         protected float jumpPower = 12f;
-        [FormerlySerializedAs("Durability")] [SerializeField]
+
+        [FormerlySerializedAs("Durability")]
+        [SerializeField]
         protected float durability = 100f;
 
         protected Animator Animator;
@@ -33,7 +37,7 @@ namespace Entities
             {
                 return;
             }
-            
+
             var directionSign = Mathf.Sign(Rigidbody.velocity.x);
             var localScale = transform.localScale;
             localScale = new Vector2(Mathf.Abs(localScale.x) * directionSign, localScale.y);

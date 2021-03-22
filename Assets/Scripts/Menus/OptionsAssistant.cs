@@ -1,186 +1,189 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Entities.Player;
 using Entities.Enemy.Types;
-using Entities.Player;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class OptionsAssistant : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    public const string PlayerSkinKey = "PlayerSkin";
-    public const string EnemyWalkerSkinKey = "EnemyWalkerSkin";
-    public const string EnemyFlySkinKey = "EnemyFlySkin";
-
-    [SerializeField] private Toggle playerSkinZeroToggle;
-    [SerializeField] private Toggle playerSkinOneToggle;
-    [SerializeField] private Toggle playerSkinTwoToggle;
-    [SerializeField] private Toggle playerSkinThreeToggle;
-
-    [SerializeField] private Toggle enemySkinWalkerZeroToggle;
-    [SerializeField] private Toggle enemySkinWalkerOneToggle;
-    [SerializeField] private Toggle enemySkinWalkerTwoToggle;
-
-    [SerializeField] private Toggle enemySkinFlyZeroToggle;
-    [SerializeField] private Toggle enemySkinFlyOneToggle;
-
-    private GameSettings _gameSettings;
-    private bool _isLockOn = false;
-
-    private void Start()
+    public class OptionsAssistant : MonoBehaviour
     {
-        _gameSettings = FindObjectOfType<GameSettings>();
-        InvalidateSkinToggles();
-        UpdateSelectionFromUserPrefs();
-    }
+        public const string PlayerSkinKey = "PlayerSkin";
+        public const string EnemyWalkerSkinKey = "EnemyWalkerSkin";
+        public const string EnemyFlySkinKey = "EnemyFlySkin";
 
-    private void UpdateSelectionFromUserPrefs()
-    {
-        var enemyWalkerSkin = PlayerPrefs.GetInt(EnemyWalkerSkinKey);
-        enemySkinWalkerOneToggle.isOn = enemyWalkerSkin == 1;
-        enemySkinWalkerTwoToggle.isOn = enemyWalkerSkin == 2;
-        enemySkinWalkerZeroToggle.isOn = !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn;
+        [SerializeField] private Toggle playerSkinZeroToggle;
+        [SerializeField] private Toggle playerSkinOneToggle;
+        [SerializeField] private Toggle playerSkinTwoToggle;
+        [SerializeField] private Toggle playerSkinThreeToggle;
 
-        var enemyFlySkin = PlayerPrefs.GetInt(EnemyFlySkinKey);
-        enemySkinFlyOneToggle.isOn = enemyFlySkin == 1;
-        enemySkinFlyZeroToggle.isOn = !enemySkinFlyOneToggle.isOn;
+        [SerializeField] private Toggle enemySkinWalkerZeroToggle;
+        [SerializeField] private Toggle enemySkinWalkerOneToggle;
+        [SerializeField] private Toggle enemySkinWalkerTwoToggle;
 
-        var playerSkin = PlayerPrefs.GetInt(PlayerSkinKey);
-        playerSkinOneToggle.isOn = playerSkin == 1;
-        playerSkinTwoToggle.isOn = playerSkin == 2;
-        playerSkinThreeToggle.isOn = playerSkin == 3;
-        playerSkinZeroToggle.isOn = !playerSkinOneToggle.isOn && !playerSkinTwoToggle.isOn && !playerSkinThreeToggle.isOn;
-    }
+        [SerializeField] private Toggle enemySkinFlyZeroToggle;
+        [SerializeField] private Toggle enemySkinFlyOneToggle;
 
-    public void InvalidateSkinToggles()
-    {
-        var purchases = _gameSettings.GetStoredData()?.Purchases;
-        if (purchases == null)
+        private GameSettings _gameSettings;
+        private bool _isLockOn = false;
+
+        private void Start()
         {
-            Debug.Log("Could not load purchases data");
-            return;
+            _gameSettings = FindObjectOfType<GameSettings>();
+            InvalidateSkinToggles();
+            UpdateSelectionFromUserPrefs();
         }
 
-        playerSkinZeroToggle.interactable = true;
-        playerSkinOneToggle.interactable = purchases.IsPlayerSkinOneBought;
-        playerSkinTwoToggle.interactable = purchases.IsPlayerSkinTwoBought;
-        playerSkinThreeToggle.interactable = purchases.IsPlayerSkinThreeBought;
-
-        enemySkinWalkerZeroToggle.interactable = true;
-        enemySkinWalkerOneToggle.interactable = purchases.IsEnemySkinOneBought;
-        enemySkinWalkerTwoToggle.interactable = purchases.IsEnemySkinTwoBought;
-
-        enemySkinFlyZeroToggle.interactable = true;
-        enemySkinFlyOneToggle.interactable = purchases.IsEnemySkinThreeBought;
-    }
-
-    public void EnemyFlySkinToggleChanged(Toggle skinToggle)
-    {
-        if (_isLockOn)
+        private void UpdateSelectionFromUserPrefs()
         {
-            return;
+            var enemyWalkerSkin = PlayerPrefs.GetInt(EnemyWalkerSkinKey);
+            enemySkinWalkerOneToggle.isOn = enemyWalkerSkin == 1;
+            enemySkinWalkerTwoToggle.isOn = enemyWalkerSkin == 2;
+            enemySkinWalkerZeroToggle.isOn = !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn;
+
+            var enemyFlySkin = PlayerPrefs.GetInt(EnemyFlySkinKey);
+            enemySkinFlyOneToggle.isOn = enemyFlySkin == 1;
+            enemySkinFlyZeroToggle.isOn = !enemySkinFlyOneToggle.isOn;
+
+            var playerSkin = PlayerPrefs.GetInt(PlayerSkinKey);
+            playerSkinOneToggle.isOn = playerSkin == 1;
+            playerSkinTwoToggle.isOn = playerSkin == 2;
+            playerSkinThreeToggle.isOn = playerSkin == 3;
+            playerSkinZeroToggle.isOn = !playerSkinOneToggle.isOn && !playerSkinTwoToggle.isOn && !playerSkinThreeToggle.isOn;
         }
 
-        if (!enemySkinFlyZeroToggle.isOn && !enemySkinFlyOneToggle.isOn)
+        public void InvalidateSkinToggles()
         {
-            skinToggle.isOn = true;
-            return;
-        }
-
-        _isLockOn = true;
-        enemySkinFlyZeroToggle.isOn = enemySkinFlyOneToggle.isOn = false;
-        skinToggle.isOn = true;
-        _isLockOn = false;
-
-        UpdateStoredEnemyFlySkinPreferences();
-
-        var enemies = FindObjectsOfType<EnemyFlying>();
-        if (enemies?.Any() ?? false)
-        {
-            foreach (var enemy in enemies)
+            var purchases = _gameSettings.GetStoredData()?.Purchases;
+            if (purchases == null)
             {
-                enemy.UpdateSkin();
+                Debug.Log("Could not load purchases data");
+                return;
             }
+
+            playerSkinZeroToggle.interactable = true;
+            playerSkinOneToggle.interactable = purchases.IsPlayerSkinOneBought;
+            playerSkinTwoToggle.interactable = purchases.IsPlayerSkinTwoBought;
+            playerSkinThreeToggle.interactable = purchases.IsPlayerSkinThreeBought;
+
+            enemySkinWalkerZeroToggle.interactable = true;
+            enemySkinWalkerOneToggle.interactable = purchases.IsEnemySkinOneBought;
+            enemySkinWalkerTwoToggle.interactable = purchases.IsEnemySkinTwoBought;
+
+            enemySkinFlyZeroToggle.interactable = true;
+            enemySkinFlyOneToggle.interactable = purchases.IsEnemySkinThreeBought;
         }
 
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
-    }
-
-    public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
-    {
-        if (_isLockOn)
+        public void EnemyFlySkinToggleChanged(Toggle skinToggle)
         {
-            return;
-        }
-
-        if (!enemySkinWalkerZeroToggle.isOn && !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn)
-        {
-            skinToggle.isOn = true;
-            return;
-        }
-
-        _isLockOn = true;
-        enemySkinWalkerZeroToggle.isOn = enemySkinWalkerOneToggle.isOn = enemySkinWalkerTwoToggle.isOn = false;
-        skinToggle.isOn = true;
-        _isLockOn = false;
-
-        UpdateStoredEnemyWalkerSkinPreferences();
-
-        var enemies = FindObjectsOfType<EnemyWalker>();
-        if (enemies?.Any() ?? false)
-        {
-            foreach (var enemy in enemies)
+            if (_isLockOn)
             {
-                enemy.UpdateSkin();
+                return;
             }
-        }
 
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
-    }
+            if (!enemySkinFlyZeroToggle.isOn && !enemySkinFlyOneToggle.isOn)
+            {
+                skinToggle.isOn = true;
+                return;
+            }
 
-    public void PlayerSkinToggleChenged(Toggle skinToggle)
-    {
-        if (_isLockOn)
-        {
-            return;
-        }
-
-        if (!playerSkinZeroToggle.isOn && !playerSkinOneToggle.isOn && !playerSkinTwoToggle.isOn && !playerSkinThreeToggle.isOn)
-        {
+            _isLockOn = true;
+            enemySkinFlyZeroToggle.isOn = enemySkinFlyOneToggle.isOn = false;
             skinToggle.isOn = true;
-            return;
+            _isLockOn = false;
+
+            UpdateStoredEnemyFlySkinPreferences();
+
+            var enemies = FindObjectsOfType<EnemyFlying>();
+            if (enemies?.Any() ?? false)
+            {
+                foreach (var enemy in enemies)
+                {
+                    enemy.UpdateSkin();
+                }
+            }
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
         }
 
-        _isLockOn = true;
-        playerSkinZeroToggle.isOn = playerSkinOneToggle.isOn = playerSkinTwoToggle.isOn = playerSkinThreeToggle.isOn = false;
-        skinToggle.isOn = true;
-        _isLockOn = false;
-
-        UpdateStoredPlayerSkinPreferences();
-
-        var player = FindObjectOfType<Player>();
-        if (player != null)
+        public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
         {
-            player.UpdateSkin();
+            if (_isLockOn)
+            {
+                return;
+            }
+
+            if (!enemySkinWalkerZeroToggle.isOn && !enemySkinWalkerOneToggle.isOn && !enemySkinWalkerTwoToggle.isOn)
+            {
+                skinToggle.isOn = true;
+                return;
+            }
+
+            _isLockOn = true;
+            enemySkinWalkerZeroToggle.isOn = enemySkinWalkerOneToggle.isOn = enemySkinWalkerTwoToggle.isOn = false;
+            skinToggle.isOn = true;
+            _isLockOn = false;
+
+            UpdateStoredEnemyWalkerSkinPreferences();
+
+            var enemies = FindObjectsOfType<EnemyWalker>();
+            if (enemies?.Any() ?? false)
+            {
+                foreach (var enemy in enemies)
+                {
+                    enemy.UpdateSkin();
+                }
+            }
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
         }
 
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Toggle);
-    }
+        public void PlayerSkinToggleChenged(Toggle skinToggle)
+        {
+            if (_isLockOn)
+            {
+                return;
+            }
 
-    private void UpdateStoredEnemyWalkerSkinPreferences()
-    {
-        var enemySkinId = enemySkinWalkerZeroToggle.isOn ? 0 : enemySkinWalkerOneToggle.isOn ? 1 : enemySkinWalkerTwoToggle.isOn ? 2 : 0;
-        PlayerPrefs.SetInt(EnemyWalkerSkinKey, enemySkinId);
-    }
+            if (!playerSkinZeroToggle.isOn && !playerSkinOneToggle.isOn && !playerSkinTwoToggle.isOn && !playerSkinThreeToggle.isOn)
+            {
+                skinToggle.isOn = true;
+                return;
+            }
 
-    private void UpdateStoredEnemyFlySkinPreferences()
-    {
-        var enemySkinId = enemySkinFlyZeroToggle.isOn ? 0 : enemySkinFlyOneToggle.isOn ? 1 : 0;
-        PlayerPrefs.SetInt(EnemyFlySkinKey, enemySkinId);
-    }
+            _isLockOn = true;
+            playerSkinZeroToggle.isOn = playerSkinOneToggle.isOn = playerSkinTwoToggle.isOn = playerSkinThreeToggle.isOn = false;
+            skinToggle.isOn = true;
+            _isLockOn = false;
 
-    private void UpdateStoredPlayerSkinPreferences()
-    {
-        var playerSkinId = playerSkinZeroToggle.isOn ? 0 : playerSkinOneToggle.isOn ? 1 : playerSkinTwoToggle.isOn ? 2 : playerSkinThreeToggle.isOn ? 3 : 0;
-        PlayerPrefs.SetInt(PlayerSkinKey, playerSkinId);
+            UpdateStoredPlayerSkinPreferences();
+
+            var player = FindObjectOfType<Player>();
+            if (player != null)
+            {
+                player.UpdateSkin();
+            }
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+        }
+
+        private void UpdateStoredEnemyWalkerSkinPreferences()
+        {
+            var enemySkinId = enemySkinWalkerZeroToggle.isOn ? 0 : enemySkinWalkerOneToggle.isOn ? 1 : enemySkinWalkerTwoToggle.isOn ? 2 : 0;
+            PlayerPrefs.SetInt(EnemyWalkerSkinKey, enemySkinId);
+        }
+
+        private void UpdateStoredEnemyFlySkinPreferences()
+        {
+            var enemySkinId = enemySkinFlyZeroToggle.isOn ? 0 : enemySkinFlyOneToggle.isOn ? 1 : 0;
+            PlayerPrefs.SetInt(EnemyFlySkinKey, enemySkinId);
+        }
+
+        private void UpdateStoredPlayerSkinPreferences()
+        {
+            var playerSkinId = playerSkinZeroToggle.isOn ? 0 : playerSkinOneToggle.isOn ? 1 : playerSkinTwoToggle.isOn ? 2 : playerSkinThreeToggle.isOn ? 3 : 0;
+            PlayerPrefs.SetInt(PlayerSkinKey, playerSkinId);
+        }
     }
 }

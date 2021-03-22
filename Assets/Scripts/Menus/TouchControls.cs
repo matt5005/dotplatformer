@@ -1,79 +1,82 @@
-﻿using Entities.Player;
+﻿using Assets.Scripts.Entities.Player;
 using UnityEngine;
 
-public class TouchControls : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    private const float MovementSpeed = 1f;
-
-    private int _movementDirectionCoefficient = 0;
-
-    public void Attack()
+    public class TouchControls : MonoBehaviour
     {
-        var player = FindObjectOfType<Player>();
-        if (player == null)
+        private const float MovementSpeed = 1f;
+
+        private int _movementDirectionCoefficient = 0;
+
+        public void Attack()
         {
-            return;
+            var player = FindObjectOfType<Player>();
+            if (player == null)
+            {
+                return;
+            }
+
+            player.Attack();
         }
 
-        player.Attack();
-    }
-
-    public void Jump()
-    {
-        var player = FindObjectOfType<Player>();
-        if (player == null)
+        public void Jump()
         {
-            return;
+            var player = FindObjectOfType<Player>();
+            if (player == null)
+            {
+                return;
+            }
+
+            player.Jump();
         }
 
-        player.Jump();
-    }
-
-    public void Move(bool isMovingRight)
-    {
-        Debug.Log($"Start moving character to the {(isMovingRight ? "right" : "left")}");
-        _movementDirectionCoefficient = isMovingRight ? 1 : -1;
-    }
-
-    public void Pause()
-    {
-        var assistant = FindObjectOfType<PauseAssistant>();
-        if (assistant == null)
+        public void Move(bool isMovingRight)
         {
-            return;
+            Debug.Log($"Start moving character to the {(isMovingRight ? "right" : "left")}");
+            _movementDirectionCoefficient = isMovingRight ? 1 : -1;
         }
 
-        assistant.PauseGame();
-    }
-
-    public void StopMovement()
-    {
-        Debug.Log("Stopped character movement");
-        _movementDirectionCoefficient = 0;
-    }
-
-    private void Awake()
-    {
-        if (Application.platform != RuntimePlatform.Android && Application.platform != RuntimePlatform.IPhonePlayer)
+        public void Pause()
         {
-            Debug.Log($"Non-mobile platform detected ({Application.platform}), touch controls will be disabled.");
-            gameObject.SetActive(false);
-        }
-    }
+            var assistant = FindObjectOfType<PauseAssistant>();
+            if (assistant == null)
+            {
+                return;
+            }
 
-    private void Update()
-    {
-        if (_movementDirectionCoefficient == 0)
-        {
-            return;
+            assistant.PauseGame();
         }
 
-        var player = FindObjectOfType<Player>();
-        if (player == null)
+        public void StopMovement()
         {
-            return;
+            Debug.Log("Stopped character movement");
+            _movementDirectionCoefficient = 0;
         }
 
-        player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
+        private void Awake()
+        {
+            if (Application.platform != RuntimePlatform.Android && Application.platform != RuntimePlatform.IPhonePlayer)
+            {
+                Debug.Log($"Non-mobile platform detected ({Application.platform}), touch controls will be disabled.");
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void Update()
+        {
+            if (_movementDirectionCoefficient == 0)
+            {
+                return;
+            }
+
+            var player = FindObjectOfType<Player>();
+            if (player == null)
+            {
+                return;
+            }
+
+            player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
+        }
     }
 }

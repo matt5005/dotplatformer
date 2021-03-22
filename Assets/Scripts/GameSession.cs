@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.Common.Levels.Serialization;
+﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Levels.Serialization;
 using System;
 using System.Collections;
 using System.Linq;
@@ -8,7 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
-namespace Common
+namespace Assets.Scripts
 {
     public class GameSession : MonoBehaviour
     {
@@ -39,7 +40,7 @@ namespace Common
         [SerializeField]
         private int PlayerLifes = 3;
 
-        public bool IsChunksAndTilesDataSaved => (_entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null);
+        public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null;
 
         public DateTime SessionCreatedTime { get; } = DateTime.Now;
 
@@ -119,7 +120,7 @@ namespace Common
         {
             _gamesPlayed++;
             var settings = FindObjectOfType<GameSettings>();
-            if(settings?.StoredData == null)
+            if (settings?.StoredData == null)
             {
                 return;
             }
@@ -160,7 +161,7 @@ namespace Common
             }
             else
             {
-                AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHitMusic);
+                AudioManager.Instance.PlaySoundEffect(Names.Sounds.EnemyHitMusic);
                 PlayerLoseLife();
                 LoseMenu();
             }
@@ -207,7 +208,7 @@ namespace Common
                     }
                 }
 
-                if (this.SessionCreatedTime != minDate)
+                if (SessionCreatedTime != minDate)
                 {
                     return;
                 }

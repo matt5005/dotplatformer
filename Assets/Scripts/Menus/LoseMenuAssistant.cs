@@ -1,27 +1,29 @@
-﻿using Common;
-using System.Linq;
+﻿using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class LoseMenuAssistant : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    [SerializeField]
-    private TextMeshProUGUI _textScore;
-
-    public void UpdateScore()
+    public class LoseMenuAssistant : MonoBehaviour
     {
-        var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
-        if (session == null)
+        [SerializeField]
+        private TextMeshProUGUI _textScore;
+
+        public void UpdateScore()
         {
-            _textScore.text = string.Empty;
+            var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
+            if (session == null)
+            {
+                _textScore.text = string.Empty;
+            }
+
+            var score = session.GetScore();
+            _textScore.text = score.ToString();
         }
 
-        var score = session.GetScore();
-        _textScore.text = score.ToString();
-    }
-
-    private void Start()
-    {
-        UpdateScore();
+        private void Start()
+        {
+            UpdateScore();
+        }
     }
 }

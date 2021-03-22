@@ -1,30 +1,33 @@
 ﻿using UnityEngine;
 
-public class FloatingItem : MonoBehaviour
+namespace Assets.Scripts
 {
-    [SerializeField]
-    private float VerticalAmplitude = 0.2f;
-
-    [SerializeField]
-    private float Step = 0.5f;
-
-    private float _currentDisplacement;
-    private bool _isRising = true;
-    private Vector3 _initialPosition;
-
-    protected void Initialize()
+    public class FloatingItem : MonoBehaviour
     {
-        _initialPosition = transform.position;
-    }
+        [SerializeField]
+        private float VerticalAmplitude = 0.2f;
 
-    private void Update()
-    {
-        _currentDisplacement += (_isRising ? Step : -Step) * Time.deltaTime;
-        if (Mathf.Abs(_currentDisplacement) > VerticalAmplitude)
+        [SerializeField]
+        private float Step = 0.5f;
+
+        private float _currentDisplacement;
+        private bool _isRising = true;
+        private Vector3 _initialPosition;
+
+        protected void Initialize()
         {
-            _isRising = !_isRising;
+            _initialPosition = transform.position;
         }
 
-        transform.position = new Vector3(_initialPosition.x, _initialPosition.y + _currentDisplacement, _initialPosition.z);
+        private void Update()
+        {
+            _currentDisplacement += (_isRising ? Step : -Step) * Time.deltaTime;
+            if (Mathf.Abs(_currentDisplacement) > VerticalAmplitude)
+            {
+                _isRising = !_isRising;
+            }
+
+            transform.position = new Vector3(_initialPosition.x, _initialPosition.y + _currentDisplacement, _initialPosition.z);
+        }
     }
 }

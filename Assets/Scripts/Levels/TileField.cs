@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Common.Levels
+﻿namespace Assets.Scripts.Levels
 {
     public class TileField
     {
@@ -15,8 +15,8 @@
             private set
             {
                 _index = value;
-                Y = (value / 10) - 1;
-                X = (value % 10) - 1;
+                Y = value / 10 - 1;
+                X = value % 10 - 1;
             }
         }
 

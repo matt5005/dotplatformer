@@ -1,4 +1,4 @@
-namespace Common
+namespace Assets.Scripts
 {
     public static class SceneIndexes
     {

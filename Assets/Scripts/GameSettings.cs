@@ -1,12 +1,11 @@
-﻿using Assets.Scripts;
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace Common
+namespace Assets.Scripts
 {
     public class GameSettings : MonoBehaviour
     {
@@ -35,7 +34,7 @@ namespace Common
 
         public SavedData GetStoredData()
         {
-            if(StoredData == null)
+            if (StoredData == null)
             {
                 LoadUserData();
             }
@@ -86,7 +85,7 @@ namespace Common
             var savedData = LoadSavedData();
             StoredData = savedData ?? new SavedData();
 
-            if(savedData == null)
+            if (savedData == null)
             {
                 StoreUserData();
             }

@@ -1,12 +1,14 @@
-﻿using Common;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class LoseMenuMusicPlayer : MonoBehaviour
+namespace Assets.Scripts.Audio
 {
-    private void Start()
+    public class LoseMenuMusicPlayer : MonoBehaviour
     {
-        AudioManager.Instance.Stop(NameConstants.Music.GameTheme);
-        AudioManager.Instance.Stop(NameConstants.Music.MenuTheme);
-        AudioManager.Instance.PlayMusic(NameConstants.Music.LoseTheme);
+        private void Start()
+        {
+            AudioManager.Instance.Stop(Names.Music.GameTheme);
+            AudioManager.Instance.Stop(Names.Music.MenuTheme);
+            AudioManager.Instance.PlayMusic(Names.Music.LoseTheme);
+        }
     }
 }

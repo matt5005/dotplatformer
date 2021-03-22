@@ -1,21 +1,25 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Menus;
+using UnityEngine;
 
-public class PlayerIdle : MonoBehaviour
+namespace Assets.Scripts.Entities.Player
 {
-    [Header("Skins")]
-    [SerializeField]
-    protected RuntimeAnimatorController[] animatorControllers;
-
-    private void Start()
+    public class PlayerIdle : MonoBehaviour
     {
-        UpdateSkin();
-    }
+        [Header("Skins")]
+        [SerializeField]
+        protected RuntimeAnimatorController[] animatorControllers;
 
-    public void UpdateSkin()
-    {
-        var animator = GetComponent<Animator>();
+        private void Start()
+        {
+            UpdateSkin();
+        }
 
-        var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
-        animator.runtimeAnimatorController = animatorControllers[skinIndex];
+        public void UpdateSkin()
+        {
+            var animator = GetComponent<Animator>();
+
+            var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
+            animator.runtimeAnimatorController = animatorControllers[skinIndex];
+        }
     }
 }

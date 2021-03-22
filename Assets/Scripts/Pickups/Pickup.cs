@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Pickups
+namespace Assets.Scripts.Pickups
 {
     public class Pickup : MonoBehaviour
     {

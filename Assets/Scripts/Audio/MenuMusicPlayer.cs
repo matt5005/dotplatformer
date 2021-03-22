@@ -1,33 +1,35 @@
-﻿using Common;
-using Menus;
+﻿using Assets.Scripts.Menus;
 using UnityEngine;
 
-public class MenuMusicPlayer : MonoBehaviour
+namespace Assets.Scripts.Audio
 {
-    private void Start()
+    public class MenuMusicPlayer : MonoBehaviour
     {
-        AudioManager.Instance.Stop(NameConstants.Music.LoseTheme);
-        AudioManager.Instance.Stop(NameConstants.Music.GameTheme);
-        AudioManager.Instance.PlayMusic(NameConstants.Music.MenuTheme);
-
-        if (!PlayerPrefs.HasKey(Options.IsMusicVolumeOnKey))
+        private void Start()
         {
-            PlayerPrefs.SetInt(Options.IsMusicVolumeOnKey, 1);
-        }
+            AudioManager.Instance.Stop(Names.Music.LoseTheme);
+            AudioManager.Instance.Stop(Names.Music.GameTheme);
+            AudioManager.Instance.PlayMusic(Names.Music.MenuTheme);
 
-        if (!PlayerPrefs.HasKey(Options.MusicVolumeKey))
-        {
-            PlayerPrefs.SetInt(Options.MusicVolumeKey, 5);
-        }
+            if (!PlayerPrefs.HasKey(Options.IsMusicVolumeOnKey))
+            {
+                PlayerPrefs.SetInt(Options.IsMusicVolumeOnKey, 1);
+            }
 
-        if (!PlayerPrefs.HasKey(Options.AreSoundEffectsVolumeOnKey))
-        {
-            PlayerPrefs.SetInt(Options.AreSoundEffectsVolumeOnKey, 1);
-        }
+            if (!PlayerPrefs.HasKey(Options.MusicVolumeKey))
+            {
+                PlayerPrefs.SetInt(Options.MusicVolumeKey, 5);
+            }
 
-        if (!PlayerPrefs.HasKey(Options.SoundEffectsVolumeKey))
-        {
-            PlayerPrefs.SetInt(Options.SoundEffectsVolumeKey, 5);
+            if (!PlayerPrefs.HasKey(Options.AreSoundEffectsVolumeOnKey))
+            {
+                PlayerPrefs.SetInt(Options.AreSoundEffectsVolumeOnKey, 1);
+            }
+
+            if (!PlayerPrefs.HasKey(Options.SoundEffectsVolumeKey))
+            {
+                PlayerPrefs.SetInt(Options.SoundEffectsVolumeKey, 5);
+            }
         }
     }
 }

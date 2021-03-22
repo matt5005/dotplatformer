@@ -1,42 +1,45 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InstructionsAssistant : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    [SerializeField]
-    private GameObject instructionsPanel;
-
-    [SerializeField]
-    private Text instructionsText;
-
-    [SerializeField]
-    [Range(0.00f, 1.00f)]
-    private float instructionsMenuGameSpeed = 0f;
-
-    private GameSession _gameSession;
-    private float _gameSpeed;
-
-    private void Start()
+    public class InstructionsAssistant : MonoBehaviour
     {
-        _gameSession = FindObjectOfType<GameSession>();
-        _gameSpeed = _gameSession.gameSpeed;
-    }
+        [SerializeField]
+        private GameObject instructionsPanel;
 
-    public void ShowInstuction(string text, int fontSize)
-    {
-        instructionsPanel.SetActive(true);
-        instructionsText.text = text;
-        instructionsText.fontSize = fontSize;
+        [SerializeField]
+        private Text instructionsText;
 
-        _gameSession.gameSpeed = instructionsMenuGameSpeed;
-    }
+        [SerializeField]
+        [Range(0.00f, 1.00f)]
+        private float instructionsMenuGameSpeed = 0f;
 
-    public void HideInstructions()
-    {
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        private GameSession _gameSession;
+        private float _gameSpeed;
 
-        _gameSession.gameSpeed = _gameSpeed;
-        instructionsPanel.SetActive(false);
+        private void Start()
+        {
+            _gameSession = FindObjectOfType<GameSession>();
+            _gameSpeed = _gameSession.gameSpeed;
+        }
+
+        public void ShowInstuction(string text, int fontSize)
+        {
+            instructionsPanel.SetActive(true);
+            instructionsText.text = text;
+            instructionsText.fontSize = fontSize;
+
+            _gameSession.gameSpeed = instructionsMenuGameSpeed;
+        }
+
+        public void HideInstructions()
+        {
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+
+            _gameSession.gameSpeed = _gameSpeed;
+            instructionsPanel.SetActive(false);
+        }
     }
 }

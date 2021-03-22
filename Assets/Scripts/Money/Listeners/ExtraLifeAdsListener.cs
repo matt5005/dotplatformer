@@ -1,8 +1,7 @@
-﻿using Common;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Advertisements;
 
-namespace Assets.Scripts.Money
+namespace Assets.Scripts.Money.Listeners
 {
     internal class ExtraLifeAdsListener : IUnityAdsListener
     {

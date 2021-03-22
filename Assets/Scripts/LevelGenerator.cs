@@ -1,13 +1,13 @@
-﻿using Assets.Scripts.Common.Levels.Serialization;
+﻿using Assets.Scripts.Entities.Player;
+using Assets.Scripts.Levels;
+using Assets.Scripts.Levels.Serialization;
+using Assets.Scripts.Pickups;
 using Cinemachine;
-using Common.Levels;
 using Entities.Enemy.Types;
-using Entities.Player;
-using Pickups;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-namespace Common
+namespace Assets.Scripts
 {
     public class LevelGenerator : MonoBehaviour
     {
@@ -62,7 +62,7 @@ namespace Common
             for (var index = 0; index < middle.Tiles.Count; index++)
             {
                 var tile = middle.Tiles[index];
-                var x = (index % 10) + 10;
+                var x = index % 10 + 10;
                 var y = index / 10;
 
                 DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
@@ -76,7 +76,7 @@ namespace Common
             for (var index = 0; index < exit.Tiles.Count; index++)
             {
                 var tile = exit.Tiles[index];
-                var x = (index % 10) + 20;
+                var x = index % 10 + 20;
                 var y = index / 10;
 
                 DrawTileByType(tile, x, 9 - y, ignoreScenePersists);

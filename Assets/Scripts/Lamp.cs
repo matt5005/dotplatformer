@@ -1,42 +1,44 @@
-﻿using Common;
-using Entities.Player;
+﻿using Assets.Scripts.Entities.Player;
 using System;
 using UnityEngine;
 
-public class Lamp : MonoBehaviour
+namespace Assets.Scripts
 {
-    public DateTime? ActivationTime { get; private set; } = null;
-
-    [SerializeField]
-    private GameObject lights;
-
-    private CircleCollider2D _radarCollider;
-
-    private void Start()
+    public class Lamp : MonoBehaviour
     {
-        _radarCollider = GetComponent<CircleCollider2D>();
-    }
+        public DateTime? ActivationTime { get; private set; } = null;
 
-    public void Deactivate()
-    {
-        lights.SetActive(false);
-        ActivationTime = null;
-    }
+        [SerializeField]
+        private GameObject lights;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        var isPlayerInRange = _radarCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Player));
-        if (!isPlayerInRange)
+        private CircleCollider2D _radarCollider;
+
+        private void Start()
         {
-            return;
+            _radarCollider = GetComponent<CircleCollider2D>();
         }
 
-        if (!FindObjectOfType<Player>().IsAlive)
+        public void Deactivate()
         {
-            return;
+            lights.SetActive(false);
+            ActivationTime = null;
         }
 
-        lights.SetActive(true);
-        ActivationTime = DateTime.Now;
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            var isPlayerInRange = _radarCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Player));
+            if (!isPlayerInRange)
+            {
+                return;
+            }
+
+            if (!FindObjectOfType<Player>().IsAlive)
+            {
+                return;
+            }
+
+            lights.SetActive(true);
+            ActivationTime = DateTime.Now;
+        }
     }
 }

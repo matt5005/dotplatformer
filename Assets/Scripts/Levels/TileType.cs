@@ -1,4 +1,4 @@
-﻿namespace Common.Levels
+﻿namespace Assets.Scripts.Levels
 {
     public enum TileType
     {

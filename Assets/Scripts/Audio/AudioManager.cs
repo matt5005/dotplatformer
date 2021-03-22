@@ -1,97 +1,99 @@
-﻿using Assets.Scripts.Audio;
-using Menus;
+﻿using Assets.Scripts.Menus;
 using System;
 using UnityEngine;
 
-public class AudioManager : MonoBehaviour
+namespace Assets.Scripts.Audio
 {
-    public const int DefaultVolume = 5;
-
-    public static AudioManager Instance;
-
-    public Sound[] Sounds;
-
-    public void ChangeVolume(string soundName, float volume)
+    public class AudioManager : MonoBehaviour
     {
-        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
-        if (sound == null)
+        public const int DefaultVolume = 5;
+
+        public static AudioManager Instance;
+
+        public Sound[] Sounds;
+
+        public void ChangeVolume(string soundName, float volume)
         {
-            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
-            return;
+            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            if (sound == null)
+            {
+                Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
+                return;
+            }
+
+            sound.Source.volume = volume;
         }
 
-        sound.Source.volume = volume;
-    }
-
-    public void PlayMusic(string soundName)
-    {
-        Play(soundName, Options.MusicVolumeKey, Options.IsMusicVolumeOnKey);
-    }
-
-    public void PlaySoundEffect(string soundName)
-    {
-        Play(soundName, Options.SoundEffectsVolumeKey, Options.AreSoundEffectsVolumeOnKey);
-    }
-
-    public void Stop(string soundName)
-    {
-        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
-        if (sound == null)
+        public void PlayMusic(string soundName)
         {
-            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
-            return;
+            Play(soundName, Options.MusicVolumeKey, Options.IsMusicVolumeOnKey);
         }
 
-        sound.Source.Stop();
-    }
-
-    private void Awake()
-    {
-        Instantiate();
-
-        foreach (var sound in Sounds)
+        public void PlaySoundEffect(string soundName)
         {
-            sound.Source = gameObject.AddComponent<AudioSource>();
-            sound.Source.clip = sound.Clip;
-            sound.Source.pitch = sound.Pitch;
-            sound.Source.loop = sound.IsLooped;
-        }
-    }
-
-    private void Instantiate()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-        DontDestroyOnLoad(gameObject);
-    }
-
-    private void Play(string soundName, string volumeKey, string muteKey)
-    {
-        if (PlayerPrefs.HasKey(muteKey) && PlayerPrefs.GetInt(muteKey) == 0)
-        {
-            return;
+            Play(soundName, Options.SoundEffectsVolumeKey, Options.AreSoundEffectsVolumeOnKey);
         }
 
-        var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
-        if (sound == null)
+        public void Stop(string soundName)
         {
-            Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
-            return;
+            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            if (sound == null)
+            {
+                Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
+                return;
+            }
+
+            sound.Source.Stop();
         }
 
-        if (sound.Source.isPlaying)
+        private void Awake()
         {
-            return;
+            Instantiate();
+
+            foreach (var sound in Sounds)
+            {
+                sound.Source = gameObject.AddComponent<AudioSource>();
+                sound.Source.clip = sound.Clip;
+                sound.Source.pitch = sound.Pitch;
+                sound.Source.loop = sound.IsLooped;
+            }
         }
 
-        float volume = PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) / 10f : DefaultVolume;
-        sound.Source.volume = volume;
-        sound.Source.Play();
+        private void Instantiate()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+            DontDestroyOnLoad(gameObject);
+        }
+
+        private void Play(string soundName, string volumeKey, string muteKey)
+        {
+            if (PlayerPrefs.HasKey(muteKey) && PlayerPrefs.GetInt(muteKey) == 0)
+            {
+                return;
+            }
+
+            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            if (sound == null)
+            {
+                Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
+                return;
+            }
+
+            if (sound.Source.isPlaying)
+            {
+                return;
+            }
+
+            float volume = PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) / 10f : DefaultVolume;
+            sound.Source.volume = volume;
+            sound.Source.Play();
+        }
     }
 }

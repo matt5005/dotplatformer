@@ -1,45 +1,47 @@
-﻿using Common;
-using Menus;
+﻿using Assets.Scripts.Audio;
 using UnityEngine;
 
-public class PauseAssistant : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    private const float PauseGameSpeedValue = 0f;
-
-    private GameSession _gameSession;
-    private float _gameSpeed;
-
-    [SerializeField]
-    private GameObject pausePanel;
-
-    [SerializeField]
-    private Menu menu;
-
-    public void PauseGame()
+    public class PauseAssistant : MonoBehaviour
     {
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        private const float PauseGameSpeedValue = 0f;
 
-        _gameSession.gameSpeed = PauseGameSpeedValue;
-        pausePanel.SetActive(true);
-    }
+        private GameSession _gameSession;
+        private float _gameSpeed;
 
-    public void UnPauseGame()
-    {
-        AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+        [SerializeField]
+        private GameObject pausePanel;
 
-        _gameSession.gameSpeed = _gameSpeed;
-        pausePanel.SetActive(false);
-    }
+        [SerializeField]
+        private Menu menu;
 
-    public void GoToMainMenu()
-    {
-        _gameSession.gameSpeed = _gameSpeed;
-        menu.MainMenu();
-    }
+        public void PauseGame()
+        {
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
-    private void Start()
-    {
-        _gameSession = FindObjectOfType<GameSession>();
-        _gameSpeed = _gameSession.gameSpeed;
+            _gameSession.gameSpeed = PauseGameSpeedValue;
+            pausePanel.SetActive(true);
+        }
+
+        public void UnPauseGame()
+        {
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+
+            _gameSession.gameSpeed = _gameSpeed;
+            pausePanel.SetActive(false);
+        }
+
+        public void GoToMainMenu()
+        {
+            _gameSession.gameSpeed = _gameSpeed;
+            menu.MainMenu();
+        }
+
+        private void Start()
+        {
+            _gameSession = FindObjectOfType<GameSession>();
+            _gameSpeed = _gameSession.gameSpeed;
+        }
     }
 }

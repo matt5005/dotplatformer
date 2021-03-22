@@ -1,10 +1,11 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Money;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Menus
+namespace Assets.Scripts.Menus
 {
     public class Menu : MonoBehaviour
     {
@@ -16,7 +17,7 @@ namespace Menus
 
         public void MainMenu()
         {
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
@@ -36,7 +37,7 @@ namespace Menus
             _shopAssistant.PanelOptions.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void OptionsOpen()
@@ -44,7 +45,7 @@ namespace Menus
             _shopAssistant.PanelMain.SetActive(false);
             _shopAssistant.PanelOptions.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void NewGameClose()
@@ -52,7 +53,7 @@ namespace Menus
             _shopAssistant.PanelNewGame.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void NewGameOpen()
@@ -60,12 +61,12 @@ namespace Menus
             _shopAssistant.PanelMain.SetActive(false);
             _shopAssistant.PanelNewGame.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void Quit()
         {
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
             Application.Quit();
         }
 
@@ -74,7 +75,7 @@ namespace Menus
             _shopAssistant.PanelShop.SetActive(false);
             _shopAssistant.PanelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void ShopOpen()
@@ -82,7 +83,7 @@ namespace Menus
             _shopAssistant.PanelMain.SetActive(false);
             _shopAssistant.PanelShop.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
         }
 
         public void StartFirstLevel()
@@ -104,7 +105,7 @@ namespace Menus
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             session.SpendScore(GainLifeCost);
@@ -113,14 +114,14 @@ namespace Menus
             {
                 assistant.UpdateScore();
             }
-            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraLife);
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Money.Listeners.RewardType.ExtraLife);
         }
 
         public void WatchAdToGetMoney()
         {
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
-            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraMoney);
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Money.Listeners.RewardType.ExtraMoney);
         }
 
         private IEnumerator DisableSceneTransitionButtonsForThreeSeconds()
@@ -164,7 +165,7 @@ namespace Menus
 
         private void LoadLevel(int sceneIndex = SceneIndexes.FirstLevel)
         {
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 

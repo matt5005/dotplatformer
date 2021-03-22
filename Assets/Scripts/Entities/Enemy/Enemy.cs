@@ -1,4 +1,5 @@
-﻿using Common;
+﻿using Assets.Scripts;
+using Assets.Scripts.Entities;
 using UnityEngine;
 
 namespace Entities.Enemy
@@ -23,7 +24,7 @@ namespace Entities.Enemy
             protected set
             {
                 _isStunned = value;
-                gameObject.layer = LayerMask.NameToLayer(value ? NameConstants.Layers.StunnedEnemy : NameConstants.Layers.Enemy);
+                gameObject.layer = LayerMask.NameToLayer(value ? Names.Layers.StunnedEnemy : Names.Layers.Enemy);
             }
         }
 

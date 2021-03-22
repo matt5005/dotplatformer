@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Common.Levels
+﻿namespace Assets.Scripts.Levels
 {
     public enum ChunkEntryType
     {

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Menus;
+using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace Entities.Enemy.Types

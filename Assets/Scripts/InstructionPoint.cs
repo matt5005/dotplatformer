@@ -1,71 +1,50 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Menus;
+using UnityEngine;
 using UnityEngine.UI;
 
-public class InstructionPoint : FloatingItem
+namespace Assets.Scripts
 {
-    [SerializeField]
-    private Text instructions;
-
-    [SerializeField]
-    private CapsuleCollider2D capsuleCollider;
-
-    [SerializeField]
-    private float timeToReload = 20f;
-
-    [SerializeField]
-    private Color disabledColor = Color.grey;
-
-    [SerializeField]
-    private bool isEnabled = true;
-
-    [SerializeField]
-    private InstructionPoint instructionPointToActivate = null;
-
-    private InstructionsAssistant _instructionsAssistant;
-    private SpriteRenderer _spriteRenderer;
-    private Color _defaultColor;
-
-    public void Activate()
+    public class InstructionPoint : FloatingItem
     {
-        capsuleCollider.enabled = true;
-        _spriteRenderer.color = _defaultColor;
-    }
+        [SerializeField]
+        private Text instructions;
 
-    private void Start()
-    {
-        Initialize();
+        [SerializeField]
+        private CapsuleCollider2D capsuleCollider;
 
-        _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
-        _spriteRenderer = GetComponent<SpriteRenderer>();
-        _defaultColor = _spriteRenderer.color;
+        [SerializeField]
+        private InstructionPoint instructionPointToActivate = null;
 
-        if (!isEnabled)
+        private InstructionsAssistant _instructionsAssistant;
+
+        public void Activate()
         {
-            _spriteRenderer.color = disabledColor;
-        }
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (_instructionsAssistant == null)
-        {
-            Debug.LogWarning($"No {nameof(InstructionsAssistant)} assigned");
-            return;
-        }
-        else if (capsuleCollider?.enabled != true)
-        {
-            return;
+            capsuleCollider.enabled = true;
         }
 
-        _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
-
-        if (instructionPointToActivate != null)
+        private void Start()
         {
-            instructionPointToActivate.Activate();
+            Initialize();
+
+            _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
         }
 
-        capsuleCollider.enabled = false;
-        _spriteRenderer.color = Color.grey;
-        Destroy(gameObject);
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (_instructionsAssistant == null)
+            {
+                Debug.LogWarning($"No {nameof(InstructionsAssistant)} assigned");
+                return;
+            }
+
+            _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
+
+            if (instructionPointToActivate != null)
+            {
+                instructionPointToActivate.Activate();
+            }
+
+            Destroy(gameObject);
+        }
     }
 }

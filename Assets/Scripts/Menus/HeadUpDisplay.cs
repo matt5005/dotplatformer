@@ -1,22 +1,24 @@
-﻿using Common;
-using System.Linq;
+﻿using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class HeadUpDisplay : MonoBehaviour
+namespace Assets.Scripts.Menus
 {
-    [SerializeField]
-    private TextMeshProUGUI TextLives;
-
-    [SerializeField]
-    private TextMeshProUGUI TextScore;
-
-    private void Start()
+    public class HeadUpDisplay : MonoBehaviour
     {
-        var gameSessions = FindObjectsOfType<GameSession>();
-        var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
+        [SerializeField]
+        private TextMeshProUGUI TextLives;
 
-        TextLives.text = session.GetLifes().ToString();
-        TextScore.text = session.GetScore().ToString();
+        [SerializeField]
+        private TextMeshProUGUI TextScore;
+
+        private void Start()
+        {
+            var gameSessions = FindObjectsOfType<GameSession>();
+            var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
+
+            TextLives.text = session.GetLifes().ToString();
+            TextScore.text = session.GetScore().ToString();
+        }
     }
 }

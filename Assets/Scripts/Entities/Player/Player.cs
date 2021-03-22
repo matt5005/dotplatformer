@@ -1,10 +1,12 @@
-﻿using Common;
+﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Entities;
+using Assets.Scripts.Menus;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Entities.Player
+namespace Assets.Scripts.Entities.Player
 {
     public class Player : Entity
     {
@@ -60,13 +62,13 @@ namespace Entities.Player
             }
 
             var enoughMoney = _gameSession.GetScore();
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
-            if (enoughMoney < attackCost || (restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= MovementMagnitudeThreshold))
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
+            if (enoughMoney < attackCost || restrictAttackWhenStanding && isTouchingGround && _movementDirection.magnitude <= MovementMagnitudeThreshold)
             {
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.AttackShot);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.AttackShot);
 
             var attackReady = Instantiate(bolt,
                 transform.position,
@@ -89,13 +91,13 @@ namespace Entities.Player
                 return;
             }
 
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground, NameConstants.Layers.StunnedEnemy));
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground, Names.Layers.StunnedEnemy));
             if (!CanMove || !isTouchingGround)
             {
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.PlayerJump);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.PlayerJump);
 
             var velocity = Rigidbody.velocity;
             var speedHorizontalFraction = velocity.x * Time.deltaTime;
@@ -163,21 +165,21 @@ namespace Entities.Player
                 return;
             }
 
-            var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Hazards));
+            var isCollidingWithHazard = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Hazards));
             if (isCollidingWithHazard)
             {
-                AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHit);
+                AudioManager.Instance.PlaySoundEffect(Names.Sounds.EnemyHit);
                 GetDamage(HazardsDamageSustained);
                 return;
             }
 
-            var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Enemy));
+            var isCollidingWithEnemy = _playerBodyCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Enemy));
             if (!isCollidingWithEnemy)
             {
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(NameConstants.Sounds.EnemyHit);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.EnemyHit);
             GetDamage(EnemyDamageSustained);
         }
 
@@ -221,7 +223,7 @@ namespace Entities.Player
 
         private void SlowDownJump()
         {
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
             if (!isTouchingGround)
             {
                 var velocity = new Vector2(Rigidbody.velocity.x * 0.98f, Rigidbody.velocity.y);
@@ -260,7 +262,7 @@ namespace Entities.Player
             var shallAllowAttack = true;
             if (restrictAttackWhenStanding)
             {
-                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
                 shallAllowAttack = !isTouchingGround || _movementDirection.magnitude > MovementMagnitudeThreshold;
             }
 

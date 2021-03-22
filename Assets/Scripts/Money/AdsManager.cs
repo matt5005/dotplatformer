@@ -1,41 +1,43 @@
-﻿using Assets.Scripts.Money;
+﻿using Assets.Scripts.Menus;
 using Assets.Scripts.Money.Listeners;
-using Common;
 using UnityEngine;
 using UnityEngine.Advertisements;
 
-public class AdsManager : MonoBehaviour
+namespace Assets.Scripts.Money
 {
-    public const string RewardedAdPlacement = "Rewarded_Android";
-    private const string GooglePlayId = "4052461";
-
-    public void ShowRewardedAd(string placementId, RewardType rewardType)
+    public class AdsManager : MonoBehaviour
     {
-        IUnityAdsListener adsListener = null;
-        switch (rewardType)
+        public const string RewardedAdPlacement = "Rewarded_Android";
+        private const string GooglePlayId = "4052461";
+
+        public void ShowRewardedAd(string placementId, RewardType rewardType)
         {
-            case RewardType.ExtraLife:
-                {
-                    var gameSettings = FindObjectOfType<GameSettings>();
-                    var gameSession = FindObjectOfType<GameSession>();
+            IUnityAdsListener adsListener = null;
+            switch (rewardType)
+            {
+                case RewardType.ExtraLife:
+                    {
+                        var gameSettings = FindObjectOfType<GameSettings>();
+                        var gameSession = FindObjectOfType<GameSession>();
 
-                    adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
-                    break;
-                }
-            case RewardType.ExtraMoney:
-                {
-                    var gameSettings = FindObjectOfType<GameSettings>();
-                    var shopAssistant = FindObjectOfType<ShopAssistant>();
-                    adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant);
-                    break;
-                }
+                        adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
+                        break;
+                    }
+                case RewardType.ExtraMoney:
+                    {
+                        var gameSettings = FindObjectOfType<GameSettings>();
+                        var shopAssistant = FindObjectOfType<ShopAssistant>();
+                        adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant);
+                        break;
+                    }
+            }
+            Advertisement.AddListener(adsListener);
+            Advertisement.Show(placementId);
         }
-        Advertisement.AddListener(adsListener);
-        Advertisement.Show(placementId);
-    }
 
-    private void Start()
-    {
-        Advertisement.Initialize(GooglePlayId, true);
+        private void Start()
+        {
+            Advertisement.Initialize(GooglePlayId, true);
+        }
     }
 }

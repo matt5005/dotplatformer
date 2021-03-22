@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Common.Levels.Serialization
+﻿namespace Assets.Scripts.Levels.Serialization
 {
     public enum EnemyType
     {

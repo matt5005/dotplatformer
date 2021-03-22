@@ -1,4 +1,5 @@
-﻿using Common;
+﻿using Assets.Scripts;
+using Assets.Scripts.Menus;
 using UnityEngine;
 
 namespace Entities.Enemy.Types
@@ -23,13 +24,13 @@ namespace Entities.Enemy.Types
 
         private void AdjustDirection()
         {
-            var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var areFeetTouchingGround = _feetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
             if (!areFeetTouchingGround)
             {
                 return;
             }
 
-            var isWalkingIntoWall = BodyCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var isWalkingIntoWall = BodyCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
             if (isWalkingIntoWall)
             {
                 Flip();
@@ -42,7 +43,7 @@ namespace Entities.Enemy.Types
                 return;
             }
 
-            var isGroundInFront = groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(NameConstants.Layers.Ground));
+            var isGroundInFront = groundScannerCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
             if (isGroundInFront)
             {
                 return;
