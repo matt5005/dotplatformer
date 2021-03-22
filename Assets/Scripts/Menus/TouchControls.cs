@@ -5,8 +5,7 @@ public class TouchControls : MonoBehaviour
 {
     private const float MovementSpeed = 1f;
 
-    private bool _isMovingLeft;
-    private bool _isMovingRight;
+    private int _movementDirectionCoefficient = 0;
 
     public void Attack()
     {
@@ -30,56 +29,42 @@ public class TouchControls : MonoBehaviour
         player.Jump();
     }
 
-    public void MoveLeftDown()
+    public void Move(bool isMovingRight)
     {
-        _isMovingLeft = true;
+        Debug.Log($"Start moving character to the {(isMovingRight ? "right" : "left")}");
+        _movementDirectionCoefficient = isMovingRight ? 1 : -1;
     }
 
-    public void MoveLeftUp()
+    public void StopMovement()
     {
-        _isMovingLeft = false;
-    }
-
-    public void MoveRightDown()
-    {
-        _isMovingRight = true;
-    }
-
-    public void MoveRightUp()
-    {
-        _isMovingRight = false;
+        Debug.Log("Stopped character movement");
+        _movementDirectionCoefficient = 0;
     }
 
     public void Pause()
     {
         var assistant = FindObjectOfType<PauseAssistant>();
-        if (assistant != null)
+        if (assistant == null)
         {
-            assistant.PauseGame();
+            return;
         }
-    }
 
-    private void Start()
-    {
-        _isMovingLeft = _isMovingRight = false;
+        assistant.PauseGame();
     }
 
     private void Update()
     {
+        if (_movementDirectionCoefficient == 0)
+        {
+            return;
+        }
+
         var player = FindObjectOfType<Player>();
         if (player == null)
         {
             return;
         }
 
-        if (_isMovingLeft)
-        {
-            player.Move(new Vector2(-MovementSpeed, 0f));
-        }
-
-        if (_isMovingRight)
-        {
-            player.Move(new Vector2(MovementSpeed, 0f));
-        }
+        player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
     }
 }
