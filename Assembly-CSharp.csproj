@@ -103,6 +103,7 @@
     <Compile Include="Assets\Scripts\LevelFinish.cs" />
     <Compile Include="Assets\Scripts\Menus\HeadUpDisplay.cs" />
     <Compile Include="Assets\Scripts\Menus\InstructionsAssistant.cs" />
+    <Compile Include="Assets\Scripts\Menus\LoseMenuAssistant.cs" />
     <Compile Include="Assets\Scripts\Menus\Menu.cs" />
     <Compile Include="Assets\Scripts\Menus\Options.cs" />
     <Compile Include="Assets\Scripts\Menus\OptionsAssistant.cs" />

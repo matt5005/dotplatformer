@@ -39,13 +39,13 @@ public class LevelLibrary : MonoBehaviour
         "259,   0, 382,   0, 259, 259,   0,   0,   0,   0, " +
         "259,   0,   0,   0,   0,   0,   0, 259,   0,   0, " +
         "259,   0,   0, 382,   0,   0,   0,   0,   0,   0, " +
-        "259,   0, 259,   0,   0,   0,   0,   0,   0,   0, " +
         "259,  63, 259,   0,  63,   0,   0,   0,   0, 259, " +
+        "259, 259, 259,   0, 259,   0,   0, 259,   0, 259, " +
         "259, 259, 259, 184, 259, 184, 184, 259, 184, 259, " +
         "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
         "\"enemies\":[" +
-        "{\"horizontalPower\": 2.0, \"verticalPower\": 0.0, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 4, \"type\": 2 }," +
-        "{\"horizontalPower\": 0.8, \"verticalPower\": 0.7, \"rangeHorizontal\": 1.0, \"rangeVertical\": 1.0, \"tileX\": 2, \"tileY\": 6, \"type\": 2 }" +
+        "{\"horizontalPower\": 1.4, \"verticalPower\": 0.0, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 4, \"type\": 2 }," +
+        "{\"horizontalPower\": 0.6, \"verticalPower\": 0.7, \"rangeHorizontal\": 1.0, \"rangeVertical\": 1.0, \"tileX\": 2, \"tileY\": 6, \"type\": 2 }" +
         "]},{\"tiles\": " +
 
        "[259, 259, 259, 259, 259, 259, 259, 259, 259, 259," +

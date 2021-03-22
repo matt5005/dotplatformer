@@ -108,6 +108,11 @@ namespace Menus
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             session.SpendScore(GainLifeCost);
+            var assistant = FindObjectOfType<LoseMenuAssistant>();
+            if (assistant != null)
+            {
+                assistant.UpdateScore();
+            }
             _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Assets.Scripts.Money.Listeners.RewardType.ExtraLife);
         }
 
