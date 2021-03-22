@@ -54,7 +54,6 @@ public class InstructionPoint : FloatingItem
         }
         else if (capsuleCollider?.enabled != true)
         {
-            _instructionsAssistant.HideInstructions();
             return;
         }
 
@@ -62,6 +61,7 @@ public class InstructionPoint : FloatingItem
 
         capsuleCollider.enabled = false;
         _spriteRenderer.color = Color.grey;
+        Destroy(gameObject);
 
         if (instructionPointToActivate != null)
         {
