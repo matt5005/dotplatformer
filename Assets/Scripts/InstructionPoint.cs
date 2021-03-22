@@ -59,13 +59,13 @@ public class InstructionPoint : FloatingItem
 
         _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
 
-        capsuleCollider.enabled = false;
-        _spriteRenderer.color = Color.grey;
-        Destroy(gameObject);
-
         if (instructionPointToActivate != null)
         {
             instructionPointToActivate.Activate();
         }
+
+        capsuleCollider.enabled = false;
+        _spriteRenderer.color = Color.grey;
+        Destroy(gameObject);
     }
 }
