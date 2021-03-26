@@ -14,42 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rsKeyList:
   - metadata:
-      entityId: 877b651e-fe68-4daf-bc2f-79c51bcc2547
+      entityId: 45acc94e-3e9f-48d9-b44e-5727cd9b6097
     rs:
       key: MinAdExtraMoney
       type: int
       value: 200
   - metadata:
-      entityId: 1af8e793-72e3-4e81-80a3-b3f2588844b1
+      entityId: dad25d65-fff9-4b29-af0f-5de30fcab7de
     rs:
       key: MaxAdExtraMoney
       type: int
       value: 500
-  rsLastCachedKeyList:
   - metadata:
-      entityId: 877b651e-fe68-4daf-bc2f-79c51bcc2547
+      entityId: fad75559-dcbd-42f0-9515-f926a12c6848
     rs:
-      key: MinAdExtraMoney
+      key: DifficultyLevel
       type: int
-      value: 200
-  - metadata:
-      entityId: 1af8e793-72e3-4e81-80a3-b3f2588844b1
-    rs:
-      key: MaxAdExtraMoney
-      type: int
-      value: 500
-  configId: 34e10d37-e346-4d57-b1f2-442c1ef173c6
-  currentEnvironmentId: a670a52c-0b80-438a-9186-302d6f889391
+      value: 2
+  rsLastCachedKeyList: []
+  configId: 73184939-a1e4-48f7-abb1-dfed4e4997ae
+  currentEnvironmentId: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
   environments:
-  - id: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
-    appId: 
-    name: Release (Default)
-    description: 
-    createdAt: 2021-03-26T10:17:25Z
-    updatedAt: 2021-03-26T10:17:25Z
   - id: a670a52c-0b80-438a-9186-302d6f889391
     appId: 
     name: Development
+    description: 
+    createdAt: 2021-03-26T10:17:25Z
+    updatedAt: 2021-03-26T10:17:25Z
+  - id: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
+    appId: 
+    name: Release (Default)
     description: 
     createdAt: 2021-03-26T10:17:25Z
     updatedAt: 2021-03-26T10:17:25Z

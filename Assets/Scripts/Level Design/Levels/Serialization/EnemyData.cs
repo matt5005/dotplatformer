@@ -15,5 +15,7 @@
         public int TileY { get; set; }
 
         public EnemyType Type { get; set; }
+
+        public DifficultyLevelType Difficulty { get; set; }
     }
 }
