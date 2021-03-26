@@ -9,10 +9,15 @@ namespace Assets.Scripts.Money.Listeners
         private readonly GameSettings _gameSettings;
         private readonly ShopAssistant _shopAssistant;
 
-        public ExtraMoneyAdsListener(GameSettings gameSettings, ShopAssistant shopAssistant)
+        private readonly int _minAdExtraMoney;
+        private readonly int _maxAdExtraMoney;
+
+        public ExtraMoneyAdsListener(GameSettings gameSettings, ShopAssistant shopAssistant, int minAdExtraMoney, int maxAdExtraMoney)
         {
             _gameSettings = gameSettings;
             _shopAssistant = shopAssistant;
+            _minAdExtraMoney = minAdExtraMoney < maxAdExtraMoney ? minAdExtraMoney : maxAdExtraMoney;
+            _maxAdExtraMoney = minAdExtraMoney < maxAdExtraMoney ? maxAdExtraMoney : minAdExtraMoney;
         }
 
         public void OnUnityAdsDidError(string message)
@@ -31,7 +36,10 @@ namespace Assets.Scripts.Money.Listeners
             {
                 _gameSettings.LoadUserData();
             }
-            _gameSettings.StoredData.Score += Random.Range(350, 550);
+
+            var score = Random.Range(_minAdExtraMoney, _maxAdExtraMoney);
+            Debug.Log($"Extra money added: {score}");
+            _gameSettings.StoredData.Score += score;
             _gameSettings.StoreUserData();
 
             _shopAssistant.InvalidateButtons();

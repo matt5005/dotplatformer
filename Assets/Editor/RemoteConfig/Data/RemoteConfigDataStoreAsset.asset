@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
+  m_Name: RemoteConfigDataStoreAsset
+  m_EditorClassIdentifier: 
+  rsKeyList:
+  - metadata:
+      entityId: 877b651e-fe68-4daf-bc2f-79c51bcc2547
+    rs:
+      key: MinAdExtraMoney
+      type: int
+      value: 200
+  - metadata:
+      entityId: 1af8e793-72e3-4e81-80a3-b3f2588844b1
+    rs:
+      key: MaxAdExtraMoney
+      type: int
+      value: 500
+  rsLastCachedKeyList:
+  - metadata:
+      entityId: 877b651e-fe68-4daf-bc2f-79c51bcc2547
+    rs:
+      key: MinAdExtraMoney
+      type: int
+      value: 200
+  - metadata:
+      entityId: 1af8e793-72e3-4e81-80a3-b3f2588844b1
+    rs:
+      key: MaxAdExtraMoney
+      type: int
+      value: 500
+  configId: 34e10d37-e346-4d57-b1f2-442c1ef173c6
+  currentEnvironmentId: a670a52c-0b80-438a-9186-302d6f889391
+  environments:
+  - id: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
+    appId: 
+    name: Release (Default)
+    description: 
+    createdAt: 2021-03-26T10:17:25Z
+    updatedAt: 2021-03-26T10:17:25Z
+  - id: a670a52c-0b80-438a-9186-302d6f889391
+    appId: 
+    name: Development
+    description: 
+    createdAt: 2021-03-26T10:17:25Z
+    updatedAt: 2021-03-26T10:17:25Z
+  rulesList: []
+  lastCachedRulesList: []
+  addedRulesIDs: []
+  updatedRulesIDs: []
+  deletedRulesIDs: []

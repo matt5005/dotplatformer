@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Menus;
 using Assets.Scripts.Money.Listeners;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Advertisements;
 
@@ -9,6 +10,8 @@ namespace Assets.Scripts.Money
     {
         public const string RewardedAdPlacement = "Rewarded_Android";
         private const string GooglePlayId = "4052461";
+        private int _maxAdExtraMoney = 100;
+        private int _minAdExtraMoney = 200;
 
         public void ShowRewardedAd(string placementId, RewardType rewardType)
         {
@@ -27,7 +30,7 @@ namespace Assets.Scripts.Money
                     {
                         var gameSettings = FindObjectOfType<GameSettings>();
                         var shopAssistant = FindObjectOfType<ShopAssistant>();
-                        adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant);
+                        adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant, _minAdExtraMoney, _maxAdExtraMoney);
                         break;
                     }
             }
@@ -35,9 +38,35 @@ namespace Assets.Scripts.Money
             Advertisement.Show(placementId);
         }
 
+        private void Awake()
+        {
+            ConfigManager.FetchCompleted += UpdateConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void OnDestroy()
+        {
+            ConfigManager.FetchCompleted -= UpdateConfigManagerFetchCompleted;
+        }
+
         private void Start()
         {
             Advertisement.Initialize(GooglePlayId, true);
+        }
+
+        private void UpdateConfigManagerFetchCompleted(ConfigResponse configResponse)
+        {
+            UpdateExtraMoneyParameters(configResponse);
+        }
+
+        private void UpdateExtraMoneyParameters(ConfigResponse configResponse)
+        {
+            _minAdExtraMoney = ConfigManager.appConfig.GetInt("MinAdExtraMoney");
+            _maxAdExtraMoney = ConfigManager.appConfig.GetInt("MaxAdExtraMoney");
+
+            Debug.Log($"Ad money updated: {_minAdExtraMoney}, {_maxAdExtraMoney}");
         }
     }
 }
