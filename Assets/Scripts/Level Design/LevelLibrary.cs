@@ -1,7 +1,6 @@
 ﻿using Assets.Scripts.Levels;
 using Assets.Scripts.Levels.Serialization;
 using Newtonsoft.Json;
-using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -12,7 +11,7 @@ namespace Assets.Scripts
 
         private void Awake()
         {
-            StartCoroutine(RenderLevel());
+            RenderLevel();
         }
 
         private void Start()
@@ -24,10 +23,8 @@ namespace Assets.Scripts
             }
         }
 
-        private IEnumerator RenderLevel()
+        private void RenderLevel()
         {
-            yield return new WaitForEndOfFrame();
-
             ParseJsonIntoLevelChunks(LevelDesign.DataJson);
 
             var gameSession = FindObjectOfType<GameSession>();

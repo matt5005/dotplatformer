@@ -3,7 +3,9 @@ using Assets.Scripts.Levels;
 using Assets.Scripts.Levels.Serialization;
 using Assets.Scripts.Pickups;
 using Cinemachine;
+using Entities.Enemy;
 using Entities.Enemy.Types;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -11,6 +13,8 @@ namespace Assets.Scripts
 {
     public class LevelGenerator : MonoBehaviour
     {
+        private DifficultyLevelType _difficultyLevel { get; set; } = DifficultyLevelType.Hard;
+
         private const float ObjectOffset = 0.5f;
         private const float PlayerOffset = 1f;
 
@@ -131,6 +135,11 @@ namespace Assets.Scripts
 
         private void AddEnemy(EnemyData enemy, int x, int y)
         {
+            if ((int)enemy.Difficulty > (int)_difficultyLevel)
+            {
+                return;
+            }
+
             switch (enemy.Type)
             {
                 case EnemyType.Walker:
@@ -140,6 +149,7 @@ namespace Assets.Scripts
                         var randomFactor = Random.Range(-0.25f, 0.6f);
                         instance.SetSpeed(enemy.HorizontalPower + randomFactor);
                         instance.SetJumpPower(enemy.VerticalPower + randomFactor);
+                        instance.SetDifficultyLevel(enemy.Difficulty);
                         break;
                     }
                 case EnemyType.Flying:
@@ -150,6 +160,7 @@ namespace Assets.Scripts
                         instance.SetJumpPower(enemy.VerticalPower);
                         instance.DistanceToFlyHorizontally = enemy.RangeHorizontal;
                         instance.DistanceToFlyVertically = enemy.RangeVertical;
+                        instance.SetDifficultyLevel(enemy.Difficulty);
                         break;
                     }
             }
@@ -213,6 +224,41 @@ namespace Assets.Scripts
             var scenePersist = FindObjectOfType<ScenePersist>();
             var instance = Instantiate(obj, scenePersist.transform);
             instance.transform.position = new Vector3(x + ObjectOffset, y + 0.45f, 0);
+        }
+
+        private void Awake()
+        {
+            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void OnDestroy()
+        {
+            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+        }
+
+        private void ConfigManagerFetchCompleted(ConfigResponse obj)
+        {
+            var difficulty = ConfigManager.appConfig.GetInt("DifficultyLevel");
+            _difficultyLevel = (DifficultyLevelType)difficulty;
+
+            Debug.Log($"Read level difficulty level: {difficulty} => {_difficultyLevel}");
+
+            ClearInvalidEnemies(FindObjectsOfType<EnemyWalker>());
+            ClearInvalidEnemies(FindObjectsOfType<EnemyFlying>());
+        }
+
+        private void ClearInvalidEnemies(Enemy[] enemies)
+        {
+            foreach (var enemy in enemies)
+            {
+                if (enemy.DifficultyLevel > _difficultyLevel)
+                {
+                    DestroyImmediate(enemy.gameObject);
+                }
+            }
         }
     }
 }

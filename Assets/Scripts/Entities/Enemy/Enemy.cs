@@ -1,11 +1,14 @@
 ﻿using Assets.Scripts;
 using Assets.Scripts.Entities;
+using Assets.Scripts.Levels.Serialization;
 using UnityEngine;
 
 namespace Entities.Enemy
 {
     public abstract class Enemy : Entity
     {
+        public DifficultyLevelType DifficultyLevel { get; private set; } = DifficultyLevelType.Easy;
+
         protected const float StunTimeInSeconds = 2f;
 
         protected CapsuleCollider2D BodyCollider;
@@ -36,6 +39,11 @@ namespace Entities.Enemy
         public void SetJumpPower(float jumpValue)
         {
             jumpPower = jumpValue;
+        }
+
+        public void SetDifficultyLevel(DifficultyLevelType difficultyLevel)
+        {
+            DifficultyLevel = difficultyLevel;
         }
 
         public virtual void Stun()

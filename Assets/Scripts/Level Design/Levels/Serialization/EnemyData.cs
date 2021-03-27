@@ -1,4 +1,6 @@
-﻿namespace Assets.Scripts.Levels.Serialization
+﻿using Newtonsoft.Json;
+
+namespace Assets.Scripts.Levels.Serialization
 {
     public class EnemyData
     {
@@ -17,5 +19,8 @@
         public EnemyType Type { get; set; }
 
         public DifficultyLevelType Difficulty { get; set; }
+
+        [JsonIgnore]
+        public bool IsDestroyed { get; set; }
     }
 }

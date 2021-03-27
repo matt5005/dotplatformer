@@ -14,26 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rsKeyList:
   - metadata:
-      entityId: 45acc94e-3e9f-48d9-b44e-5727cd9b6097
+      entityId: a8868cc2-730f-4e4e-901c-bba6efd030f0
     rs:
       key: MinAdExtraMoney
       type: int
       value: 200
   - metadata:
-      entityId: dad25d65-fff9-4b29-af0f-5de30fcab7de
+      entityId: 72d30b2e-2f5f-47f2-a0f9-d2de5fbffeef
     rs:
       key: MaxAdExtraMoney
       type: int
       value: 500
   - metadata:
-      entityId: fad75559-dcbd-42f0-9515-f926a12c6848
+      entityId: 26cdc66b-acf7-49ce-a677-e5b6609c6f55
     rs:
       key: DifficultyLevel
       type: int
       value: 2
-  rsLastCachedKeyList: []
-  configId: 73184939-a1e4-48f7-abb1-dfed4e4997ae
-  currentEnvironmentId: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
+  rsLastCachedKeyList:
+  - metadata:
+      entityId: a8868cc2-730f-4e4e-901c-bba6efd030f0
+    rs:
+      key: MinAdExtraMoney
+      type: int
+      value: 200
+  - metadata:
+      entityId: 72d30b2e-2f5f-47f2-a0f9-d2de5fbffeef
+    rs:
+      key: MaxAdExtraMoney
+      type: int
+      value: 500
+  - metadata:
+      entityId: 26cdc66b-acf7-49ce-a677-e5b6609c6f55
+    rs:
+      key: DifficultyLevel
+      type: int
+      value: 2
+  configId: 34e10d37-e346-4d57-b1f2-442c1ef173c6
+  currentEnvironmentId: a670a52c-0b80-438a-9186-302d6f889391
   environments:
   - id: a670a52c-0b80-438a-9186-302d6f889391
     appId: 

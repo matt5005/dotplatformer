@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using TMPro;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
