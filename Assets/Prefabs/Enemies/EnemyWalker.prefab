@@ -402,7 +402,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0.000000008882246, y: -0.17549036}
-  m_Size: {x: 0.53, y: 0.45}
+  m_Size: {x: 0.4529617, y: 0.450001}
   m_Direction: 1
 --- !u!114 &1986750743153225635
 MonoBehaviour:
