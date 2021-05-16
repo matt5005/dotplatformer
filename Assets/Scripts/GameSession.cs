@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Audio;
 using Assets.Scripts.Levels.Serialization;
+using Cinemachine;
 using System;
 using System.Collections;
 using System.Linq;
@@ -14,6 +15,9 @@ namespace Assets.Scripts
 {
     public class GameSession : MonoBehaviour
     {
+        private const float ShakeAmplitude = 3f;
+        private const float ShakeFrequency = 0.75f;
+
         public Chunk _entryChunk;
 
         public Chunk _exitChunk;
@@ -154,7 +158,29 @@ namespace Assets.Scripts
 
         public IEnumerator ProcessPlayerInjury(float delay)
         {
+            float amplitude = 0f, frequency = 0f;
+            CinemachineBasicMultiChannelPerlin noise = null;
+            var vcam = FindObjectOfType<CinemachineVirtualCamera>();
+            if(vcam != null)
+            {
+                noise = vcam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+                if(noise != null)
+                {
+                    amplitude = noise.m_AmplitudeGain;
+                    frequency = noise.m_FrequencyGain;
+
+                    noise.m_AmplitudeGain = ShakeAmplitude;
+                    noise.m_FrequencyGain = ShakeFrequency;
+                }
+            }
+
             yield return new WaitForSecondsRealtime(delay);
+
+            if(vcam != null && noise != null)
+            {
+                noise.m_AmplitudeGain = amplitude;
+                noise.m_FrequencyGain = frequency;
+            }
 
             if (PlayerLifes > 1)
             {
