@@ -98,7 +98,7 @@
             "259,   0, 241, 259, 259,   0,   0, 259,   0,   0," +
             "259,   0, 259, 259,   0,   0,   0,   0,   0,   0," +
             "259,   0,   0,   0,   0,   0,   0,   0,   0, 259," +
-            "259,   0,   0,   0,   0,   0,   0,   0, 259, 259," +
+            "259,   0,   0,  63,   0,   0,  63,   0, 259, 259," +
             "259,   0,   0, 259,   0,   0, 259,   0,   0, 259," +
             "259, 259,   0,   0,   0,   0,   0,   0,   0, 259," +
             "259, 259, 184, 184, 184, 184, 184, 184, 184, 259, " +
@@ -447,8 +447,8 @@
             "259, 184, 184, 184, 184, 184, 184, 184, 184, 259, " +
             "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
             "\"enemies\":[" +
-            "{\"horizontalPower\": 0.0, \"verticalPower\": 0.8, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 7, \"difficulty\":0, \"type\": 2 }," +
-            "{\"horizontalPower\": 0.0, \"verticalPower\": 1.2, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 6, \"difficulty\":2, \"type\": 2 }," +
+            "{\"horizontalPower\": 0.73, \"verticalPower\": 0.8, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 3, \"tileY\": 7, \"difficulty\":0, \"type\": 2 }," +
+            "{\"horizontalPower\": 0.8, \"verticalPower\": 1.2, \"rangeHorizontal\": 2.0, \"rangeVertical\": 0.0, \"tileX\": 6, \"tileY\": 6, \"difficulty\":2, \"type\": 2 }," +
             "]}," +
 
             "{\"tiles\": " +
