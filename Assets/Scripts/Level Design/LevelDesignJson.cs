@@ -284,7 +284,7 @@
             "259, 259, 259, 259, 259, 259, 259, 259, 259, 259]," +
             "\"enemies\":[" +
             "{\"horizontalPower\": 0.3, \"verticalPower\": 0.0, \"rangeHorizontal\": 1.0, \"rangeVertical\": 0.0, \"tileX\": 2, \"tileY\": 6, \"difficulty\":0, \"type\": 2 }," +
-            "{\"horizontalPower\": 1.1, \"verticalPower\": 0.0, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.0, \"tileX\": 2, \"tileY\": 6, \"difficulty\":0, \"type\": 2 }," +
+            "{\"horizontalPower\": 1.1, \"verticalPower\": 0.0, \"rangeHorizontal\": 3.0, \"rangeVertical\": 0.0, \"tileX\": 4, \"tileY\": 4, \"difficulty\":0, \"type\": 2 }," +
             "]}," +
 
             "{\"tiles\": " +
