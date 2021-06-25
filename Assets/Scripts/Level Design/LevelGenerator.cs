@@ -45,7 +45,7 @@ namespace Assets.Scripts
         public void DrawFromChunks(Chunk entry, Chunk middle, Chunk exit)
         {
             var gameSession = FindObjectOfType<GameSession>();
-            var ignoreScenePersists = gameSession.IsChunksAndTilesDataSaved;
+            var ignoreScenePersists = !gameSession.LoadNextLevel;
             DrawFrameAndBackground(gameSession);
 
             // Entry chunk

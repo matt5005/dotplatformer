@@ -34,7 +34,7 @@ namespace Assets.Scripts
         private void LoadNextLevel()
         {
             var gameSession = FindObjectOfType<GameSession>();
-            gameSession.ClearSavedChunksAndTiles();
+            gameSession.MarkToLoadNewLevel();
 
             foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
             {

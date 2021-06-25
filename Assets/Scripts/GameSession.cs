@@ -24,6 +24,8 @@ namespace Assets.Scripts
 
         public Chunk _middleChunk;
 
+        public bool LoadNextLevel { get; set; } = true;
+
         [FormerlySerializedAs("GameSpeed")]
         [Range(0.01f, 3f)]
         [SerializeField]
@@ -79,6 +81,11 @@ namespace Assets.Scripts
             _middleChunk = null;
             _exitChunk = null;
             _backgroundTile = null;
+        }
+
+        public void MarkToLoadNewLevel()
+        {
+            LoadNextLevel = true;
         }
 
         public void ClearScore()

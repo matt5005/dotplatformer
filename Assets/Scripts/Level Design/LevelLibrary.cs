@@ -28,21 +28,94 @@ namespace Assets.Scripts
             ParseJsonIntoLevelChunks(LevelDesign.DataJson);
 
             var gameSession = FindObjectOfType<GameSession>();
+            var generator = FindObjectOfType<LevelGenerator>();
 
             var (entry, middle, exit) = gameSession.GetSavedChunks();
-            if (entry == null || middle == null || exit == null)
+            if (gameSession.LoadNextLevel || entry == null || middle == null || exit == null)
             {
-                (entry, middle, exit) = GenerateRandomLevel();
-                gameSession.SaveChunks(entry, middle, exit);
-            }
+                Chunk newEntry, newMiddle, newExit;
 
-            var generator = FindObjectOfType<LevelGenerator>();
+                do
+                {
+                    (newEntry, newMiddle, newExit) = GenerateRandomLevel();
+                    Debug.Log($"New chunks generated: #{newEntry.Id}, #{newMiddle.Id}, #{newExit.Id}");
+                }
+                while (newEntry.Id == (entry?.Id ?? -1) || newMiddle.Id == (middle?.Id ?? -1) || newExit.Id == (exit?.Id ?? -1));
+
+                gameSession.SaveChunks(newEntry, newMiddle, newExit);
+                generator.DrawFromChunks(newEntry, newMiddle, newExit);
+                gameSession.LoadNextLevel = false;
+                return;
+            }
             generator.DrawFromChunks(entry, middle, exit);
+            gameSession.LoadNextLevel = false;
         }
 
         private void ParseJsonIntoLevelChunks(string json)
         {
             _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+
+            //Entry Id update
+            if (_chunks.ChunksEntry.HighExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksEntry.HighExit.Count; i++)
+                {
+                    _chunks.ChunksEntry.HighExit[i].Id = i;
+                }
+            }
+            if (_chunks.ChunksEntry.LowExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksEntry.LowExit.Count; i++)
+                {
+                    _chunks.ChunksEntry.LowExit[i].Id = i;
+                }
+            }
+
+            //Middle Id update
+            if (_chunks.ChunksMiddle.LowEntryHighExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksMiddle.LowEntryHighExit.Count; i++)
+                {
+                    _chunks.ChunksMiddle.LowEntryHighExit[i].Id = i;
+                }
+            }
+            if (_chunks.ChunksMiddle.LowEntryLowExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksMiddle.LowEntryLowExit.Count; i++)
+                {
+                    _chunks.ChunksMiddle.LowEntryLowExit[i].Id = i;
+                }
+            }
+            if (_chunks.ChunksMiddle.HighEntryHighExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksMiddle.HighEntryHighExit.Count; i++)
+                {
+                    _chunks.ChunksMiddle.HighEntryHighExit[i].Id = i;
+                }
+            }
+            if (_chunks.ChunksMiddle.HighEntryLowExit != null)
+            {
+                for (var i = 0; i < _chunks.ChunksMiddle.HighEntryLowExit.Count; i++)
+                {
+                    _chunks.ChunksMiddle.HighEntryLowExit[i].Id = i;
+                }
+            }
+
+            //Exit Id update
+            if (_chunks.ChunksExit.LowEntry != null)
+            {
+                for (var i = 0; i < _chunks.ChunksExit.LowEntry.Count; i++)
+                {
+                    _chunks.ChunksExit.LowEntry[i].Id = i;
+                }
+            }
+            if (_chunks.ChunksExit.HighEntry != null)
+            {
+                for (var i = 0; i < _chunks.ChunksExit.HighEntry.Count; i++)
+                {
+                    _chunks.ChunksExit.HighEntry[i].Id = i;
+                }
+            }
         }
 
         private (Chunk, Chunk, Chunk) GenerateRandomLevel()
