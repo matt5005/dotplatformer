@@ -32,7 +32,7 @@ TagManager:
   - Attacks
   - StunnedEnemy
   - Instructions
-  - 
+  - BoltStain
   - 
   - 
   - 
@@ -81,4 +81,7 @@ TagManager:
     locked: 0
   - name: Attack
     uniqueID: 182280679
+    locked: 0
+  - name: AttackBoltStain
+    uniqueID: 1705837655
     locked: 0

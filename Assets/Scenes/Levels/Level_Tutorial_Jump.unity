@@ -98,7 +98,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_UseShadowmask: 1
+  m_UseShadowmask: 0
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -12803,7 +12803,7 @@ PrefabInstance:
     - target: {fileID: 6591680956589491058, guid: 88dccf35103a4654490de59cdf5a0f74,
         type: 3}
       propertyPath: m_Text
-      value: 'collect at least 150 points
+      value: 'collect at least 75 points
 
         to shoot orb
 
@@ -14313,8 +14313,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7672fa177cc2ce4a927978f80d7811c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pausePanel: {fileID: 1164965181}
   menu: {fileID: 649207222}
+  pausePanel: {fileID: 1164965181}
 --- !u!4 &2018690857
 Transform:
   m_ObjectHideFlags: 0

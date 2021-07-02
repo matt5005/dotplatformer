@@ -233,6 +233,8 @@ MonoBehaviour:
     type: 3}
   boltTrailParticleSystem: {fileID: 5492718679982210668, guid: a8015bbefd78edd4fa3b6a1d4b9390aa,
     type: 3}
+  explosionEffectLeftOnGround: {fileID: 8450500959027269993, guid: 914f07700e107b54e8fc9ce3befb1e99,
+    type: 3}
 --- !u!1 &4136809949430242978
 GameObject:
   m_ObjectHideFlags: 0

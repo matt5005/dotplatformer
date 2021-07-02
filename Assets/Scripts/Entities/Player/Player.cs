@@ -31,7 +31,7 @@ namespace Assets.Scripts.Entities.Player
         private bool _wasPreviouslyMovingRight;
 
         [SerializeField]
-        private int attackCost = 150;
+        private int attackCost = 75;
 
         [SerializeField]
         private AttackBolt bolt;
