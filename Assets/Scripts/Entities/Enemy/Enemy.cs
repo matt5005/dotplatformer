@@ -51,6 +51,8 @@ namespace Entities.Enemy
             IsStunnedState = true;
             timeStunned = 0f;
             Rigidbody.velocity = Vector2.zero;
+
+            StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));
         }
 
         protected virtual void Unstun()

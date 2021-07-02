@@ -165,29 +165,9 @@ namespace Assets.Scripts
 
         public IEnumerator ProcessPlayerInjury(float delay)
         {
-            float amplitude = 0f, frequency = 0f;
-            CinemachineBasicMultiChannelPerlin noise = null;
-            var vcam = FindObjectOfType<CinemachineVirtualCamera>();
-            if(vcam != null)
-            {
-                noise = vcam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
-                if(noise != null)
-                {
-                    amplitude = noise.m_AmplitudeGain;
-                    frequency = noise.m_FrequencyGain;
-
-                    noise.m_AmplitudeGain = ShakeAmplitude;
-                    noise.m_FrequencyGain = ShakeFrequency;
-                }
-            }
+            StartCoroutine(ScreenShake(ShakeAmplitude, ShakeFrequency, 1));
 
             yield return new WaitForSecondsRealtime(delay);
-
-            if(vcam != null && noise != null)
-            {
-                noise.m_AmplitudeGain = amplitude;
-                noise.m_FrequencyGain = frequency;
-            }
 
             if (PlayerLifes > 1)
             {
@@ -203,6 +183,33 @@ namespace Assets.Scripts
             if (TextLives != null)
             {
                 TextLives.text = PlayerLifes.ToString();
+            }
+        }
+
+        public static IEnumerator ScreenShake(float amplitudeGain, float frequencyGain, float durationInSeconds)
+        {
+            float amplitude = 0f, frequency = 0f;
+            CinemachineBasicMultiChannelPerlin noise = null;
+            var vcam = FindObjectOfType<CinemachineVirtualCamera>();
+            if (vcam != null)
+            {
+                noise = vcam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+                if (noise != null)
+                {
+                    amplitude = noise.m_AmplitudeGain;
+                    frequency = noise.m_FrequencyGain;
+
+                    noise.m_AmplitudeGain = amplitudeGain;
+                    noise.m_FrequencyGain = frequencyGain;
+                }
+            }
+
+            yield return new WaitForSecondsRealtime(durationInSeconds);
+
+            if (vcam != null && noise != null)
+            {
+                noise.m_AmplitudeGain = amplitude;
+                noise.m_FrequencyGain = frequency;
             }
         }
 
