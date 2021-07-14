@@ -271,10 +271,19 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 32566905, guid: 2ebb6869253e74042bd80cee5a4c16fe, type: 3}
+      propertyPath: m_ShadowIntensity
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 2237021349707053330, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
       propertyPath: m_PointLightOuterRadius
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2237021349707053330, guid: 2ebb6869253e74042bd80cee5a4c16fe,
+        type: 3}
+      propertyPath: m_ShadowIntensity
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2612328366689327659, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
@@ -340,6 +349,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090368160230571499, guid: 2ebb6869253e74042bd80cee5a4c16fe,
+        type: 3}
+      propertyPath: m_ShadowIntensity
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 9214310062903821840, guid: 2ebb6869253e74042bd80cee5a4c16fe,
         type: 3}
