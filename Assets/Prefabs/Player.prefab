@@ -366,12 +366,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShadowGroup: 0
-  m_HasRenderer: 0
+  m_HasRenderer: 1
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_ApplyToSortingLayers: bbd280692f722335fd2f203d9f49822c7bbe8098
-  m_ShapePath: []
-  m_ShapePathHash: 0
+  m_ShapePath:
+  - {x: -0.24810886, y: -0.50441754, z: 0}
+  - {x: 0.23927093, y: -0.49116492, z: 0}
+  - {x: 0.2326591, y: -0.37928092, z: 0}
+  - {x: 0.36031795, y: -0.28778458, z: 0}
+  - {x: 0.25192833, y: -0.17702591, z: 0}
+  - {x: 0.37234092, y: 0.028071702, z: 0}
+  - {x: 0.2817614, y: 0.18603462, z: 0}
+  - {x: 0.19844675, y: 0.16984034, z: 0}
+  - {x: 0.14753222, y: 0.03334546, z: 0}
+  - {x: 0.09893179, y: 0.08424187, z: 0}
+  - {x: -0.097783566, y: 0.08424187, z: 0}
+  - {x: -0.15564108, y: 0.035658956, z: 0}
+  - {x: -0.20655584, y: 0.16289985, z: 0}
+  - {x: -0.28311634, y: 0.18169063, z: 0}
+  - {x: -0.36392784, y: 0.024091542, z: 0}
+  - {x: -0.25052738, y: -0.17024016, z: 0}
+  - {x: -0.3762641, y: -0.29516077, z: 0}
+  - {x: -0.24184656, y: -0.3865043, z: 0}
+  m_ShapePathHash: 693819341
   m_Mesh: {fileID: 0}
-  m_InstanceId: 0
+  m_InstanceId: 33476

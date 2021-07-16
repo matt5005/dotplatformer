@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Entities.Player;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace Assets.Scripts.Menus
 {
@@ -22,6 +23,8 @@ namespace Assets.Scripts.Menus
 
         public void Jump()
         {
+            EventSystem.current.SetSelectedGameObject(null);
+
             var player = FindObjectOfType<Player>();
             if (player == null)
             {
@@ -33,6 +36,8 @@ namespace Assets.Scripts.Menus
 
         public void Move(bool isMovingRight)
         {
+            EventSystem.current.SetSelectedGameObject(null);
+
             Debug.Log($"Start moving character to the {(isMovingRight ? "right" : "left")}");
             _movementDirectionCoefficient = isMovingRight ? 1 : -1;
         }
@@ -52,6 +57,8 @@ namespace Assets.Scripts.Menus
         {
             Debug.Log("Stopped character movement");
             _movementDirectionCoefficient = 0;
+
+            EventSystem.current.SetSelectedGameObject(null);
         }
 
         private void Awake()

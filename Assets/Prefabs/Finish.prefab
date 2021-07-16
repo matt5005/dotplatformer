@@ -123,6 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8f586cc21a56c48a6a97f049c55bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DestinationSceneIndex: -1
 --- !u!1 &9131476576549141118
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,7 +178,7 @@ MonoBehaviour:
   m_UseNormalMap: 0
   m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
-  m_ShadowIntensity: 0
+  m_ShadowIntensity: 0.1
   m_ShadowVolumeIntensity: 0
   m_PointLightInnerAngle: 43
   m_PointLightOuterAngle: 360

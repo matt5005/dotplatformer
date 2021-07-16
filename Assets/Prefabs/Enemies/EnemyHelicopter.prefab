@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 6937368903631806272}
   - component: {fileID: 475538463}
   - component: {fileID: 2261282628181860057}
+  - component: {fileID: 2625007355960892186}
   m_Layer: 10
   m_Name: EnemyHelicopter
   m_TagString: Enemy
@@ -417,6 +418,36 @@ MonoBehaviour:
   moveVertically: 1
   tiltAngleOnMove: 5
   bodyCollider: {fileID: 7157425240953169730}
+--- !u!114 &2625007355960892186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4157955826993288851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShadowGroup: 0
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_ApplyToSortingLayers: 2f722335bbd280699f49822cfd2f203d7bbe8098
+  m_ShapePath:
+  - {x: -0.23827362, y: -0.25524664, z: 0}
+  - {x: 0.012915611, y: -0.28335452, z: 0}
+  - {x: 0.23194075, y: -0.25946617, z: 0}
+  - {x: 0.31052446, y: -0.05970049, z: 0}
+  - {x: 0.22771978, y: 0.11177015, z: 0}
+  - {x: -0.0018591881, y: 0.16184378, z: 0}
+  - {x: -0.2340517, y: 0.107550144, z: 0}
+  - {x: -0.29946756, y: -0.0470407, z: 0}
+  m_ShapePathHash: 783453477
+  m_Mesh: {fileID: 0}
+  m_InstanceId: 35180
 --- !u!1001 &856849249
 PrefabInstance:
   m_ObjectHideFlags: 0

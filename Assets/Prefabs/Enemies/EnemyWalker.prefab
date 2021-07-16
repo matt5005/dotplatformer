@@ -234,6 +234,7 @@ GameObject:
   - component: {fileID: 1986750743153225635}
   - component: {fileID: 6937368903631806272}
   - component: {fileID: 475538463}
+  - component: {fileID: 1841767042852518386}
   m_Layer: 10
   m_Name: EnemyWalker
   m_TagString: Enemy
@@ -455,3 +456,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c67131edcecb544caa4456cbec5f02c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1841767042852518386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4157955826993288851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShadowGroup: 0
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_ApplyToSortingLayers: 2f722335bbd280699f49822cfd2f203d7bbe8098
+  m_ShapePath:
+  - {x: -0.29794502, y: -0.4888816, z: 0}
+  - {x: -0.15978622, y: -0.4885347, z: 0}
+  - {x: -0.06895447, y: -0.4292369, z: 0}
+  - {x: 0.10158777, y: -0.4292369, z: 0}
+  - {x: 0.18500471, y: -0.49038768, z: 0}
+  - {x: 0.30165243, y: -0.49258757, z: 0}
+  - {x: 0.29993486, y: -0.3699391, z: 0}
+  - {x: 0.26100683, y: -0.3402903, z: 0}
+  - {x: 0.2980814, y: -0.29767013, z: 0}
+  - {x: 0.30535984, y: -0.024414062, z: 0}
+  - {x: 0.092321396, y: 0.10814786, z: 0}
+  - {x: -0.07265949, y: 0.11000085, z: 0}
+  - {x: -0.30535984, y: -0.024414062, z: 0}
+  - {x: -0.30252218, y: -0.29211092, z: 0}
+  - {x: -0.26174068, y: -0.33843732, z: 0}
+  - {x: -0.30066872, y: -0.35882092, z: 0}
+  m_ShapePathHash: 1894905253
+  m_Mesh: {fileID: 0}
+  m_InstanceId: 34416
