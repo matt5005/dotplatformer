@@ -15,6 +15,11 @@ namespace Assets.Scripts
     {
         private DifficultyLevelType _difficultyLevel { get; set; } = DifficultyLevelType.Hard;
 
+        private const int GameFrameStartX = -2;
+        private const int GameFrameEndX = 31;
+        private const int GameFrameStaryY = -3;
+        private const int GameFrameEndY = 11;
+
         private const float ObjectOffset = 0.5f;
         private const float PlayerOffset = 1f;
 
@@ -29,7 +34,7 @@ namespace Assets.Scripts
         [SerializeField] private Tilemap foregroundTilemap;
 
         [SerializeField] private Tilemap backgroundTilemap;
-        [SerializeField] private Tilemap backgroundElementsTilemap;
+        [SerializeField] private Tilemap foregroundBackgroundTilemap;
         [SerializeField] private Tilemap hazardsTilemap;
 
         [Header("Prefabs")]
@@ -46,7 +51,30 @@ namespace Assets.Scripts
         {
             var gameSession = FindObjectOfType<GameSession>();
             var ignoreScenePersists = !gameSession.LoadNextLevel;
-            DrawFrameAndBackground(gameSession);
+
+            var backgroundTileIndex = Random.Range(0, backgroundTiles.Length - 1);
+            int foregroundBackgroundTileIndex;
+            do
+            {
+                foregroundBackgroundTileIndex = Random.Range(0, backgroundTiles.Length - 1);
+            }
+            while (backgroundTileIndex == foregroundBackgroundTileIndex && backgroundTiles.Length > 1);
+
+            var backgroundTile = gameSession.GetSavedBackgroundTile();
+            if (backgroundTile == null)
+            {
+                backgroundTile = backgroundTiles[backgroundTileIndex];
+                gameSession.SaveBackgroundTile(backgroundTile);
+            }
+
+            var foregroundBackgroundTile = gameSession.GetSavedForegroundBackgroundTile();
+            if (foregroundBackgroundTile == null)
+            {
+                foregroundBackgroundTile = backgroundTiles[foregroundBackgroundTileIndex];
+                gameSession.SaveForegroundBackgroundTile(foregroundBackgroundTile);
+            }
+
+            DrawFrameAndBackground(gameSession, backgroundTile, foregroundBackgroundTile);
 
             // Entry chunk
             for (var index = 0; index < entry.Tiles.Count; index++)
@@ -55,7 +83,7 @@ namespace Assets.Scripts
                 var x = index % 10;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists, foregroundBackgroundTile);
             }
             foreach (var enemyData in entry.Enemies)
             {
@@ -69,7 +97,7 @@ namespace Assets.Scripts
                 var x = index % 10 + 10;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists, foregroundBackgroundTile);
             }
             foreach (var enemyData in middle.Enemies)
             {
@@ -83,7 +111,7 @@ namespace Assets.Scripts
                 var x = index % 10 + 20;
                 var y = index / 10;
 
-                DrawTileByType(tile, x, 9 - y, ignoreScenePersists);
+                DrawTileByType(tile, x, 9 - y, ignoreScenePersists, foregroundBackgroundTile);
             }
             foreach (var enemyData in exit.Enemies)
             {
@@ -91,37 +119,31 @@ namespace Assets.Scripts
             }
         }
 
-        private void DrawFrameAndBackground(GameSession gameSession)
+        private void DrawFrameAndBackground(GameSession gameSession, Tile backgroundTile, Tile foregroundBackgroundTile)
         {
-            const int StartX = -2;
-            const int EndX = 31;
-            const int StaryY = -3;
-            const int EndY = 11;
-
-            var backgroundTile = gameSession.GetSavedBackgroundTile();
-            if (backgroundTile == null)
-            {
-                backgroundTile = backgroundTiles[Random.Range(0, backgroundTiles.Length - 1)];
-                gameSession.SaveBackgroundTile(backgroundTile);
-            }
-
             // Background on game field + 1 tile extra
-            for (var x = StartX; x <= EndX; x++)
+            for (var x = GameFrameStartX; x <= GameFrameEndX; x++)
             {
-                for (var y = StaryY; y <= EndY; y++)
+                for (var y = GameFrameStaryY; y <= GameFrameEndY; y++)
                 {
                     backgroundTilemap.SetTile(new Vector3Int(x, y, 0), backgroundTile);
                 }
             }
 
             // Top and bottom horizontal frame line
-            for (var x = StartX; x <= EndX; x++)
+            for (var x = GameFrameStartX; x <= GameFrameEndX; x++)
             {
                 foregroundTilemap.SetTile(new Vector3Int(x, -3, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, -2, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, -1, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, 10, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(x, 11, 0), foregroundRuleTile);
+
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(x, -3, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(x, -2, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(x, -1, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(x, 10, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(x, 11, 0), foregroundBackgroundTile);
             }
             // Left and right vertical frame line
             for (var y = 0; y < 10; y++)
@@ -130,6 +152,11 @@ namespace Assets.Scripts
                 foregroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundRuleTile);
                 foregroundTilemap.SetTile(new Vector3Int(31, y, 0), foregroundRuleTile);
+
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(-2, y, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(-1, y, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(30, y, 0), foregroundBackgroundTile);
+                foregroundBackgroundTilemap.SetTile(new Vector3Int(31, y, 0), foregroundBackgroundTile);
             }
         }
 
@@ -166,13 +193,14 @@ namespace Assets.Scripts
             }
         }
 
-        private void DrawTileByType(TileType tileType, int x, int y, bool ignoreScenePersists)
+        private void DrawTileByType(TileType tileType, int x, int y, bool ignoreScenePersists, Tile foregroundBackgroundTile)
         {
             switch (tileType)
             {
                 case TileType.Ground:
                     {
                         foregroundTilemap.SetTile(new Vector3Int(x, y, 0), foregroundRuleTile);
+                        foregroundBackgroundTilemap.SetTile(new Vector3Int(x, y, 0), foregroundBackgroundTile);
                         break;
                     }
                 case TileType.Coin:

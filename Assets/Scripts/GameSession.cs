@@ -33,6 +33,8 @@ namespace Assets.Scripts
 
         private Tile _backgroundTile;
 
+        private Tile _foregroundBackgroundTile;
+
         private int _gamesPlayed;
 
         private int _playerScore;
@@ -47,7 +49,7 @@ namespace Assets.Scripts
         [SerializeField]
         private int PlayerLifes = 3;
 
-        public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null;
+        public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null && _foregroundBackgroundTile != null;
 
         public DateTime SessionCreatedTime { get; } = DateTime.Now;
 
@@ -81,6 +83,7 @@ namespace Assets.Scripts
             _middleChunk = null;
             _exitChunk = null;
             _backgroundTile = null;
+            _foregroundBackgroundTile = null;
         }
 
         public void MarkToLoadNewLevel()
@@ -146,6 +149,11 @@ namespace Assets.Scripts
         public Tile GetSavedBackgroundTile()
         {
             return _backgroundTile;
+        }
+
+        public Tile GetSavedForegroundBackgroundTile()
+        {
+            return _foregroundBackgroundTile;
         }
 
         public (Chunk, Chunk, Chunk) GetSavedChunks()
@@ -216,6 +224,11 @@ namespace Assets.Scripts
         public void SaveBackgroundTile(Tile tile)
         {
             _backgroundTile = tile;
+        }
+
+        public void SaveForegroundBackgroundTile(Tile tile)
+        {
+            _foregroundBackgroundTile = tile;
         }
 
         public void SaveChunks(Chunk entryChunk, Chunk middleChunk, Chunk exitChunk)

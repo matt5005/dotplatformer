@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4097294249856040334}
   - component: {fileID: 1034332445844704891}
   - component: {fileID: 1034332445844704890}
-  - component: {fileID: -4216477449543113453}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -115,33 +114,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   amount: 100
---- !u!114 &-4216477449543113453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3081133067392432228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ShadowGroup: 0
-  m_HasRenderer: 1
-  m_UseRendererSilhouette: 1
-  m_CastsShadows: 1
-  m_SelfShadows: 0
-  m_ApplyToSortingLayers: 2f722335bbd28069fd2f203d9f49822c7bbe8098
-  m_ShapePath:
-  - {x: 0.009251118, y: -0.17689204, z: 0}
-  - {x: 0.23956102, y: 0.109481126, z: 0}
-  - {x: 0.15744138, y: 0.18129043, z: 0}
-  - {x: -0.16578203, y: 0.17431687, z: 0}
-  - {x: -0.24421164, y: 0.10250755, z: 0}
-  m_ShapePathHash: 132483433
-  m_Mesh: {fileID: 0}
-  m_InstanceId: 34232
 --- !u!1 &7535798445559682693
 GameObject:
   m_ObjectHideFlags: 0

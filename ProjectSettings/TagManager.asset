@@ -52,11 +52,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: BehindBackground
-    uniqueID: 891515439
-    locked: 0
   - name: Background
     uniqueID: 1770050235
+    locked: 0
+  - name: BackgroundEffects
+    uniqueID: 3271727843
+    locked: 0
+  - name: ForegroundBackground
+    uniqueID: 891515439
     locked: 0
   - name: Hints
     uniqueID: 3212971249
