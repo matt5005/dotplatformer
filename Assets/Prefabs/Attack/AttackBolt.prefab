@@ -147,7 +147,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 182280679
-  m_SortingLayer: 10
+  m_SortingLayer: 11
   m_SortingOrder: 0
   m_Sprite: {fileID: 1226704174640407301, guid: 94e497c62731ff849aa3397043833470,
     type: 3}
@@ -213,7 +213,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.3244989
+  m_Radius: 0.4
 --- !u!114 &4237521495951672089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233,7 +233,7 @@ MonoBehaviour:
     type: 3}
   boltTrailParticleSystem: {fileID: 5492718679982210668, guid: a8015bbefd78edd4fa3b6a1d4b9390aa,
     type: 3}
-  explosionEffectLeftOnGround: {fileID: 8450500959027269993, guid: 914f07700e107b54e8fc9ce3befb1e99,
+  stunEffectOverEnemy: {fileID: 2293676664987432752, guid: 21ebe73d1cdd43b468ab51388be2ced9,
     type: 3}
 --- !u!1 &4136809949430242978
 GameObject:
@@ -420,7 +420,7 @@ PrefabInstance:
     - target: {fileID: 199926692013103888, guid: 85ab2ba31682fca4e9c1e40ea154ee43,
         type: 3}
       propertyPath: m_SortingLayer
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 85ab2ba31682fca4e9c1e40ea154ee43, type: 3}

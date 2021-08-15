@@ -51,7 +51,7 @@ namespace Entities.Enemy.Types
             }
         }
 
-        public override void Stun()
+        public override void Stun(GameObject stunEffect = null)
         {
             bodyCollider.enabled = false;
 
@@ -59,7 +59,7 @@ namespace Entities.Enemy.Types
             _defaultBodyColor = spriteRenderer.color;
             spriteRenderer.color = new Color(_defaultBodyColor.r, _defaultBodyColor.g, _defaultBodyColor.b, 0.75f);
 
-            base.Stun();
+            base.Stun(stunEffect);
         }
 
         protected override void Unstun()

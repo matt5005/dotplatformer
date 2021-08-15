@@ -46,11 +46,17 @@ namespace Entities.Enemy
             DifficultyLevel = difficultyLevel;
         }
 
-        public virtual void Stun()
+        public virtual void Stun(GameObject stunEffect = null)
         {
             IsStunnedState = true;
             timeStunned = 0f;
             Rigidbody.velocity = Vector2.zero;
+
+            if (stunEffect != null)
+            {
+                var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity);
+                Destroy(stunEffectInstance, 1f);
+            }
 
             StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));
         }

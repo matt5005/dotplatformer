@@ -24,6 +24,9 @@ namespace Assets.Scripts
         [SerializeField]
         private GameObject boltTrailParticleSystem;
 
+        [SerializeField]
+        private GameObject stunEffectOverEnemy;
+
         public void Propel(Vector2 direction)
         {
             var rigidbody = GetComponent<Rigidbody2D>();
@@ -54,7 +57,7 @@ namespace Assets.Scripts
             {
                 foreach (var enemy in enemies)
                 {
-                    enemy.Stun();
+                    enemy.Stun(stunEffectOverEnemy);
                 }
             }
         }
