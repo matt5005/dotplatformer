@@ -83,7 +83,7 @@ namespace Assets.Scripts.Menus
 
         public void OpenWebsitePrivacyPolicy()
         {
-            Application.OpenURL("PrivacyPolicyUrl");
+            Application.OpenURL(PrivacyPolicyUrl);
         }
 
         public void Quit()
