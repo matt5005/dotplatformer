@@ -2156,6 +2156,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1155469103, guid: 4ff0a8c1f360c554598e873927acb2af, type: 3}
+      propertyPath: PopupLevelInformationDisplayDuration
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2789923016355199178, guid: 4ff0a8c1f360c554598e873927acb2af,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2265,26 +2269,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: HUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_textInfo.characterCount
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_textInfo.wordCount
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_textInfo.lineCount
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
-        type: 3}
-      propertyPath: m_textInfo.pageCount
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7875677050113513145, guid: 4ff0a8c1f360c554598e873927acb2af,
         type: 3}

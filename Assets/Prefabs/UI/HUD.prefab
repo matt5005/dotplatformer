@@ -432,6 +432,7 @@ MonoBehaviour:
   TextLives: {fileID: 877658850784278808}
   TextScore: {fileID: 2654106282751810463}
   TextPopup: {fileID: 6162922652014663345}
+  PopupLevelInformationDisplayDuration: 2
 --- !u!1 &5420494677034854382
 GameObject:
   m_ObjectHideFlags: 0
