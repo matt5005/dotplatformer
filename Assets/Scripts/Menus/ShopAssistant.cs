@@ -10,6 +10,7 @@ namespace Assets.Scripts.Menus
         [SerializeField] public GameObject PanelOptions;
         [SerializeField] public GameObject PanelShop;
         [SerializeField] public GameObject PanelNewGame;
+        [SerializeField] public GameObject PanelAbout;
 
         private const int EnemySkinCost = 12500;
         private const int PlayerSkinCost = 15750;

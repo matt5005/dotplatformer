@@ -10,6 +10,7 @@ namespace Assets.Scripts.Menus
     public class Menu : MonoBehaviour
     {
         private const int GainLifeCost = 1000;
+        private const string PrivacyPolicyUrl = "https://unity3d.com/legal/privacy-policy";
 
         private AdsManager _adsManager;
         private Button _retryButton, _newGameButton, _mainMenuButton, _tutorialButton, _continueButton;
@@ -62,6 +63,27 @@ namespace Assets.Scripts.Menus
             _shopAssistant.PanelNewGame.SetActive(true);
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+        }
+
+        public void AboutOpen()
+        {
+            _shopAssistant.PanelMain.SetActive(false);
+            _shopAssistant.PanelAbout.SetActive(true);
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+        }
+
+        public void AboutClose()
+        {
+            _shopAssistant.PanelMain.SetActive(true);
+            _shopAssistant.PanelAbout.SetActive(false);
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+        }
+
+        public void OpenWebsitePrivacyPolicy()
+        {
+            Application.OpenURL("PrivacyPolicyUrl");
         }
 
         public void Quit()
