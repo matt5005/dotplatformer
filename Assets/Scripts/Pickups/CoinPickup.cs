@@ -6,16 +6,11 @@ namespace Assets.Scripts.Pickups
 {
     public class CoinPickup : Pickup
     {
+        private CircleCollider2D _collider = null;
+
         [FormerlySerializedAs("Amount")]
         [SerializeField]
         private int amount = 100;
-
-        private CircleCollider2D _collider = null;
-
-        private void Start()
-        {
-            _collider = GetComponent<CircleCollider2D>();
-        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -30,6 +25,11 @@ namespace Assets.Scripts.Pickups
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.GainScore(amount);
             base.Pick();
+        }
+
+        private void Start()
+        {
+            _collider = GetComponent<CircleCollider2D>();
         }
     }
 }
