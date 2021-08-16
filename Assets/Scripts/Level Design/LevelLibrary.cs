@@ -14,15 +14,6 @@ namespace Assets.Scripts
             RenderLevel();
         }
 
-        private void Start()
-        {
-            var gameSession = FindObjectOfType<GameSession>();
-            if (gameSession != null)
-            {
-                gameSession.GamePlayedIncrement();
-            }
-        }
-
         private void RenderLevel()
         {
             ParseJsonIntoLevelChunks(LevelDesign.DataJson);

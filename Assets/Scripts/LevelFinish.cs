@@ -13,7 +13,7 @@ namespace Assets.Scripts
         private void OnTriggerEnter2D(Collider2D other)
         {
             var player = FindObjectOfType<Player>();
-            if (player?.IsAlive ?? true)
+            if (player.IsAlive && player.CanMove)
             {
                 if (player != null)
                 {
@@ -21,6 +21,7 @@ namespace Assets.Scripts
                     player.IsImmune = true;
                 }
                 LoadNextLevel();
+                player.CanMove = false;
 
                 AudioManager.Instance.PlaySoundEffect(Names.Sounds.WinLevel);
             }
@@ -35,6 +36,8 @@ namespace Assets.Scripts
         {
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.MarkToLoadNewLevel();
+            gameSession.LevelCompletedCountIncrease();
+            Debug.Log($"Loading next level. Level counter increased to: {gameSession.GetLevelsCompleted()}");
 
             foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
             {

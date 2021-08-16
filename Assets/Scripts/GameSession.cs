@@ -35,7 +35,8 @@ namespace Assets.Scripts
 
         private Tile _foregroundBackgroundTile;
 
-        private int _gamesPlayed;
+        private int _gameSessionLevelsCompleted = 0;
+        private int _totalLevelsCompleted;
 
         private int _playerScore;
 
@@ -131,20 +132,20 @@ namespace Assets.Scripts
             }
         }
 
-        public void GamePlayedIncrement()
+        public void LevelCompletedCountIncrease()
         {
-            _gamesPlayed++;
+            _gameSessionLevelsCompleted++;
             var settings = FindObjectOfType<GameSettings>();
             if (settings?.StoredData == null)
             {
                 return;
             }
 
-            settings.StoredData.GamesPlayed = _gamesPlayed;
+            settings.StoredData.TotalLevelsCompleted = _totalLevelsCompleted + _gameSessionLevelsCompleted;
             settings.StoreUserData();
         }
 
-        public int GetGamesPlayed() => _gamesPlayed;
+        public int GetLevelsCompleted() => _gameSessionLevelsCompleted;
 
         public Tile GetSavedBackgroundTile()
         {
@@ -254,9 +255,9 @@ namespace Assets.Scripts
             if (gameSessions.Length > 1)
             {
                 var minDate = gameSessions.Min(x => x.SessionCreatedTime);
-                foreach (var settings in gameSessions)
+                foreach (var session in gameSessions)
                 {
-                    if (settings.SessionCreatedTime != minDate)
+                    if (session.SessionCreatedTime != minDate)
                     {
                         Destroy(gameObject);
                     }
@@ -279,6 +280,12 @@ namespace Assets.Scripts
             if (TextScore != null)
             {
                 TextScore.text = _playerScore.ToString();
+            }
+
+            var settings = FindObjectOfType<GameSettings>();
+            if (settings?.StoredData != null)
+            {
+                _totalLevelsCompleted = settings.StoredData.TotalLevelsCompleted;
             }
         }
 

@@ -2266,6 +2266,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
+        type: 3}
+      propertyPath: m_textInfo.characterCount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
+        type: 3}
+      propertyPath: m_textInfo.wordCount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
+        type: 3}
+      propertyPath: m_textInfo.lineCount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173691637718117797, guid: 4ff0a8c1f360c554598e873927acb2af,
+        type: 3}
+      propertyPath: m_textInfo.pageCount
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7875677050113513145, guid: 4ff0a8c1f360c554598e873927acb2af,
         type: 3}
       propertyPath: m_Camera
@@ -2740,6 +2760,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameSession
       objectReference: {fileID: 0}
+    - target: {fileID: 7196071517359900349, guid: 5594e9035624c5e42bfdc744e6ce7d54,
+        type: 3}
+      propertyPath: HUD
+      value: 
+      objectReference: {fileID: 1866985303}
     - target: {fileID: 8732131904561957009, guid: 5594e9035624c5e42bfdc744e6ce7d54,
         type: 3}
       propertyPath: m_textInfo.characterCount
@@ -3324,6 +3349,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1811246692}
   m_CullTransparentMesh: 0
+--- !u!1 &1866985303 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3049252054188431445, guid: 4ff0a8c1f360c554598e873927acb2af,
+    type: 3}
+  m_PrefabInstance: {fileID: 1155469101}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2010875953
 PrefabInstance:
   m_ObjectHideFlags: 0

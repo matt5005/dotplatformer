@@ -43,8 +43,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72354c6a44981794292e388e490385ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HUD: {fileID: 3049252054188431445, guid: 4ff0a8c1f360c554598e873927acb2af, type: 3}
+  InfoTextPopupPrefab: {fileID: 2320200202357450058, guid: 8af5198a335992042aa04a282564f9b9,
+    type: 3}
   gameSpeed: 1
-  textScore: {fileID: 0}
-  textLives: {fileID: 0}
-  HUD: {fileID: 0}
   PlayerLifes: 3
