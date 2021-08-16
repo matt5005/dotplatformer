@@ -54,7 +54,7 @@ namespace Entities.Enemy
 
             if (stunEffect != null)
             {
-                var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity);
+                var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity, transform);
                 Destroy(stunEffectInstance, StunTimeInSeconds);
             }
 
