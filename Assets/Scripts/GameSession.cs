@@ -251,6 +251,8 @@ namespace Assets.Scripts
 
         private void Awake()
         {
+            Input.backButtonLeavesApp = true;
+
             var gameSessions = FindObjectsOfType<GameSession>();
             if (gameSessions.Length > 1)
             {

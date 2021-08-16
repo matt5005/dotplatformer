@@ -67,7 +67,12 @@ namespace Assets.Scripts.Menus
         public void Quit()
         {
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
             Application.Quit();
+#endif
         }
 
         public void ShopClose()
