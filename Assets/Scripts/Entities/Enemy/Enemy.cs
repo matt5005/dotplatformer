@@ -55,7 +55,7 @@ namespace Entities.Enemy
             if (stunEffect != null)
             {
                 var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity);
-                Destroy(stunEffectInstance, 1f);
+                Destroy(stunEffectInstance, StunTimeInSeconds);
             }
 
             StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));
