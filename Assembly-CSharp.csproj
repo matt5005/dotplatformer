@@ -121,6 +121,7 @@
     <Compile Include="Assets\Scripts\SavedData.cs" />
     <Compile Include="Assets\Scripts\ScenePersist.cs" />
     <Compile Include="Assets\Scripts\Scenes.cs" />
+    <Compile Include="Assets\Scripts\ScreenCaptureAgent.cs" />
     <Compile Include="Assets\Scripts\ShopPurchases.cs" />
     <Compile Include="Assets\Scripts\TransitionAnimationType.cs" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro.cginc" />
@@ -813,6 +814,15 @@
     </Reference>
     <Reference Include="UnityEditor.UI">
       <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/UnityEditor.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Recorder.Editor">
+      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.Recorder.Editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Recorder">
+      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.Recorder.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Recorder.Base">
+      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.Recorder.Base.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

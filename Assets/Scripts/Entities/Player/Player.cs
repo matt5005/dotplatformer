@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Audio;
 using Assets.Scripts.Menus;
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -147,9 +148,21 @@ namespace Assets.Scripts.Entities.Player
                 _movementDirection = Vector2.zero;
             };
             _controls.Player.Attack.performed += _ => Attack();
+            _controls.Player.Pause.performed += _ => Pause();
 
             IsAlive = true;
             _movementDirection = Vector2.zero;
+        }
+
+        private void Pause()
+        {
+            var assistant = FindObjectOfType<PauseAssistant>();
+            if (assistant == null)
+            {
+                return;
+            }
+
+            assistant.PauseGame();
         }
 
         private void CollisionWithEnemyHandler()

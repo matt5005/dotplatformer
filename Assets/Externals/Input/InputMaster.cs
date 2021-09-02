@@ -58,7 +58,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -80,7 +80,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/s"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -91,7 +91,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/d"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -113,7 +113,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/leftArrow"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -124,7 +124,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -135,7 +135,7 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/ctrl"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Player"",
+                    ""groups"": ""Universal"",
                     ""action"": ""Attack"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -146,8 +146,35 @@ public class @InputMaster : IInputActionCollection, IDisposable
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": ""Universal"",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""MediaControl"",
+            ""id"": ""569fdec9-0e84-49c8-a754-9a931fbed248"",
+            ""actions"": [
+                {
+                    ""name"": ""ScreenCapture"",
+                    ""type"": ""Button"",
+                    ""id"": ""724816c9-0e5f-4e9e-b1a1-17aa45b6e64e"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Press""
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""51182f38-7834-4a3f-bff8-f22ad6aaadde"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Universal"",
+                    ""action"": ""ScreenCapture"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -156,8 +183,8 @@ public class @InputMaster : IInputActionCollection, IDisposable
     ],
     ""controlSchemes"": [
         {
-            ""name"": ""Player"",
-            ""bindingGroup"": ""Player"",
+            ""name"": ""Universal"",
+            ""bindingGroup"": ""Universal"",
             ""devices"": [
                 {
                     ""devicePath"": ""<Keyboard>"",
@@ -179,6 +206,9 @@ public class @InputMaster : IInputActionCollection, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+        // MediaControl
+        m_MediaControl = asset.FindActionMap("MediaControl", throwIfNotFound: true);
+        m_MediaControl_ScreenCapture = m_MediaControl.FindAction("ScreenCapture", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -281,13 +311,46 @@ public class @InputMaster : IInputActionCollection, IDisposable
         }
     }
     public PlayerActions @Player => new PlayerActions(this);
-    private int m_PlayerSchemeIndex = -1;
-    public InputControlScheme PlayerScheme
+
+    // MediaControl
+    private readonly InputActionMap m_MediaControl;
+    private IMediaControlActions m_MediaControlActionsCallbackInterface;
+    private readonly InputAction m_MediaControl_ScreenCapture;
+    public struct MediaControlActions
+    {
+        private @InputMaster m_Wrapper;
+        public MediaControlActions(@InputMaster wrapper) { m_Wrapper = wrapper; }
+        public InputAction @ScreenCapture => m_Wrapper.m_MediaControl_ScreenCapture;
+        public InputActionMap Get() { return m_Wrapper.m_MediaControl; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(MediaControlActions set) { return set.Get(); }
+        public void SetCallbacks(IMediaControlActions instance)
+        {
+            if (m_Wrapper.m_MediaControlActionsCallbackInterface != null)
+            {
+                @ScreenCapture.started -= m_Wrapper.m_MediaControlActionsCallbackInterface.OnScreenCapture;
+                @ScreenCapture.performed -= m_Wrapper.m_MediaControlActionsCallbackInterface.OnScreenCapture;
+                @ScreenCapture.canceled -= m_Wrapper.m_MediaControlActionsCallbackInterface.OnScreenCapture;
+            }
+            m_Wrapper.m_MediaControlActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @ScreenCapture.started += instance.OnScreenCapture;
+                @ScreenCapture.performed += instance.OnScreenCapture;
+                @ScreenCapture.canceled += instance.OnScreenCapture;
+            }
+        }
+    }
+    public MediaControlActions @MediaControl => new MediaControlActions(this);
+    private int m_UniversalSchemeIndex = -1;
+    public InputControlScheme UniversalScheme
     {
         get
         {
-            if (m_PlayerSchemeIndex == -1) m_PlayerSchemeIndex = asset.FindControlSchemeIndex("Player");
-            return asset.controlSchemes[m_PlayerSchemeIndex];
+            if (m_UniversalSchemeIndex == -1) m_UniversalSchemeIndex = asset.FindControlSchemeIndex("Universal");
+            return asset.controlSchemes[m_UniversalSchemeIndex];
         }
     }
     public interface IPlayerActions
@@ -296,5 +359,9 @@ public class @InputMaster : IInputActionCollection, IDisposable
         void OnMove(InputAction.CallbackContext context);
         void OnAttack(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
+    }
+    public interface IMediaControlActions
+    {
+        void OnScreenCapture(InputAction.CallbackContext context);
     }
 }
