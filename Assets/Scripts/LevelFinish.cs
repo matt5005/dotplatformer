@@ -1,5 +1,6 @@
 ﻿using Assets.Scripts.Audio;
 using Assets.Scripts.Entities.Player;
+using Assets.Scripts.Money;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,8 @@ namespace Assets.Scripts
 {
     public class LevelFinish : MonoBehaviour
     {
+        private const int ShowAdsAfterLevelsCompletedCount = 8;
+
         [SerializeField]
         private int DestinationSceneIndex = -1;
 
@@ -37,7 +40,12 @@ namespace Assets.Scripts
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.MarkToLoadNewLevel();
             gameSession.LevelCompletedCountIncrease();
-            Debug.Log($"Loading next level. Level counter increased to: {gameSession.GetLevelsCompleted()}");
+
+            var levelsCompletedCount = gameSession.GetLevelsCompleted();
+            Debug.Log($"Loading next level. Level counter increased to: {levelsCompletedCount}");
+
+            var adsManager = FindObjectOfType<AdsManager>();
+            adsManager?.ShowInterstitialAdAfterNumberOfLevelsCompleted(levelsCompletedCount);
 
             foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
             {

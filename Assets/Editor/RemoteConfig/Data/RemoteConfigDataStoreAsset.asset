@@ -14,57 +14,69 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rsKeyList:
   - metadata:
-      entityId: a8868cc2-730f-4e4e-901c-bba6efd030f0
+      entityId: 465ff16f-8957-4d56-88e5-658083590871
     rs:
       key: MinAdExtraMoney
       type: int
       value: 200
   - metadata:
-      entityId: 72d30b2e-2f5f-47f2-a0f9-d2de5fbffeef
+      entityId: 2e888e2b-4191-40f9-96e0-72719d6f0585
     rs:
       key: MaxAdExtraMoney
       type: int
       value: 500
   - metadata:
-      entityId: 26cdc66b-acf7-49ce-a677-e5b6609c6f55
+      entityId: 7235c71b-92f9-4bf3-80b4-387083d0e4ed
     rs:
       key: DifficultyLevel
       type: int
-      value: 2
+      value: 1
+  - metadata:
+      entityId: 2731a5ea-d86a-481e-a0e5-824eec3093ac
+    rs:
+      key: LevelsCompletedCapForAd
+      type: int
+      value: 1
   rsLastCachedKeyList:
   - metadata:
-      entityId: a8868cc2-730f-4e4e-901c-bba6efd030f0
+      entityId: 465ff16f-8957-4d56-88e5-658083590871
     rs:
       key: MinAdExtraMoney
       type: int
       value: 200
   - metadata:
-      entityId: 72d30b2e-2f5f-47f2-a0f9-d2de5fbffeef
+      entityId: 2e888e2b-4191-40f9-96e0-72719d6f0585
     rs:
       key: MaxAdExtraMoney
       type: int
       value: 500
   - metadata:
-      entityId: 26cdc66b-acf7-49ce-a677-e5b6609c6f55
+      entityId: 7235c71b-92f9-4bf3-80b4-387083d0e4ed
     rs:
       key: DifficultyLevel
       type: int
-      value: 2
+      value: 1
+  - metadata:
+      entityId: 2731a5ea-d86a-481e-a0e5-824eec3093ac
+    rs:
+      key: LevelsCompletedCapForAd
+      type: int
+      value: 1
   configId: 34e10d37-e346-4d57-b1f2-442c1ef173c6
   currentEnvironmentId: a670a52c-0b80-438a-9186-302d6f889391
   environments:
-  - id: a670a52c-0b80-438a-9186-302d6f889391
-    appId: 
-    name: Development
-    description: 
-    createdAt: 2021-03-26T10:17:25Z
-    updatedAt: 2021-03-26T10:17:25Z
   - id: 41551255-95ed-47b7-ab1a-fa7d7a9a1c8e
     appId: 
-    name: Release (Default)
+    name: production (Default)
     description: 
     createdAt: 2021-03-26T10:17:25Z
-    updatedAt: 2021-03-26T10:17:25Z
+    updatedAt: 2021-08-09T21:22:36Z
+  - id: a670a52c-0b80-438a-9186-302d6f889391
+    appId: 
+    name: development
+    description: 
+    createdAt: 2021-03-26T10:17:25Z
+    updatedAt: 2021-08-09T21:22:36Z
   rulesList: []
   lastCachedRulesList: []
   addedRulesIDs: []

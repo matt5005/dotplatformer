@@ -9,8 +9,10 @@ namespace Assets.Scripts.Money
     public class AdsManager : MonoBehaviour
     {
         public const string RewardedAdPlacement = "Rewarded_Android";
+        public const string InterstitialAdPlacement = "Interstitial_Android";
         private const string GooglePlayId = "4052461";
         private int _maxAdExtraMoney = 100;
+        private int _levelsCompletedCapForAd = 8;
         private int _minAdExtraMoney = 200;
 
         public void ShowRewardedAd(string placementId, RewardType rewardType)
@@ -36,6 +38,16 @@ namespace Assets.Scripts.Money
             }
             Advertisement.AddListener(adsListener);
             Advertisement.Show(placementId);
+        }
+
+        public void ShowInterstitialAdAfterNumberOfLevelsCompleted(int levelsCompleted)
+        {
+            if(levelsCompleted % _levelsCompletedCapForAd != 0)
+            {
+                return;
+            }
+
+            Advertisement.Show(InterstitialAdPlacement);
         }
 
         private void Awake()
@@ -65,8 +77,9 @@ namespace Assets.Scripts.Money
         {
             _minAdExtraMoney = ConfigManager.appConfig.GetInt("MinAdExtraMoney");
             _maxAdExtraMoney = ConfigManager.appConfig.GetInt("MaxAdExtraMoney");
+            _levelsCompletedCapForAd = ConfigManager.appConfig.GetInt("LevelsCompletedCapForAd");
 
-            Debug.Log($"Ad money updated: {_minAdExtraMoney}, {_maxAdExtraMoney}");
+            Debug.Log($"Ad money updated: {_minAdExtraMoney}, {_maxAdExtraMoney}; LevelsCompletedCapForAd: {_levelsCompletedCapForAd}");
         }
     }
 }
