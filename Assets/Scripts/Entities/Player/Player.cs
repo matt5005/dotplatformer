@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.Audio;
 using Assets.Scripts.Menus;
-using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -100,6 +99,12 @@ namespace Assets.Scripts.Entities.Player
             Rigidbody.velocity = velocity;
         }
 
+        public void KillPlayer()
+        {
+            IsAlive = false;
+            Die();
+        }
+
         public void Move(Vector2 direction)
         {
             if (!CanMove)
@@ -152,17 +157,6 @@ namespace Assets.Scripts.Entities.Player
 
             IsAlive = true;
             _movementDirection = Vector2.zero;
-        }
-
-        private void Pause()
-        {
-            var assistant = FindObjectOfType<PauseAssistant>();
-            if (assistant == null)
-            {
-                return;
-            }
-
-            assistant.PauseGame();
         }
 
         private void CollisionWithEnemyHandler()
@@ -221,10 +215,20 @@ namespace Assets.Scripts.Entities.Player
             _controls.Enable();
         }
 
+        private void Pause()
+        {
+            var assistant = FindObjectOfType<PauseAssistant>();
+            if (assistant == null)
+            {
+                return;
+            }
+
+            assistant.PauseGame();
+        }
+
         private void ProcessDeath()
         {
             IsAlive = false;
-
             StartCoroutine(_gameSession.ProcessPlayerInjury(DeathDelay));
         }
 

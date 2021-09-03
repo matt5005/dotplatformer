@@ -28,6 +28,7 @@ namespace Assets.Scripts.Menus
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
             _gameSession.gameSpeed = PauseGameSpeedValue;
+            _gameSession.GameTimerStop();
             pausePanel.SetActive(true);
         }
 
@@ -36,6 +37,7 @@ namespace Assets.Scripts.Menus
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
 
             _gameSession.gameSpeed = _gameSpeed;
+            _gameSession.GameTimerStart();
             pausePanel.SetActive(false);
         }
 

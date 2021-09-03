@@ -40,6 +40,8 @@ namespace Assets.Scripts
             var gameSession = FindObjectOfType<GameSession>();
             gameSession.MarkToLoadNewLevel();
             gameSession.LevelCompletedCountIncrease();
+            gameSession.GameTimerStop();
+            gameSession.GameTimerReset();
 
             var levelsCompletedCount = gameSession.GetLevelsCompleted();
             Debug.Log($"Loading next level. Level counter increased to: {levelsCompletedCount}");

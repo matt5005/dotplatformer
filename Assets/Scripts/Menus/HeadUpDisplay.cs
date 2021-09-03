@@ -19,6 +19,9 @@ namespace Assets.Scripts.Menus
         private TextMeshProUGUI TextPopup;
 
         [SerializeField]
+        private TextMeshProUGUI TextTimer;
+
+        [SerializeField]
         [Range(0f, 5f)]
         private float PopupLevelInformationDisplayDuration = 2f;
 
@@ -28,9 +31,7 @@ namespace Assets.Scripts.Menus
 
         private void Start()
         {
-            var gameSessions = FindObjectsOfType<GameSession>();
-            var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
-
+            var session = GetGameSession();
             TextLives.text = session.GetLifes().ToString();
             TextScore.text = session.GetScore().ToString();
 
@@ -50,10 +51,33 @@ namespace Assets.Scripts.Menus
 
         private void Update()
         {
+            var session = GetGameSession();
+            var timeRemaining = session.GameTimeRemaining;
+            TextTimer.text = timeRemaining.ToString("ss':'fff");
+
             var timeSinceMessagePopupCreated = (DateTime.Now - _timePopupCreated).TotalSeconds;
             var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < PopupLevelInformationDisplayDuration && _popupDisplayStrings.Count < 5;
             if (!TextPopup.IsActive() || isLevelInfoFinishedDisplaying)
             {
+                if (session.GameTimerIsActive())
+                {
+                    var timeRemainingPercent = (float)(1 - timeRemaining.TotalMilliseconds / session.GameTimePerRound.TotalMilliseconds);
+                    StartCoroutine(GameSession.ScreenShake(GameSession.ShakeAmplitude * timeRemainingPercent, GameSession.ShakeFrequency * timeRemainingPercent, .2f));
+
+                    var player = FindObjectOfType<Player>();
+                    var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
+                    playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
+
+                    if (timeRemaining <= TimeSpan.Zero)
+                    {
+                        timeRemaining = TimeSpan.Zero;
+                        TextTimer.text = timeRemaining.ToString("ss':'fff");
+
+                        session.GameTimerStop();
+                        player.KillPlayer();
+                    }
+                }
+
                 return;
             }
 
@@ -79,8 +103,16 @@ namespace Assets.Scripts.Menus
 
                     var player = FindObjectOfType<Player>();
                     player.CanMove = true;
+                    session.GameTimerStart();
                 }
             }
+        }
+
+        private GameSession GetGameSession()
+        {
+            var gameSessions = FindObjectsOfType<GameSession>();
+            var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
+            return session;
         }
     }
 }
