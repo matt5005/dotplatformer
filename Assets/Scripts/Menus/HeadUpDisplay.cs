@@ -67,6 +67,8 @@ namespace Assets.Scripts.Menus
                     var player = FindObjectOfType<Player>();
                     var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
                     playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
+                    var emission = player.FireParticles.emission;
+                    emission.rateOverTime = (float)((session.GameTimePerRound.TotalMilliseconds - timeRemaining.TotalMilliseconds) / 100);
 
                     if (timeRemaining <= TimeSpan.Zero)
                     {

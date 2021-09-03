@@ -42,6 +42,9 @@ namespace Assets.Scripts.Entities.Player
         [SerializeField]
         private bool restrictAttackWhenStanding = false;
 
+        [SerializeField]
+        public ParticleSystem FireParticles;
+
         public bool CanMove
         {
             get { return IsAlive && _canMove; }
