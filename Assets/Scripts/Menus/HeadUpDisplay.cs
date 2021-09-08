@@ -25,8 +25,16 @@ namespace Assets.Scripts.Menus
         [Range(0f, 5f)]
         private float PopupLevelInformationDisplayDuration = 2f;
 
-        private Queue _popupDisplayStrings;
+        [SerializeField]
+        [Range(40f, 120f)]
+        private float PopupStartFontSize = 60f;
 
+        [SerializeField]
+        [Range(40f, 120f)]
+        private float PopupGoSignFontSize = 80f;
+
+        private Queue _popupDisplayStrings;
+        private int _popupQueueInitialCount;
         private DateTime _timePopupCreated;
 
         private void Start()
@@ -47,6 +55,8 @@ namespace Assets.Scripts.Menus
             _popupDisplayStrings.Enqueue("2");
             _popupDisplayStrings.Enqueue("1");
             _popupDisplayStrings.Enqueue("Go!");
+
+            _popupQueueInitialCount = _popupDisplayStrings.Count;
         }
 
         private void Update()
@@ -89,6 +99,7 @@ namespace Assets.Scripts.Menus
                     TextPopup.color.g,
                     TextPopup.color.b,
                     TextPopup.color.a - (Time.deltaTime * messageSpeedCoefficient));
+            TextPopup.fontSize -= Time.deltaTime * 20f;
 
             if (TextPopup.color.a <= 0)
             {
@@ -96,6 +107,11 @@ namespace Assets.Scripts.Menus
 
                 if (_popupDisplayStrings.Count > 0)
                 {
+                    if (_popupDisplayStrings.Count <= _popupQueueInitialCount - 1)
+                    {
+                        TextPopup.fontSize = _popupDisplayStrings.Count == 1 ? PopupGoSignFontSize : PopupStartFontSize;
+                    }
+
                     var textToDisplay = _popupDisplayStrings.Dequeue() as string;
                     TextPopup.SetText(textToDisplay);
                 }
