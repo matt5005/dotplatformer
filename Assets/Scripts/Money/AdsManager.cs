@@ -12,7 +12,7 @@ namespace Assets.Scripts.Money
         public const string InterstitialAdPlacement = "Interstitial_Android";
         private const string GooglePlayId = "4052461";
         private int _maxAdExtraMoney = 100;
-        private int _levelsCompletedCapForAd = 8;
+        private int _levelsCompletedCapForAd = 7;
         private int _minAdExtraMoney = 200;
 
         public void ShowRewardedAd(string placementId, RewardType rewardType)
