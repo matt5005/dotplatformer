@@ -47,13 +47,11 @@ namespace Assets.Scripts.Menus
             player.CanMove = false;
 
             TextPopup.gameObject.SetActive(true);
+            TextPopup.SetText(string.Empty);
             _timePopupCreated = DateTime.Now;
 
             _popupDisplayStrings = new Queue();
             _popupDisplayStrings.Enqueue($"Level #{session.GetLevelsCompleted() + 1}");
-            _popupDisplayStrings.Enqueue("3");
-            _popupDisplayStrings.Enqueue("2");
-            _popupDisplayStrings.Enqueue("1");
             _popupDisplayStrings.Enqueue("Go!");
 
             _popupQueueInitialCount = _popupDisplayStrings.Count;
@@ -66,7 +64,7 @@ namespace Assets.Scripts.Menus
             TextTimer.text = timeRemaining.ToString("ss':'fff");
 
             var timeSinceMessagePopupCreated = (DateTime.Now - _timePopupCreated).TotalSeconds;
-            var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < PopupLevelInformationDisplayDuration && _popupDisplayStrings.Count < 5;
+            var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < PopupLevelInformationDisplayDuration && _popupDisplayStrings.Count < _popupQueueInitialCount;
             if (!TextPopup.IsActive() || isLevelInfoFinishedDisplaying)
             {
                 if (session.GameTimerIsActive())
@@ -93,7 +91,7 @@ namespace Assets.Scripts.Menus
                 return;
             }
 
-            const float messageSpeedCoefficient = 2f;
+            const float messageSpeedCoefficient = 1.6f;
             TextPopup.color = new Color(
                     TextPopup.color.r,
                     TextPopup.color.g,
