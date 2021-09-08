@@ -7,9 +7,9 @@ namespace Assets.Scripts.Menus
     public class Options : MonoBehaviour
     {
         public const string IsMusicVolumeOnKey = "IsMusicVolumeOn";
-        public const string MusicVolumeKey = "MusicVolume";
+        public const string MusicVolumeKey = "VolumeSetForMusic";
         public const string AreSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
-        public const string SoundEffectsVolumeKey = "SoundEffectsVolume";
+        public const string SoundEffectsVolumeKey = "VolumeSetForSoundEffects";
 
         [SerializeField]
         private Slider MusicSlider;

@@ -6,7 +6,8 @@ namespace Assets.Scripts.Audio
 {
     public class AudioManager : MonoBehaviour
     {
-        public const int DefaultVolume = 5;
+        public const int DefaultMusicVolume = 5;
+        public const int DefaultSoundEffectsVolume = 2;
 
         public static AudioManager Instance;
 
@@ -91,7 +92,8 @@ namespace Assets.Scripts.Audio
                 return;
             }
 
-            float volume = PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) / 10f : DefaultVolume;
+            var isMusicSet = volumeKey == Options.MusicVolumeKey;
+            float volume = (PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) : isMusicSet ? DefaultMusicVolume : DefaultSoundEffectsVolume) / 10f;
             sound.Source.volume = volume;
             sound.Source.Play();
         }
