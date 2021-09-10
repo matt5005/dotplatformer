@@ -56,6 +56,7 @@ namespace Assets.Scripts.Menus
 
         private void Awake()
         {
+            return;
             if (Application.platform != RuntimePlatform.Android && Application.platform != RuntimePlatform.IPhonePlayer)
             {
                 Debug.Log($"Non-mobile platform detected ({Application.platform}), touch controls will be disabled.");
@@ -65,6 +66,8 @@ namespace Assets.Scripts.Menus
 
         private void Update()
         {
+            ManageOldInputFromKeyboard();
+
             if (_movementDirectionCoefficient == 0)
             {
                 return;
@@ -77,6 +80,38 @@ namespace Assets.Scripts.Menus
             }
 
             player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
+        }
+
+        private void ManageOldInputFromKeyboard()
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                Jump();
+            }
+
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+            {
+                Move(false);
+            }
+
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+            {
+                Move(true);
+            }
+
+            if (Input.GetKeyUp(KeyCode.D) || Input.GetKeyUp(KeyCode.RightArrow) || Input.GetKeyUp(KeyCode.A) || Input.GetKeyUp(KeyCode.LeftArrow))
+            {
+                StopMovement();
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftControl))
+            {
+                Attack();
+            }
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Pause();
+            }
         }
     }
 }

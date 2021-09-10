@@ -18,10 +18,10 @@ namespace Assets.Scripts
         public const float ShakeFrequency = 0.75f;
 
         [SerializeField]
-        public readonly TimeSpan GameMinTimeSetOnDeath = new TimeSpan(0, 0, 0, 20, 0);
+        public readonly TimeSpan GameMinTimeSetOnDeath = new TimeSpan(0, 0, 0, 25, 0);
 
         [SerializeField]
-        public readonly TimeSpan GameTimePerRound = new TimeSpan(0, 0, 0, 30, 0);
+        public readonly TimeSpan GameTimePerRound = new TimeSpan(0, 0, 0, 40, 0);
 
         public Chunk _entryChunk;
         public Chunk _exitChunk;
