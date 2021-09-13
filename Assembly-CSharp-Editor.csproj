@@ -671,9 +671,6 @@
     <Reference Include="Unity.RemoteConfig.Editor">
       <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.RemoteConfig.Editor.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.InputSystem">
-      <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.InputSystem.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.RenderPipelines.Core.Runtime">
       <HintPath>C:/Dev/Games/Unity/DotPlatformer/Library/ScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll</HintPath>
     </Reference>

@@ -7,7 +7,6 @@ namespace Assets.Scripts.Menus
     {
         private const float PauseGameSpeedValue = 0f;
 
-        private InputMaster _controls;
         private GameSession _gameSession;
         private float _gameSpeed;
 
@@ -55,9 +54,14 @@ namespace Assets.Scripts.Menus
         {
             _gameSession = FindObjectOfType<GameSession>();
             _gameSpeed = _gameSession.gameSpeed;
+        }
 
-            _controls = new InputMaster();
-            _controls.Player.Pause.performed += _ => PauseUnpauseOnOneKey();
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape | KeyCode.P))
+            {
+                PauseUnpauseOnOneKey();
+            }
         }
     }
 }

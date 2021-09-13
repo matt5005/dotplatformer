@@ -9,6 +9,9 @@ namespace Assets.Scripts.Menus
 
         private int _movementDirectionCoefficient = 0;
 
+        [SerializeField]
+        private bool hideControlsWhenOnDesktop = false;
+
         public void Attack()
         {
             var player = FindObjectOfType<Player>();
@@ -56,30 +59,13 @@ namespace Assets.Scripts.Menus
 
         private void Awake()
         {
-            return;
-            if (Application.platform != RuntimePlatform.Android && Application.platform != RuntimePlatform.IPhonePlayer)
+            if (hideControlsWhenOnDesktop &&
+                Application.platform != RuntimePlatform.Android &&
+                Application.platform != RuntimePlatform.IPhonePlayer)
             {
                 Debug.Log($"Non-mobile platform detected ({Application.platform}), touch controls will be disabled.");
                 gameObject.SetActive(false);
             }
-        }
-
-        private void Update()
-        {
-            ManageOldInputFromKeyboard();
-
-            if (_movementDirectionCoefficient == 0)
-            {
-                return;
-            }
-
-            var player = FindObjectOfType<Player>();
-            if (player == null)
-            {
-                return;
-            }
-
-            player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
         }
 
         private void ManageOldInputFromKeyboard()
@@ -112,6 +98,24 @@ namespace Assets.Scripts.Menus
             {
                 Pause();
             }
+        }
+
+        private void Update()
+        {
+            ManageOldInputFromKeyboard();
+
+            if (_movementDirectionCoefficient == 0)
+            {
+                return;
+            }
+
+            var player = FindObjectOfType<Player>();
+            if (player == null)
+            {
+                return;
+            }
+
+            player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
         }
     }
 }

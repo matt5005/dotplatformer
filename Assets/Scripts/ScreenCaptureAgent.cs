@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class ScreenCaptureAgent : MonoBehaviour
 {
-    public InputMaster _controls;
-
-    void Awake()
+    private void Update()
     {
-        _controls = new InputMaster();
-        _controls.MediaControl.ScreenCapture.performed += _ => CaptureScreenshot();
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            CaptureScreenshot();
+        }
     }
 
     private void CaptureScreenshot()
@@ -21,15 +21,5 @@ public class ScreenCaptureAgent : MonoBehaviour
         var screenshotFileName = $"Retros_{DateTime.Now:yyyy-dd-M--HH-mm-ss}.png";
         Debug.Log($"Screenshot captured: {screenshotFileName}");
         ScreenCapture.CaptureScreenshot(screenshotFileName);
-    }
-
-    private void OnEnable()
-    {
-        _controls.Enable();
-    }
-
-    private void OnDisable()
-    {
-        _controls.Disable();
     }
 }

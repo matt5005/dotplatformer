@@ -21,9 +21,6 @@ namespace Assets.Scripts.Entities.Player
 
         private bool _canMove = true;
 
-        [Header("Input controls")]
-        private InputMaster _controls;
-
         private GameSession _gameSession;
         private Vector2 _movementDirection = Vector2.zero;
         private CapsuleCollider2D _playerBodyCollider;
@@ -145,19 +142,6 @@ namespace Assets.Scripts.Entities.Player
 
         private void Awake()
         {
-            _controls = new InputMaster();
-            _controls.Player.Jump.performed += _ => Jump();
-            _controls.Player.Move.performed += ctx =>
-            {
-                _movementDirection = ctx.ReadValue<Vector2>();
-            };
-            _controls.Player.Move.canceled += _ =>
-            {
-                _movementDirection = Vector2.zero;
-            };
-            _controls.Player.Attack.performed += _ => Attack();
-            _controls.Player.Pause.performed += _ => Pause();
-
             IsAlive = true;
             _movementDirection = Vector2.zero;
         }
@@ -196,26 +180,6 @@ namespace Assets.Scripts.Entities.Player
             {
                 transform.position = lamps.OrderByDescending(x => x.ActivationTime).First().transform.position + new Vector3(0f, .25f, 0f);
             }
-        }
-
-        private void OnDisable()
-        {
-            if (_controls == null)
-            {
-                return;
-            }
-
-            _controls.Disable();
-        }
-
-        private void OnEnable()
-        {
-            if (_controls == null)
-            {
-                return;
-            }
-
-            _controls.Enable();
         }
 
         private void Pause()

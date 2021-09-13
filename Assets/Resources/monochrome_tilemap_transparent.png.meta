@@ -5402,7 +5402,8 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 8}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: 1.0216522}
         - {x: 8, y: -8}
@@ -5457,7 +5458,8 @@ TextureImporter:
         - {x: -8, y: -8}
         - {x: -8, y: 1.5049286}
         - {x: -8, y: 8}
-        - {x: 8, y: 8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -5481,8 +5483,10 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 8}
-        - {x: 8, y: 8}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -6273,7 +6277,8 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
+      - - {x: -7, y: -8}
+        - {x: -8, y: -7}
         - {x: -8, y: 8}
         - {x: 0.6586609, y: 8}
         - {x: 8, y: 8}
@@ -6330,7 +6335,8 @@ TextureImporter:
         - {x: -8, y: 8}
         - {x: 0.302948, y: 8}
         - {x: 8, y: 8}
-        - {x: 8, y: -8}
+        - {x: 8, y: -7}
+        - {x: 7, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: c4cd187de0075ed30800000000000000
@@ -6353,8 +6359,10 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: 8}
-        - {x: -8, y: -8}
-        - {x: 8, y: -8}
+        - {x: -8, y: -7}
+        - {x: -7, y: -8}
+        - {x: 7, y: -8}
+        - {x: 8, y: -7}
         - {x: 8, y: 8}
       tessellationDetail: 0
       bones: []
@@ -6713,8 +6721,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
-        - {x: -8, y: 8}
+      - - {x: -7, y: -8}
+        - {x: -8, y: -7}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: -8}
       tessellationDetail: 0
@@ -6763,10 +6773,12 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
+      - - {x: 7, y: -8}
+        - {x: -8, y: -8}
         - {x: -8, y: 8}
-        - {x: 8, y: 8}
-        - {x: 8, y: -8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
+        - {x: 8, y: -7}
       tessellationDetail: 0
       bones: []
       spriteID: eb067dcc9e71459b0800000000000000
@@ -6788,10 +6800,14 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: 8}
-        - {x: -8, y: -8}
-        - {x: 8, y: -8}
-        - {x: 8, y: 8}
+      - - {x: -7, y: 8}
+        - {x: -8, y: 7}
+        - {x: -8, y: -7}
+        - {x: -7, y: -8}
+        - {x: 7, y: -8}
+        - {x: 8, y: -7}
+        - {x: 8, y: 7}
+        - {x: 7, y: 8}
       tessellationDetail: 0
       bones: []
       spriteID: a13c6e66ca2968110800000000000000
@@ -7149,7 +7165,8 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: 8}
+      - - {x: -7, y: 8}
+        - {x: -8, y: 7}
         - {x: -8, y: -8}
         - {x: 8, y: -8}
         - {x: 8, y: 8}
@@ -7201,7 +7218,8 @@ TextureImporter:
       physicsShape:
       - - {x: -8, y: -8}
         - {x: -8, y: 8}
-        - {x: 8, y: 8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -7225,8 +7243,10 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 8}
-        - {x: 8, y: 8}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -8017,7 +8037,8 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
+      - - {x: -7, y: -8}
+        - {x: -8, y: -7}
         - {x: -8, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: -8}
@@ -8072,7 +8093,8 @@ TextureImporter:
         - {x: -8, y: 8}
         - {x: -2.4576416, y: 8}
         - {x: 8, y: 8}
-        - {x: 8, y: -8}
+        - {x: 8, y: -7}
+        - {x: 7, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: 947875e8293dcb200800000000000000
@@ -8094,10 +8116,12 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
+      - - {x: -7, y: -8}
+        - {x: -8, y: -7}
         - {x: -8, y: 8}
         - {x: 8, y: 8}
-        - {x: 8, y: -8}
+        - {x: 8, y: -7}
+        - {x: 7, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: c75cd02f8a5978e90800000000000000
@@ -8455,8 +8479,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
-        - {x: -8, y: 8}
+      - - {x: -7, y: -8}
+        - {x: -8, y: -7}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: -8}
       tessellationDetail: 0
@@ -8507,8 +8533,10 @@ TextureImporter:
       physicsShape:
       - - {x: -8, y: -8}
         - {x: -8, y: 8}
-        - {x: 8, y: 8}
-        - {x: 8, y: -8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
+        - {x: 8, y: -7}
+        - {x: 7, y: -8}
       tessellationDetail: 0
       bones: []
       spriteID: 9bb04e26a60b2f660800000000000000
@@ -8530,10 +8558,14 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape:
-      - - {x: -8, y: -8}
-        - {x: -8, y: 8}
-        - {x: 8, y: 8}
-        - {x: 8, y: -8}
+      - - {x: 7, y: -8}
+        - {x: -7, y: -8}
+        - {x: -8, y: -7}
+        - {x: -8, y: 7}
+        - {x: -7, y: 8}
+        - {x: 7, y: 8}
+        - {x: 8, y: 7}
+        - {x: 8, y: -7}
       tessellationDetail: 0
       bones: []
       spriteID: 85bfeb2c1cca330d0800000000000000
