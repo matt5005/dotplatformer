@@ -98,7 +98,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_UseShadowmask: 0
+  m_UseShadowmask: 1
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -2498,15 +2498,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3efe12e74ee674b9d3c82e4cada26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerSkinZeroToggle: {fileID: 1092210052}
-  playerSkinOneToggle: {fileID: 2014214831}
-  playerSkinTwoToggle: {fileID: 723817936}
-  playerSkinThreeToggle: {fileID: 1756258103}
-  enemySkinWalkerZeroToggle: {fileID: 1372063680}
+  enemySkinFlyOneToggle: {fileID: 563253580}
+  enemySkinFlyZeroToggle: {fileID: 2120744859}
   enemySkinWalkerOneToggle: {fileID: 940852526}
   enemySkinWalkerTwoToggle: {fileID: 896280370}
-  enemySkinFlyZeroToggle: {fileID: 2120744859}
-  enemySkinFlyOneToggle: {fileID: 563253580}
+  enemySkinWalkerZeroToggle: {fileID: 1372063680}
+  playerSkinOneToggle: {fileID: 2014214831}
+  playerSkinThreeToggle: {fileID: 1756258103}
+  playerSkinTwoToggle: {fileID: 723817936}
+  playerSkinZeroToggle: {fileID: 1092210052}
 --- !u!1001 &401316523
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -106,5 +106,14 @@ namespace Assets.Scripts.Menus
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
         }
+
+        private void OnEnable()
+        {
+            var assistant = FindObjectOfType<OptionsAssistant>();
+            if (assistant != null)
+            {
+                assistant.UpdateSelectionFromUserPrefs();
+            }
+        }
     }
 }

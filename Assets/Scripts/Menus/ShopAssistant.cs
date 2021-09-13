@@ -1,4 +1,7 @@
 ﻿using Assets.Scripts.Audio;
+using Assets.Scripts.Entities.Player;
+using Entities.Enemy.Types;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,6 +39,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 1);
             ProcessSkinBought();
+            UpdateEnemyWalkerSkinInBackground();
         }
 
         public void BuyEnemySkinThree()
@@ -47,6 +51,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.EnemyFlySkinKey, 1);
             ProcessSkinBought();
+            UpdateEnemyFlyingSkinInBackground();
         }
 
         public void BuyEnemySkinTwo()
@@ -58,6 +63,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.EnemyWalkerSkinKey, 2);
             ProcessSkinBought();
+            UpdateEnemyWalkerSkinInBackground();
         }
 
         public void BuyPlayerSkinOne()
@@ -69,6 +75,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 1);
             ProcessSkinBought();
+            UpdatePlayerSkinInBackground();
         }
 
         public void BuyPlayerSkinThree()
@@ -80,6 +87,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 3);
             ProcessSkinBought();
+            UpdatePlayerSkinInBackground();
         }
 
         public void BuyPlayerSkinTwo()
@@ -91,6 +99,7 @@ namespace Assets.Scripts.Menus
             }
             PlayerPrefs.SetInt(OptionsAssistant.PlayerSkinKey, 2);
             ProcessSkinBought();
+            UpdatePlayerSkinInBackground();
         }
 
         public void InvalidateButtons()
@@ -138,6 +147,39 @@ namespace Assets.Scripts.Menus
             UpdateScoreText();
 
             _optionsAssistant.InvalidateSkinToggles();
+        }
+
+        private void UpdatePlayerSkinInBackground()
+        {
+            var player = FindObjectOfType<Player>();
+            if (player != null)
+            {
+                player.UpdateSkin();
+            }
+        }
+
+        private void UpdateEnemyWalkerSkinInBackground()
+        {
+            var enemies = FindObjectsOfType<EnemyWalker>();
+            if (enemies?.Any() ?? false)
+            {
+                foreach (var enemy in enemies)
+                {
+                    enemy.UpdateSkin();
+                }
+            }
+        }
+
+        private void UpdateEnemyFlyingSkinInBackground()
+        {
+            var enemies = FindObjectsOfType<EnemyFlying>();
+            if (enemies?.Any() ?? false)
+            {
+                foreach (var enemy in enemies)
+                {
+                    enemy.UpdateSkin();
+                }
+            }
         }
     }
 }
