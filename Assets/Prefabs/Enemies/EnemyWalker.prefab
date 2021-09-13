@@ -250,7 +250,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4157955826993288851}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.75, y: -3.5, z: -1.4612672}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 2097269085}
@@ -424,7 +424,7 @@ MonoBehaviour:
   speed: 2
   jumpPower: 10
   durability: 100
-  _stunPopup: {fileID: 7382910286391252333, guid: 7b67bf0be5360794287e80b900385b8b,
+  _stunPopup: {fileID: -8311446341478767819, guid: 52d3e0d55728605478571d6a18e6991a,
     type: 3}
   groundScannerCollider: {fileID: 2088452432}
 --- !u!95 &6937368903631806272

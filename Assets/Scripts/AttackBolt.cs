@@ -16,16 +16,16 @@ namespace Assets.Scripts
         private float SplashDamageRange = 1f;
 
         [SerializeField]
-        private CircleCollider2D circleCollider;
+        private CircleCollider2D circleCollider = null;
 
         [SerializeField]
-        private GameObject explosionParticleSystem;
+        private GameObject explosionParticleSystem = null;
 
         [SerializeField]
-        private GameObject boltTrailParticleSystem;
+        private GameObject boltTrailParticleSystem = null;
 
         [SerializeField]
-        private GameObject stunEffectOverEnemy;
+        private GameObject stunEffectOverEnemy = null;
 
         public void Propel(Vector2 direction)
         {

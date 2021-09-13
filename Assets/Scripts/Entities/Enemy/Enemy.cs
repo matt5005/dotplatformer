@@ -9,7 +9,7 @@ namespace Entities.Enemy
     public abstract class Enemy : Entity
     {
         [SerializeField]
-        private StunCountdownPopup _stunPopup;
+        private StunCountdownPopup _stunPopup = null;
 
         public DifficultyLevelType DifficultyLevel { get; private set; } = DifficultyLevelType.Easy;
 
@@ -62,12 +62,12 @@ namespace Entities.Enemy
                 Destroy(stunEffectInstance, StunTimeInSeconds);
             }
 
-            if(_stunPopup != null)
+            if (_stunPopup != null)
             {
-                var stunCountdownPopupInstance = Instantiate(_stunPopup, transform.position, Quaternion.identity);
+                var popupPosition = transform.position + new Vector3(0, 0.14f, 0);
+                var stunCountdownPopupInstance = Instantiate(_stunPopup, popupPosition, Quaternion.identity);
                 var stunCountdownPopup = stunCountdownPopupInstance.GetComponent<StunCountdownPopup>();
                 stunCountdownPopup.Setup(TimeSpan.FromSeconds(StunTimeInSeconds));
-                Destroy(stunCountdownPopup, StunTimeInSeconds);
             }
 
             StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));

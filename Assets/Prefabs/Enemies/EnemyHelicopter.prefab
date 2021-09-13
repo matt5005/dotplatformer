@@ -411,7 +411,7 @@ MonoBehaviour:
   speed: 1.5
   jumpPower: 1
   durability: 100
-  _stunPopup: {fileID: 7382910286391252333, guid: 7b67bf0be5360794287e80b900385b8b,
+  _stunPopup: {fileID: -8311446341478767819, guid: 52d3e0d55728605478571d6a18e6991a,
     type: 3}
   DistanceToFlyHorizontally: 1
   DistanceToFlyVertically: 0.5
