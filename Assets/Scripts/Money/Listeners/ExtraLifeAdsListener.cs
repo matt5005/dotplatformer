@@ -17,6 +17,8 @@ namespace Assets.Scripts.Money.Listeners
         public void OnUnityAdsDidError(string message)
         {
             Debug.LogWarning(message);
+
+            Advertisement.RemoveListener(this);
         }
 
         public void OnUnityAdsDidFinish(string placementId, ShowResult showResult)
@@ -28,6 +30,8 @@ namespace Assets.Scripts.Money.Listeners
 
             _gameSession.SetLifes(1);
             AnimatedSceneLoader.Instance.LoadAnimatedScene(_gameSettings.restartToSceneIndex);
+
+            Advertisement.RemoveListener(this);
         }
 
         public void OnUnityAdsDidStart(string placementId)

@@ -23,6 +23,8 @@ namespace Assets.Scripts.Money.Listeners
         public void OnUnityAdsDidError(string message)
         {
             Debug.LogWarning(message);
+
+            Advertisement.RemoveListener(this);
         }
 
         public void OnUnityAdsDidFinish(string placementId, ShowResult showResult)
@@ -38,12 +40,15 @@ namespace Assets.Scripts.Money.Listeners
             }
 
             var score = Random.Range(_minAdExtraMoney, _maxAdExtraMoney);
-            Debug.Log($"Extra money added: {score}");
+            var previousScore = _gameSettings.StoredData.Score;
             _gameSettings.StoredData.Score += score;
+            Debug.Log($"ExtraMoneyAdsListener. Extra money added: {score}, was: {previousScore}, is now: {_gameSettings.StoredData.Score}");
             _gameSettings.StoreUserData();
 
             _shopAssistant.InvalidateButtons();
             _shopAssistant.UpdateScoreText();
+
+            Advertisement.RemoveListener(this);
         }
 
         public void OnUnityAdsDidStart(string placementId)
