@@ -1,12 +1,16 @@
 ﻿using Assets.Scripts;
 using Assets.Scripts.Entities;
 using Assets.Scripts.Levels.Serialization;
+using System;
 using UnityEngine;
 
 namespace Entities.Enemy
 {
     public abstract class Enemy : Entity
     {
+        [SerializeField]
+        private StunCountdownPopup _stunPopup;
+
         public DifficultyLevelType DifficultyLevel { get; private set; } = DifficultyLevelType.Easy;
 
         protected const float StunTimeInSeconds = 2f;
@@ -56,6 +60,14 @@ namespace Entities.Enemy
             {
                 var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity, transform);
                 Destroy(stunEffectInstance, StunTimeInSeconds);
+            }
+
+            if(_stunPopup != null)
+            {
+                var stunCountdownPopupInstance = Instantiate(_stunPopup, transform.position, Quaternion.identity);
+                var stunCountdownPopup = stunCountdownPopupInstance.GetComponent<StunCountdownPopup>();
+                stunCountdownPopup.Setup(TimeSpan.FromSeconds(StunTimeInSeconds));
+                Destroy(stunCountdownPopup, StunTimeInSeconds);
             }
 
             StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));

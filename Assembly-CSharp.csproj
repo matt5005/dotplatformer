@@ -123,6 +123,7 @@
     <Compile Include="Assets\Scripts\Scenes.cs" />
     <Compile Include="Assets\Scripts\ScreenCaptureAgent.cs" />
     <Compile Include="Assets\Scripts\ShopPurchases.cs" />
+    <Compile Include="Assets\Scripts\StunCountdownPopup.cs" />
     <Compile Include="Assets\Scripts\TransitionAnimationType.cs" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMPro.cginc" />
     <None Include="Assets\Externals\TextMesh Pro\Resources\Shaders\TMP_SDF-Mobile Overlay.shader" />

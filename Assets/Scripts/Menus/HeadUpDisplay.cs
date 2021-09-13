@@ -61,7 +61,7 @@ namespace Assets.Scripts.Menus
         {
             var session = GetGameSession();
             var timeRemaining = session.GameTimeRemaining;
-            TextTimer.text = timeRemaining.ToString("ss':'fff");
+            TextTimer.text = timeRemaining.ToString("ss");
 
             var timeSinceMessagePopupCreated = (DateTime.Now - _timePopupCreated).TotalSeconds;
             var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < PopupLevelInformationDisplayDuration && _popupDisplayStrings.Count < _popupQueueInitialCount;
@@ -81,7 +81,7 @@ namespace Assets.Scripts.Menus
                     if (timeRemaining <= TimeSpan.Zero)
                     {
                         timeRemaining = TimeSpan.Zero;
-                        TextTimer.text = timeRemaining.ToString("ss':'fff");
+                        TextTimer.text = timeRemaining.ToString("ss");
 
                         session.GameTimerStop();
                         player.KillPlayer();

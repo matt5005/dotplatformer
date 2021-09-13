@@ -2195,11 +2195,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1155469103, guid: 4ff0a8c1f360c554598e873927acb2af, type: 3}
       propertyPath: PopupStartFontSize
-      value: 70
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 1155469103, guid: 4ff0a8c1f360c554598e873927acb2af, type: 3}
       propertyPath: PopupGoSignFontSize
-      value: 100
+      value: 95
       objectReference: {fileID: 0}
     - target: {fileID: 2789923016355199178, guid: 4ff0a8c1f360c554598e873927acb2af,
         type: 3}

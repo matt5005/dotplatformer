@@ -424,6 +424,8 @@ MonoBehaviour:
   speed: 2
   jumpPower: 10
   durability: 100
+  _stunPopup: {fileID: 7382910286391252333, guid: 7b67bf0be5360794287e80b900385b8b,
+    type: 3}
   groundScannerCollider: {fileID: 2088452432}
 --- !u!95 &6937368903631806272
 Animator:
