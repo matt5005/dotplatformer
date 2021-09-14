@@ -5402,7 +5402,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -5, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: 1.0216522}
@@ -5459,7 +5459,7 @@ TextureImporter:
         - {x: -8, y: 1.5049286}
         - {x: -8, y: 8}
         - {x: 5, y: 8}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -5483,10 +5483,10 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -5, y: 8}
         - {x: 5, y: 8}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -6723,7 +6723,7 @@ TextureImporter:
       physicsShape:
       - - {x: -6, y: -8}
         - {x: -8, y: -6}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -5, y: 8}
         - {x: 8, y: 8}
         - {x: 8, y: -8}
@@ -6777,7 +6777,7 @@ TextureImporter:
         - {x: -8, y: -8}
         - {x: -8, y: 8}
         - {x: 5, y: 8}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 8, y: -6}
       tessellationDetail: 0
       bones: []
@@ -6801,12 +6801,12 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -5, y: 8}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -8, y: -6}
         - {x: -6, y: -8}
         - {x: 6, y: -8}
         - {x: 8, y: -6}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 5, y: 8}
       tessellationDetail: 0
       bones: []
@@ -7166,7 +7166,7 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -5, y: 8}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -8, y: -8}
         - {x: 8, y: -8}
         - {x: 8, y: 8}
@@ -7219,7 +7219,7 @@ TextureImporter:
       - - {x: -8, y: -8}
         - {x: -8, y: 8}
         - {x: 5, y: 8}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
@@ -7243,10 +7243,10 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: -8, y: -8}
-        - {x: -8, y: 6}
+        - {x: -8, y: 7}
         - {x: -5, y: 8}
         - {x: 5, y: 8}
-        - {x: 8, y: 6}
+        - {x: 8, y: 7}
         - {x: 8, y: -8}
       tessellationDetail: 0
       bones: []
