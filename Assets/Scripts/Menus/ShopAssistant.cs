@@ -2,6 +2,7 @@
 using Assets.Scripts.Entities.Player;
 using Entities.Enemy.Types;
 using System.Linq;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +28,8 @@ namespace Assets.Scripts.Menus
         [SerializeField] private Button buttonPlayerSkinOne;
         [SerializeField] private Button buttonPlayerSkinThree;
         [SerializeField] private Button buttonPlayerSkinTwo;
+
+        [SerializeField] private GameObject shopPanelCommercial;
 
         [SerializeField] private Text playerScore;
 
@@ -136,6 +139,25 @@ namespace Assets.Scripts.Menus
 
             InvalidateButtons();
             UpdateScoreText();
+        }
+
+        private void Awake()
+        {
+            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void OnDestroy()
+        {
+            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+        }
+
+        private void ConfigManagerFetchCompleted(ConfigResponse obj)
+        {
+            var shouldDisplayAds = ConfigManager.appConfig.GetBool("DisplayAdsAndGetMoney");
+            shopPanelCommercial.SetActive(shouldDisplayAds);
         }
 
         private void ProcessSkinBought()

@@ -2,6 +2,7 @@
 using Assets.Scripts.Money;
 using System.Collections;
 using System.Linq;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
 

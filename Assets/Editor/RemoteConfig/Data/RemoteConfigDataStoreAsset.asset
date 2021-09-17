@@ -14,54 +14,90 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rsKeyList:
   - metadata:
-      entityId: 465ff16f-8957-4d56-88e5-658083590871
+      entityId: 139a1877-aeec-44b3-886b-f7b8f65e3e5a
     rs:
       key: MinAdExtraMoney
       type: int
-      value: 200
+      value: 120
   - metadata:
-      entityId: 2e888e2b-4191-40f9-96e0-72719d6f0585
+      entityId: 8154aa9b-0550-4dd5-b854-6eaf785691dd
     rs:
       key: MaxAdExtraMoney
       type: int
-      value: 500
+      value: 350
   - metadata:
-      entityId: 7235c71b-92f9-4bf3-80b4-387083d0e4ed
+      entityId: 60fd3534-49e7-4139-a967-a6d8baf7af43
     rs:
       key: DifficultyLevel
       type: int
       value: 1
   - metadata:
-      entityId: 2731a5ea-d86a-481e-a0e5-824eec3093ac
+      entityId: d895fdb2-0465-4a85-ade1-58bd774929b7
     rs:
       key: LevelsCompletedCapForAd
       type: int
-      value: 1
+      value: 7
+  - metadata:
+      entityId: 61438756-ef15-4da7-a2da-cc112b6068e0
+    rs:
+      key: DisplayAdsAndGetMoney
+      type: bool
+      value: false
+  - metadata:
+      entityId: 06e5529c-1836-4e98-bc27-3a3bf7bf8102
+    rs:
+      key: DisplayAdsAndGetLife
+      type: bool
+      value: False
+  - metadata:
+      entityId: f76dfd0a-4dc5-464f-9a95-eea522fc67ea
+    rs:
+      key: DisplayAdsAfterFewLevels
+      type: bool
+      value: false
   rsLastCachedKeyList:
   - metadata:
-      entityId: 465ff16f-8957-4d56-88e5-658083590871
+      entityId: 139a1877-aeec-44b3-886b-f7b8f65e3e5a
     rs:
       key: MinAdExtraMoney
       type: int
-      value: 200
+      value: 120
   - metadata:
-      entityId: 2e888e2b-4191-40f9-96e0-72719d6f0585
+      entityId: 8154aa9b-0550-4dd5-b854-6eaf785691dd
     rs:
       key: MaxAdExtraMoney
       type: int
-      value: 500
+      value: 350
   - metadata:
-      entityId: 7235c71b-92f9-4bf3-80b4-387083d0e4ed
+      entityId: 60fd3534-49e7-4139-a967-a6d8baf7af43
     rs:
       key: DifficultyLevel
       type: int
       value: 1
   - metadata:
-      entityId: 2731a5ea-d86a-481e-a0e5-824eec3093ac
+      entityId: d895fdb2-0465-4a85-ade1-58bd774929b7
     rs:
       key: LevelsCompletedCapForAd
       type: int
-      value: 1
+      value: 7
+  - metadata:
+      entityId: 61438756-ef15-4da7-a2da-cc112b6068e0
+    rs:
+      key: DisplayAdsAndGetMoney
+      type: bool
+      value: false
+  - metadata:
+      entityId: 06e5529c-1836-4e98-bc27-3a3bf7bf8102
+    rs:
+      key: DisplayAdsAndGetLife
+      type: bool
+      value: false
+  - metadata:
+      entityId: f76dfd0a-4dc5-464f-9a95-eea522fc67ea
+    rs:
+      key: DisplayAdsAfterFewLevels
+      type: bool
+      value: false
   configId: 34e10d37-e346-4d57-b1f2-442c1ef173c6
   currentEnvironmentId: a670a52c-0b80-438a-9186-302d6f889391
   environments:

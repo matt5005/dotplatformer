@@ -1,6 +1,8 @@
 ﻿using System.Linq;
 using TMPro;
+using Unity.RemoteConfig;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Scripts.Menus
 {
@@ -8,6 +10,9 @@ namespace Assets.Scripts.Menus
     {
         [SerializeField]
         private TextMeshProUGUI _textScore;
+
+        [SerializeField]
+        private Button _buttonWatchAdToGetLife;
 
         public void UpdateScore()
         {
@@ -24,6 +29,25 @@ namespace Assets.Scripts.Menus
         private void Start()
         {
             UpdateScore();
+        }
+
+        private void Awake()
+        {
+            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void OnDestroy()
+        {
+            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+        }
+
+        private void ConfigManagerFetchCompleted(ConfigResponse obj)
+        {
+            var shouldDisplayAds = ConfigManager.appConfig.GetBool("DisplayAdsAndGetLife");
+            _buttonWatchAdToGetLife.gameObject.SetActive(shouldDisplayAds);
         }
     }
 }

@@ -991,6 +991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _textScore: {fileID: 1279198655}
+  _buttonWatchAdToGetLife: {fileID: 293681966}
 --- !u!4 &445424964
 Transform:
   m_ObjectHideFlags: 0

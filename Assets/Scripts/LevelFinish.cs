@@ -1,6 +1,7 @@
 ﻿using Assets.Scripts.Audio;
 using Assets.Scripts.Entities.Player;
 using Assets.Scripts.Money;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,7 @@ namespace Assets.Scripts
 
         [SerializeField]
         private int DestinationSceneIndex = -1;
+        private bool _shouldDisplayAdsAfterFewLevels;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -35,6 +37,24 @@ namespace Assets.Scripts
             AssignSceneRestartPoint();
         }
 
+        private void Awake()
+        {
+            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void OnDestroy()
+        {
+            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+        }
+
+        private void ConfigManagerFetchCompleted(ConfigResponse obj)
+        {
+            _shouldDisplayAdsAfterFewLevels = ConfigManager.appConfig.GetBool("DisplayAdsAfterFewLevels");
+        }
+
         private void LoadNextLevel()
         {
             var gameSession = FindObjectOfType<GameSession>();
@@ -46,8 +66,11 @@ namespace Assets.Scripts
             var levelsCompletedCount = gameSession.GetLevelsCompleted();
             Debug.Log($"Loading next level. Level counter increased to: {levelsCompletedCount}");
 
-            var adsManager = FindObjectOfType<AdsManager>();
-            adsManager?.ShowInterstitialAdAfterNumberOfLevelsCompleted(levelsCompletedCount);
+            if (_shouldDisplayAdsAfterFewLevels)
+            {
+                var adsManager = FindObjectOfType<AdsManager>();
+                adsManager?.ShowInterstitialAdAfterNumberOfLevelsCompleted(levelsCompletedCount);
+            }
 
             foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
             {

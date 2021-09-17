@@ -12670,6 +12670,7 @@ MonoBehaviour:
   buttonPlayerSkinOne: {fileID: 2126869747}
   buttonPlayerSkinThree: {fileID: 1567075113}
   buttonPlayerSkinTwo: {fileID: 121183489}
+  shopPanelCommercial: {fileID: 434446819}
   playerScore: {fileID: 2139214491}
 --- !u!4 &1742460798
 Transform:
