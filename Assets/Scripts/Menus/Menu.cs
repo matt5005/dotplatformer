@@ -10,7 +10,7 @@ namespace Assets.Scripts.Menus
 {
     public class Menu : MonoBehaviour
     {
-        private const int GainLifeCost = 1000;
+        private const int GainLifeCost = 700;
         private const string PrivacyPolicyUrl = "https://unity3d.com/legal/privacy-policy";
 
         private AdsManager _adsManager;
