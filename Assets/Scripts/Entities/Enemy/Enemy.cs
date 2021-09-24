@@ -65,7 +65,7 @@ namespace Entities.Enemy
             if (_stunPopup != null)
             {
                 var popupPosition = transform.position + new Vector3(0, 0.14f, 0);
-                var stunCountdownPopupInstance = Instantiate(_stunPopup, popupPosition, Quaternion.identity);
+                var stunCountdownPopupInstance = Instantiate(_stunPopup, popupPosition, Quaternion.identity, this.transform);
                 var stunCountdownPopup = stunCountdownPopupInstance.GetComponent<StunCountdownPopup>();
                 stunCountdownPopup.Setup(TimeSpan.FromSeconds(StunTimeInSeconds));
             }
