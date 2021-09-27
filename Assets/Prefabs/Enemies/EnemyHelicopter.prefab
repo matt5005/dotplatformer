@@ -360,8 +360,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -6.394888e-16, y: -0.08}
-  m_Size: {x: 0.6467602, y: 0.7020404}
-  m_Direction: 0
+  m_Size: {x: 0.55, y: 0.45}
+  m_Direction: 1
 --- !u!95 &6937368903631806272
 Animator:
   serializedVersion: 3

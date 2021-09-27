@@ -344,8 +344,8 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.17}
-  m_Size: {x: 0.65, y: 0.55}
+  m_Offset: {x: 0.0040158127, y: -0.17668979}
+  m_Size: {x: 0.6119692, y: 0.46662134}
   m_Direction: 1
 --- !u!61 &4157955826993288845
 BoxCollider2D:
@@ -360,7 +360,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.46}
+  m_Offset: {x: 0, y: -0.45511904}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -371,7 +371,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.4, y: 0.06}
+  m_Size: {x: 0.4, y: 0.050238073}
   m_EdgeRadius: 0
 --- !u!58 &2088452432
 CircleCollider2D:
@@ -402,8 +402,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.000000008882246, y: -0.17549036}
-  m_Size: {x: 0.4529617, y: 0.450001}
+  m_Offset: {x: 0.000000008983278, y: -0.17464285}
+  m_Size: {x: 0.40000007, y: 0.3492857}
   m_Direction: 1
 --- !u!114 &1986750743153225635
 MonoBehaviour:

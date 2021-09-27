@@ -9,6 +9,9 @@ namespace Assets.Scripts.Entities.Player
 {
     public class Player : Entity
     {
+        [SerializeField]
+        public ParticleSystem FireParticles;
+
         private const float DeathDelay = 0.75f;
         private const float DeathKickUp = 12f;
         private const int EnemyDamageSustained = 100;
@@ -22,9 +25,11 @@ namespace Assets.Scripts.Entities.Player
         private bool _canMove = true;
 
         private GameSession _gameSession;
+        private float _jumpPressedRemember = 0f;
         private Vector2 _movementDirection = Vector2.zero;
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
+        private float _touchingGroundRemember = 0f;
         private bool _wasPreviouslyMovingRight;
 
         [SerializeField]
@@ -40,7 +45,12 @@ namespace Assets.Scripts.Entities.Player
         private bool restrictAttackWhenStanding = false;
 
         [SerializeField]
-        public ParticleSystem FireParticles;
+        [Range(0.01f, 0.3f)]
+        private float TimeToJumpAfterPressingJumpInSeconds = 0.12f;
+
+        [SerializeField]
+        [Range(0.01f, 0.5f)]
+        private float TimeToJumpAfterTouchingGroundInSeconds = 0.2f;
 
         public bool CanMove
         {
@@ -80,23 +90,7 @@ namespace Assets.Scripts.Entities.Player
 
         public void Jump()
         {
-            if (!CanMove)
-            {
-                return;
-            }
-
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground, Names.Layers.StunnedEnemy));
-            if (!CanMove || !isTouchingGround)
-            {
-                return;
-            }
-
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.PlayerJump);
-
-            var velocity = Rigidbody.velocity;
-            var speedHorizontalFraction = velocity.x * Time.deltaTime;
-            velocity += new Vector2(-speedHorizontalFraction, jumpPower);
-            Rigidbody.velocity = velocity;
+            _jumpPressedRemember = TimeToJumpAfterPressingJumpInSeconds;
         }
 
         public void KillPlayer()
@@ -193,20 +187,28 @@ namespace Assets.Scripts.Entities.Player
             assistant.PauseGame();
         }
 
+        private void PerformJump()
+        {
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground, Names.Layers.StunnedEnemy));
+            if (_jumpPressedRemember <= 0f || !CanMove || _touchingGroundRemember <= 0f)
+            {
+                return;
+            }
+
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.PlayerJump);
+
+            var velocity = Rigidbody.velocity;
+            var speedHorizontalFraction = velocity.x * Time.deltaTime;
+            velocity += new Vector2(-speedHorizontalFraction, jumpPower);
+            Rigidbody.velocity = velocity;
+            _jumpPressedRemember = 0f;
+            _touchingGroundRemember = 0f;
+        }
+
         private void ProcessDeath()
         {
             IsAlive = false;
             StartCoroutine(_gameSession.ProcessPlayerInjury(DeathDelay));
-        }
-
-        private void SlowDownJump()
-        {
-            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
-            if (!isTouchingGround)
-            {
-                var velocity = new Vector2(Rigidbody.velocity.x * 0.98f, Rigidbody.velocity.y);
-                Rigidbody.velocity = velocity;
-            }
         }
 
         private void Start()
@@ -235,12 +237,21 @@ namespace Assets.Scripts.Entities.Player
                 return;
             }
 
+            var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground, Names.Layers.StunnedEnemy));
+            if (isTouchingGround)
+            {
+                _touchingGroundRemember = TimeToJumpAfterTouchingGroundInSeconds;
+            }
+
             Move(_movementDirection);
+            PerformJump();
+
+            _jumpPressedRemember -= Time.deltaTime;
+            _touchingGroundRemember -= Time.deltaTime;
 
             var shallAllowAttack = true;
             if (restrictAttackWhenStanding)
             {
-                var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground));
                 shallAllowAttack = !isTouchingGround || _movementDirection.magnitude > MovementMagnitudeThreshold;
             }
 
@@ -257,7 +268,6 @@ namespace Assets.Scripts.Entities.Player
             {
                 CollisionWithEnemyHandler();
             }
-            SlowDownJump();
         }
 
         private void UpdateState()

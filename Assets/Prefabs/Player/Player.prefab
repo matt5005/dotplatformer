@@ -289,9 +289,9 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.17000002}
-  m_Size: {x: 0.65, y: 0.6}
-  m_Direction: 1
+  m_Offset: {x: 0, y: -0.2}
+  m_Size: {x: 0.5, y: 0.55}
+  m_Direction: 0
 --- !u!61 &4510298040199009823
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -336,13 +336,15 @@ MonoBehaviour:
   - {fileID: 22100000, guid: fe371e661bfad66488ac2e44e7be220e, type: 2}
   - {fileID: 22100000, guid: e8a9e780cda6c054f939b5d7f8a70685, type: 2}
   speed: 3.5
-  jumpPower: 13.1
+  jumpPower: 13.3
   durability: 100
+  FireParticles: {fileID: 5017836686131240017}
   attackCost: 75
   bolt: {fileID: 4237521495951672089, guid: 9f9e1e993ce17da44a437187f47c41c2, type: 3}
   boltPropelPower: 10
   restrictAttackWhenStanding: 0
-  FireParticles: {fileID: 5017836686131240017}
+  TimeToJumpAfterPressingJumpInSeconds: 0.12
+  TimeToJumpAfterTouchingGroundInSeconds: 0.12
 --- !u!114 &1338403251
 MonoBehaviour:
   m_ObjectHideFlags: 0

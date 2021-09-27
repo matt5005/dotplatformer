@@ -15,8 +15,8 @@ namespace Assets.Scripts
 {
     public class GameSession : MonoBehaviour
     {
-        public const float ShakeAmplitude = 3f;
-        public const float ShakeFrequency = 0.75f;
+        public const float ShakeAmplitude = 2f;
+        public const float ShakeFrequency = 0.55f;
 
         public Chunk _entryChunk;
 
@@ -314,8 +314,6 @@ namespace Assets.Scripts
                 _totalLevelsCompleted = settings.StoredData.TotalLevelsCompleted;
             }
 
-            _timeRemaining = GameTimePerRound;
-
             ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
             ConfigManager.FetchConfigs(
                 new RemoteConfigs.Attributes.User(),
@@ -329,6 +327,8 @@ namespace Assets.Scripts
 
             var gameMinTimeSetOnDeath = ConfigManager.appConfig.GetInt("GameMinTimeSetOnDeathInSeconds");
             GameMinTimeSetOnDeath = TimeSpan.FromSeconds(gameMinTimeSetOnDeath);
+
+            _timeRemaining = GameTimePerRound;
         }
 
         private void LoseMenu()
