@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using TMPro;
+using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -17,20 +18,22 @@ namespace Assets.Scripts
         public const float ShakeAmplitude = 3f;
         public const float ShakeFrequency = 0.75f;
 
-        [SerializeField]
-        public readonly TimeSpan GameMinTimeSetOnDeath = new TimeSpan(0, 0, 0, 25, 0);
-
-        [SerializeField]
-        public readonly TimeSpan GameTimePerRound = new TimeSpan(0, 0, 0, 40, 0);
-
         public Chunk _entryChunk;
+
         public Chunk _exitChunk;
+
         public Chunk _middleChunk;
+
+        [SerializeField]
+        public TimeSpan GameMinTimeSetOnDeath;
 
         [FormerlySerializedAs("GameSpeed")]
         [Range(0.01f, 3f)]
         [SerializeField]
         public float gameSpeed = 1f;
+
+        [SerializeField]
+        public TimeSpan GameTimePerRound;
 
         private Tile _backgroundTile;
         private Tile _foregroundBackgroundTile;
@@ -312,6 +315,20 @@ namespace Assets.Scripts
             }
 
             _timeRemaining = GameTimePerRound;
+
+            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
+            ConfigManager.FetchConfigs(
+                new RemoteConfigs.Attributes.User(),
+                new RemoteConfigs.Attributes.Application());
+        }
+
+        private void ConfigManagerFetchCompleted(ConfigResponse obj)
+        {
+            var gameTimePerRound = ConfigManager.appConfig.GetInt("GameTimePerRoundInSeconds");
+            GameTimePerRound = TimeSpan.FromSeconds(gameTimePerRound);
+
+            var gameMinTimeSetOnDeath = ConfigManager.appConfig.GetInt("GameMinTimeSetOnDeathInSeconds");
+            GameMinTimeSetOnDeath = TimeSpan.FromSeconds(gameMinTimeSetOnDeath);
         }
 
         private void LoseMenu()
