@@ -11,9 +11,6 @@ namespace Assets.Scripts
         private Dictionary<TransitionAnimationType, Animator> _animators;
 
         [SerializeField]
-        private Animator BitesSwipeTransition = null;
-
-        [SerializeField]
         private Animator CircleWipeTransition = null;
 
         [SerializeField]
@@ -91,7 +88,6 @@ namespace Assets.Scripts
                 { TransitionAnimationType.Crossfade, CrossfadeTransition },
                 { TransitionAnimationType.CircleWipe, CircleWipeTransition },
                 { TransitionAnimationType.SwipeFromTop, SwipeFromTopTransition },
-                //{ TransitionAnimationType.BitesSwipe, BitesSwipeTransition }
             };
             UnvailAnimatedScene(GetAnimator());
         }
