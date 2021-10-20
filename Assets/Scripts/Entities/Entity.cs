@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace Assets.Scripts.Entities
+namespace Entities
 {
     public abstract class Entity : MonoBehaviour
     {

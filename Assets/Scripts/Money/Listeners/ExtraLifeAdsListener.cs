@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Advertisements;
 
-namespace Assets.Scripts.Money.Listeners
+namespace Money.Listeners
 {
     internal class ExtraLifeAdsListener : IUnityAdsListener
     {

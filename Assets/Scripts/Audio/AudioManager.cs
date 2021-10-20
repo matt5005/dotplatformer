@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Menus;
-using System;
+﻿using System;
+using Menus;
 using UnityEngine;
 
-namespace Assets.Scripts.Audio
+namespace Audio
 {
     public class AudioManager : MonoBehaviour
     {

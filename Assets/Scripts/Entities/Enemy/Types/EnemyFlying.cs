@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Menus;
+﻿using Menus;
 using UnityEngine;
 using UnityEngine.Serialization;
 

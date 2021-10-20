@@ -1,33 +1,33 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
-namespace Assets.Scripts
+public class FloatingItem : MonoBehaviour
 {
-    public class FloatingItem : MonoBehaviour
+    [FormerlySerializedAs("VerticalAmplitude")]
+    [SerializeField]
+    private float verticalAmplitude = 0.2f;
+
+    [FormerlySerializedAs("Step")]
+    [SerializeField]
+    private float step = 0.5f;
+
+    private float _currentDisplacement;
+    private bool _isRising = true;
+    private Vector3 _initialPosition;
+
+    protected void Initialize()
     {
-        [SerializeField]
-        private float VerticalAmplitude = 0.2f;
+        _initialPosition = transform.position;
+    }
 
-        [SerializeField]
-        private float Step = 0.5f;
-
-        private float _currentDisplacement;
-        private bool _isRising = true;
-        private Vector3 _initialPosition;
-
-        protected void Initialize()
+    private void Update()
+    {
+        _currentDisplacement += (_isRising ? step : -step) * Time.deltaTime;
+        if (Mathf.Abs(_currentDisplacement) > verticalAmplitude)
         {
-            _initialPosition = transform.position;
+            _isRising = !_isRising;
         }
 
-        private void Update()
-        {
-            _currentDisplacement += (_isRising ? Step : -Step) * Time.deltaTime;
-            if (Mathf.Abs(_currentDisplacement) > VerticalAmplitude)
-            {
-                _isRising = !_isRising;
-            }
-
-            transform.position = new Vector3(_initialPosition.x, _initialPosition.y + _currentDisplacement, _initialPosition.z);
-        }
+        transform.position = new Vector3(_initialPosition.x, _initialPosition.y + _currentDisplacement, _initialPosition.z);
     }
 }

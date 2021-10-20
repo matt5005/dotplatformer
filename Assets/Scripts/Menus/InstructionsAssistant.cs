@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Audio;
+﻿using Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class InstructionsAssistant : MonoBehaviour
     {

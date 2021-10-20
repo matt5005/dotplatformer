@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Menus;
+﻿using Menus;
 using UnityEngine;
 
-namespace Assets.Scripts.Entities.Player
+namespace Entities.Player
 {
     public class PlayerIdle : MonoBehaviour
     {

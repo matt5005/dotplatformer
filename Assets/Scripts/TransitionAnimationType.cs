@@ -1,11 +1,8 @@
-﻿namespace Assets.Scripts
+﻿public enum TransitionAnimationType
 {
-    public enum TransitionAnimationType
-    {
-        Undefined,
-        Crossfade,
-        CircleWipe,
-        SwipeFromTop,
-        BitesSwipe
-    }
+    Undefined,
+    Crossfade,
+    CircleWipe,
+    SwipeFromTop,
+    BitesSwipe
 }

@@ -1,47 +1,44 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Assets.Scripts
+public class ScenePersist : MonoBehaviour
 {
-    public class ScenePersist : MonoBehaviour
+    private static int _startingIndex = -1;
+    private static ScenePersist _instance;
+
+    public static ScenePersist Instance
     {
-        private static int _startingIndex = -1;
-        private static ScenePersist _instance;
-
-        public static ScenePersist Instance
+        get
         {
-            get
+            if (_instance != null)
             {
-                if (_instance != null)
-                {
-                    return _instance;
-                }
-
-                _instance = FindObjectOfType<ScenePersist>();
-                DontDestroyOnLoad(_instance.gameObject);
                 return _instance;
             }
-        }
 
-        private void Awake()
-        {
-            if (_instance == null)
-            {
-                _instance = this;
-            }
-            else if (_instance != this)
-            {
-                var currentIndex = SceneManager.GetActiveScene().buildIndex;
-                if (currentIndex == _startingIndex)
-                {
-                    Destroy(gameObject);
-                    return;
-                }
-                Destroy(_instance.gameObject);
-                _instance = this;
-            }
-            _startingIndex = SceneManager.GetActiveScene().buildIndex;
-            DontDestroyOnLoad(gameObject);
+            _instance = FindObjectOfType<ScenePersist>();
+            DontDestroyOnLoad(_instance.gameObject);
+            return _instance;
         }
+    }
+
+    private void Awake()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+        }
+        else if (_instance != this)
+        {
+            var currentIndex = SceneManager.GetActiveScene().buildIndex;
+            if (currentIndex == _startingIndex)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Destroy(_instance.gameObject);
+            _instance = this;
+        }
+        _startingIndex = SceneManager.GetActiveScene().buildIndex;
+        DontDestroyOnLoad(gameObject);
     }
 }

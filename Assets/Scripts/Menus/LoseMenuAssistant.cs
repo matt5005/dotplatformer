@@ -4,7 +4,7 @@ using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class LoseMenuAssistant : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace Assets.Scripts.Levels.Serialization
+namespace Level_Design.Levels.Serialization
 {
     public class EnemyData
     {

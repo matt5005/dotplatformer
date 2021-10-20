@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts
+﻿namespace Level_Design
 {
     internal static class LevelDesign
     {

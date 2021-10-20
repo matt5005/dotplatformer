@@ -1,50 +1,47 @@
-﻿using Assets.Scripts.Menus;
+﻿using Menus;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts
+public class InstructionPoint : FloatingItem
 {
-    public class InstructionPoint : FloatingItem
+    [SerializeField]
+    private Text instructions;
+
+    [SerializeField]
+    private CapsuleCollider2D capsuleCollider;
+
+    [SerializeField]
+    private InstructionPoint instructionPointToActivate;
+
+    private InstructionsAssistant _instructionsAssistant;
+
+    private void Start()
     {
-        [SerializeField]
-        private Text instructions;
+        Initialize();
 
-        [SerializeField]
-        private CapsuleCollider2D capsuleCollider;
+        _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
+    }
 
-        [SerializeField]
-        private InstructionPoint instructionPointToActivate = null;
-
-        private InstructionsAssistant _instructionsAssistant;
-
-        public void Activate()
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (_instructionsAssistant == null)
         {
-            capsuleCollider.enabled = true;
+            Debug.LogWarning($"No {nameof(InstructionsAssistant)} assigned");
+            return;
         }
 
-        private void Start()
-        {
-            Initialize();
+        _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
 
-            _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
+        if (instructionPointToActivate != null)
+        {
+            instructionPointToActivate.Activate();
         }
 
-        private void OnTriggerEnter2D(Collider2D collision)
-        {
-            if (_instructionsAssistant == null)
-            {
-                Debug.LogWarning($"No {nameof(InstructionsAssistant)} assigned");
-                return;
-            }
+        Destroy(gameObject);
+    }
 
-            _instructionsAssistant.ShowInstuction(instructions.text, instructions.fontSize);
-
-            if (instructionPointToActivate != null)
-            {
-                instructionPointToActivate.Activate();
-            }
-
-            Destroy(gameObject);
-        }
+    private void Activate()
+    {
+        capsuleCollider.enabled = true;
     }
 }

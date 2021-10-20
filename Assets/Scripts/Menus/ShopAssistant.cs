@@ -1,12 +1,12 @@
-﻿using Assets.Scripts.Audio;
-using Assets.Scripts.Entities.Player;
+﻿using System.Linq;
+using Audio;
 using Entities.Enemy.Types;
-using System.Linq;
+using Entities.Player;
 using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class ShopAssistant : MonoBehaviour
     {

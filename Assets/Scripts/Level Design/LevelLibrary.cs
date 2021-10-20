@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Levels;
-using Assets.Scripts.Levels.Serialization;
+﻿using Level_Design.Levels;
+using Level_Design.Levels.Serialization;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace Assets.Scripts
+namespace Level_Design
 {
     public class LevelLibrary : MonoBehaviour
     {

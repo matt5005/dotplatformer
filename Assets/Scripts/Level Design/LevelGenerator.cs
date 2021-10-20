@@ -1,15 +1,15 @@
-﻿using Assets.Scripts.Entities.Player;
-using Assets.Scripts.Levels;
-using Assets.Scripts.Levels.Serialization;
-using Assets.Scripts.Pickups;
-using Cinemachine;
+﻿using Cinemachine;
 using Entities.Enemy;
 using Entities.Enemy.Types;
+using Entities.Player;
+using Level_Design.Levels;
+using Level_Design.Levels.Serialization;
+using Pickups;
 using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-namespace Assets.Scripts
+namespace Level_Design
 {
     public class LevelGenerator : MonoBehaviour
     {

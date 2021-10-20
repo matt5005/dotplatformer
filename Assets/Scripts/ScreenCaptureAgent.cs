@@ -11,7 +11,7 @@ public class ScreenCaptureAgent : MonoBehaviour
         }
     }
 
-    private void CaptureScreenshot()
+    private static void CaptureScreenshot()
     {
         if (!Debug.isDebugBuild)
         {

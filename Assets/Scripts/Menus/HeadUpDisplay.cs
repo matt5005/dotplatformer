@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.Entities.Player;
-using System;
+﻿using System;
 using System.Collections;
 using System.Linq;
+using Entities.Player;
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class HeadUpDisplay : MonoBehaviour
     {

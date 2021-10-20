@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Money.Listeners
+﻿namespace Money.Listeners
 {
     public enum RewardType
     {

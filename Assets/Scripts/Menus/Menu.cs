@@ -1,12 +1,11 @@
-﻿using Assets.Scripts.Audio;
-using Assets.Scripts.Money;
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
-using Unity.RemoteConfig;
+using Audio;
+using Money;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class Menu : MonoBehaviour
     {

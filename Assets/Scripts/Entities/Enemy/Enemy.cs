@@ -1,7 +1,5 @@
-﻿using Assets.Scripts;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Levels.Serialization;
-using System;
+﻿using System;
+using Level_Design.Levels.Serialization;
 using UnityEngine;
 
 namespace Entities.Enemy

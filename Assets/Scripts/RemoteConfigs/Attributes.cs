@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.RemoteConfigs
+﻿namespace RemoteConfigs
 {
     public static class Attributes
     {

@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Audio;
+﻿using Audio;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace Assets.Scripts.Pickups
+namespace Pickups
 {
     public class HeartPickup : Pickup
     {

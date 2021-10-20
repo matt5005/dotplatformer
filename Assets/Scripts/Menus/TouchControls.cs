@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Entities.Player;
+﻿using Entities.Player;
 using UnityEngine;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class TouchControls : MonoBehaviour
     {

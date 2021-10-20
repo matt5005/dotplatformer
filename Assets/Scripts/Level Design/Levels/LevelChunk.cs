@@ -1,7 +1,7 @@
-﻿using Entities.Enemy.Types;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Entities.Enemy.Types;
 
-namespace Assets.Scripts.Levels
+namespace Level_Design.Levels
 {
     public class LevelChunk
     {

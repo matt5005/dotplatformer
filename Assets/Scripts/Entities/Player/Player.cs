@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.Audio;
-using Assets.Scripts.Menus;
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
+using Audio;
+using Menus;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Entities.Player
+namespace Entities.Player
 {
     public class Player : Entity
     {

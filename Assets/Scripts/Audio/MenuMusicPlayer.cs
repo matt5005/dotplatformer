@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Menus;
+﻿using Menus;
 using UnityEngine;
 
-namespace Assets.Scripts.Audio
+namespace Audio
 {
     public class MenuMusicPlayer : MonoBehaviour
     {

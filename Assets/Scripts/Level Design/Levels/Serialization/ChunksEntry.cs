@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Assets.Scripts.Levels.Serialization
+namespace Level_Design.Levels.Serialization
 {
     public class ChunksEntry
     {

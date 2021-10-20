@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Audio;
+﻿using Audio;
 using UnityEngine;
 
-namespace Assets.Scripts.Menus
+namespace Menus
 {
     public class PauseAssistant : MonoBehaviour
     {

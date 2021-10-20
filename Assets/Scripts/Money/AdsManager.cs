@@ -1,15 +1,17 @@
-﻿using Assets.Scripts.Menus;
-using Assets.Scripts.Money.Listeners;
+﻿using Menus;
+using Money.Listeners;
+using RemoteConfigs;
 using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Advertisements;
 
-namespace Assets.Scripts.Money
+namespace Money
 {
     public class AdsManager : MonoBehaviour
     {
         public const string RewardedAdPlacement = "Rewarded_Android";
-        public const string InterstitialAdPlacement = "Interstitial_Android";
+        
+        private const string InterstitialAdPlacement = "Interstitial_Android";
         private const string GooglePlayId = "4052461";
         private int _maxAdExtraMoney = 100;
         private int _levelsCompletedCapForAd = 7;
@@ -21,20 +23,20 @@ namespace Assets.Scripts.Money
             switch (rewardType)
             {
                 case RewardType.ExtraLife:
-                    {
-                        var gameSettings = FindObjectOfType<GameSettings>();
-                        var gameSession = FindObjectOfType<GameSession>();
+                {
+                    var gameSettings = FindObjectOfType<GameSettings>();
+                    var gameSession = FindObjectOfType<GameSession>();
 
-                        adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
-                        break;
-                    }
+                    adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
+                    break;
+                }
                 case RewardType.ExtraMoney:
-                    {
-                        var gameSettings = FindObjectOfType<GameSettings>();
-                        var shopAssistant = FindObjectOfType<ShopAssistant>();
-                        adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant, _minAdExtraMoney, _maxAdExtraMoney);
-                        break;
-                    }
+                {
+                    var gameSettings = FindObjectOfType<GameSettings>();
+                    var shopAssistant = FindObjectOfType<ShopAssistant>();
+                    adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant, _minAdExtraMoney, _maxAdExtraMoney);
+                    break;
+                }
             }
             Advertisement.AddListener(adsListener);
             Advertisement.Show(placementId);
@@ -54,8 +56,8 @@ namespace Assets.Scripts.Money
         {
             ConfigManager.FetchCompleted += UpdateConfigManagerFetchCompleted;
             ConfigManager.FetchConfigs(
-                new RemoteConfigs.Attributes.User(),
-                new RemoteConfigs.Attributes.Application());
+                new Attributes.User(),
+                new Attributes.Application());
         }
 
         private void OnDestroy()
@@ -70,10 +72,15 @@ namespace Assets.Scripts.Money
 
         private void UpdateConfigManagerFetchCompleted(ConfigResponse configResponse)
         {
-            UpdateExtraMoneyParameters(configResponse);
+            if (configResponse.status != ConfigRequestStatus.Success)
+            {
+                Debug.LogError($"Could not load RemoteConfig, response status: {configResponse.status}");
+                return;
+            }
+            UpdateExtraMoneyParameters();
         }
 
-        private void UpdateExtraMoneyParameters(ConfigResponse configResponse)
+        private void UpdateExtraMoneyParameters()
         {
             _minAdExtraMoney = ConfigManager.appConfig.GetInt("MinAdExtraMoney");
             _maxAdExtraMoney = ConfigManager.appConfig.GetInt("MaxAdExtraMoney");
