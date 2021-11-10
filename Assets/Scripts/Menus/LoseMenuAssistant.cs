@@ -1,29 +1,31 @@
 ﻿using System.Linq;
+using RemoteConfigs;
 using TMPro;
 using Unity.RemoteConfig;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Menus
 {
     public class LoseMenuAssistant : MonoBehaviour
     {
-        [SerializeField]
-        private TextMeshProUGUI _textScore;
+        [FormerlySerializedAs("_textScore")] [SerializeField]
+        private TextMeshProUGUI textScore;
 
-        [SerializeField]
-        private Button _buttonWatchAdToGetLife;
+        [FormerlySerializedAs("_buttonWatchAdToGetLife")] [SerializeField]
+        private Button buttonWatchAdToGetLife;
 
         public void UpdateScore()
         {
             var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
             if (session == null)
             {
-                _textScore.text = string.Empty;
+                textScore.text = string.Empty;
             }
 
             var score = session.GetScore();
-            _textScore.text = score.ToString();
+            textScore.text = score.ToString();
         }
 
         private void Start()
@@ -35,8 +37,8 @@ namespace Menus
         {
             ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
             ConfigManager.FetchConfigs(
-                new RemoteConfigs.Attributes.User(),
-                new RemoteConfigs.Attributes.Application());
+                new Attributes.User(),
+                new Attributes.Application());
         }
 
         private void OnDestroy()
@@ -47,7 +49,7 @@ namespace Menus
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
             var shouldDisplayAds = ConfigManager.appConfig.GetBool("DisplayAdsAndGetLife");
-            _buttonWatchAdToGetLife.gameObject.SetActive(shouldDisplayAds);
+            buttonWatchAdToGetLife.gameObject.SetActive(shouldDisplayAds);
         }
     }
 }

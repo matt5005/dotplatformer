@@ -7,7 +7,7 @@ namespace Level_Design
 {
     public class LevelLibrary : MonoBehaviour
     {
-        private LevelChunks _chunks = null;
+        private LevelChunks _chunks;
 
         private void Awake()
         {

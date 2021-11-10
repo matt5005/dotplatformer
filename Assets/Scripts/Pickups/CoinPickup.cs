@@ -6,7 +6,7 @@ namespace Pickups
 {
     public class CoinPickup : Pickup
     {
-        private CircleCollider2D _collider = null;
+        private CircleCollider2D _collider;
 
         [FormerlySerializedAs("Amount")]
         [SerializeField]

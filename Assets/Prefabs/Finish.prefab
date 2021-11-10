@@ -70,8 +70,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 746736031
-  m_SortingLayer: 6
+  m_SortingLayerID: -1736393093
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_Sprite: {fileID: -1604669920148009001, guid: 94e497c62731ff849aa3397043833470,
     type: 3}
@@ -123,7 +123,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8f586cc21a56c48a6a97f049c55bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DestinationSceneIndex: -1
+  destinationSceneIndex: -1
+  ignoreEverythingAndLoadNextSceneIndex: 0
 --- !u!1 &9131476576549141118
 GameObject:
   m_ObjectHideFlags: 0

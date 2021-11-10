@@ -8,11 +8,11 @@ namespace Entities.Enemy.Types
     {
         [FormerlySerializedAs("DistanceToFlyHorizontally")]
         [SerializeField]
-        public float DistanceToFlyHorizontally = 1f;
+        public float distanceToFlyHorizontally = 1f;
 
         [FormerlySerializedAs("DistanceToFlyVertically")]
         [SerializeField]
-        public float DistanceToFlyVertically = 0.5f;
+        public float distanceToFlyVertically = 0.5f;
 
         private int _horizontalMovementSign = 1;
 
@@ -62,14 +62,14 @@ namespace Entities.Enemy.Types
             base.Stun(stunEffect);
         }
 
-        protected override void Unstun()
+        protected override void UnStun()
         {
             bodyCollider.enabled = true;
 
             var spriteRenderer = GetComponent<SpriteRenderer>();
             spriteRenderer.color = new Color(_defaultBodyColor.r, _defaultBodyColor.g, _defaultBodyColor.b, 1f);
 
-            base.Unstun();
+            base.UnStun();
         }
 
         private void CleanupAfterDeath()
@@ -104,19 +104,19 @@ namespace Entities.Enemy.Types
         {
             if (!IsStunned())
             {
-                if (Mathf.Abs((_initialPosition - transform.position).x) > DistanceToFlyHorizontally)
+                if (Mathf.Abs((_initialPosition - transform.position).x) > distanceToFlyHorizontally)
                 {
                     var position = transform.position;
-                    var distance = Mathf.Abs((_initialPosition - position).x) - DistanceToFlyHorizontally;
+                    var distance = Mathf.Abs((_initialPosition - position).x) - distanceToFlyHorizontally;
                     position -= new Vector3(_horizontalMovementSign * distance, 0f, 0f);
                     transform.position = position;
                     _horizontalMovementSign = -_horizontalMovementSign;
                 }
 
-                if (Mathf.Abs((_initialPosition - transform.position).y) > DistanceToFlyVertically)
+                if (Mathf.Abs((_initialPosition - transform.position).y) > distanceToFlyVertically)
                 {
                     var position = transform.position;
-                    var distance = Mathf.Abs((_initialPosition - position).y) - DistanceToFlyVertically;
+                    var distance = Mathf.Abs((_initialPosition - position).y) - distanceToFlyVertically;
                     position -= new Vector3(0f, _verticalMovementSign * distance, 0f);
                     transform.position = position;
                     _verticalMovementSign = -_verticalMovementSign;

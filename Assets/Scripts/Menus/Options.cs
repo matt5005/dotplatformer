@@ -1,5 +1,6 @@
 ﻿using Audio;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Menus
@@ -11,56 +12,56 @@ namespace Menus
         public const string AreSoundEffectsVolumeOnKey = "IsSoundEffectsVolumeOn";
         public const string SoundEffectsVolumeKey = "VolumeSetForSoundEffects";
 
-        [SerializeField]
-        private Slider MusicSlider;
+        [FormerlySerializedAs("MusicSlider")] [SerializeField]
+        private Slider musicSlider;
 
-        [SerializeField]
-        private Toggle MusicToggle;
+        [FormerlySerializedAs("MusicToggle")] [SerializeField]
+        private Toggle musicToggle;
 
-        [SerializeField]
-        private Slider SoundEffectsSlider;
+        [FormerlySerializedAs("SoundEffectsSlider")] [SerializeField]
+        private Slider soundEffectsSlider;
 
-        [SerializeField]
-        private Toggle SoundEffectsToggle;
+        [FormerlySerializedAs("SoundEffectsToggle")] [SerializeField]
+        private Toggle soundEffectsToggle;
 
         private void Start()
         {
             var isMusicMuteKey = PlayerPrefs.HasKey(IsMusicVolumeOnKey);
-            MusicToggle.isOn = !isMusicMuteKey || PlayerPrefs.GetInt(IsMusicVolumeOnKey) == 1;
+            musicToggle.isOn = !isMusicMuteKey || PlayerPrefs.GetInt(IsMusicVolumeOnKey) == 1;
 
             if (!isMusicMuteKey)
             {
-                var isMute = MusicToggle.isOn ? 1 : 0;
+                var isMute = musicToggle.isOn ? 1 : 0;
                 PlayerPrefs.SetInt(IsMusicVolumeOnKey, isMute);
             }
 
             var isMusicVolumeKey = PlayerPrefs.HasKey(MusicVolumeKey);
             if (isMusicVolumeKey)
             {
-                MusicSlider.value = PlayerPrefs.GetInt(MusicVolumeKey);
+                musicSlider.value = PlayerPrefs.GetInt(MusicVolumeKey);
             }
             else
             {
-                PlayerPrefs.SetInt(MusicVolumeKey, (int)MusicSlider.value);
+                PlayerPrefs.SetInt(MusicVolumeKey, (int)musicSlider.value);
             }
 
             var areSoundEffectsMuteKey = PlayerPrefs.HasKey(AreSoundEffectsVolumeOnKey);
-            SoundEffectsToggle.isOn = !areSoundEffectsMuteKey || PlayerPrefs.GetInt(AreSoundEffectsVolumeOnKey) == 1;
+            soundEffectsToggle.isOn = !areSoundEffectsMuteKey || PlayerPrefs.GetInt(AreSoundEffectsVolumeOnKey) == 1;
 
             if (!areSoundEffectsMuteKey)
             {
-                var isMute = SoundEffectsToggle.isOn ? 1 : 0;
+                var isMute = soundEffectsToggle.isOn ? 1 : 0;
                 PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isMute);
             }
 
             var isSoundEffectsVolumeKey = PlayerPrefs.HasKey(SoundEffectsVolumeKey);
             if (isSoundEffectsVolumeKey)
             {
-                SoundEffectsSlider.value = PlayerPrefs.GetInt(SoundEffectsVolumeKey);
+                soundEffectsSlider.value = PlayerPrefs.GetInt(SoundEffectsVolumeKey);
             }
             else
             {
-                PlayerPrefs.SetInt(SoundEffectsVolumeKey, (int)SoundEffectsSlider.value);
+                PlayerPrefs.SetInt(SoundEffectsVolumeKey, (int)soundEffectsSlider.value);
             }
         }
 
@@ -88,7 +89,7 @@ namespace Menus
                 AudioManager.Instance.Stop(Names.Music.MenuTheme);
             }
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIToggle);
         }
 
         public void SoundEffectsVolumeChanged(Slider slider)
@@ -104,7 +105,7 @@ namespace Menus
             PlayerPrefs.SetInt(AreSoundEffectsVolumeOnKey, isSoundOn);
             Debug.Log($"Sound effects are {(toggle.isOn ? "on" : "off")}");
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIToggle);
         }
 
         private void OnEnable()

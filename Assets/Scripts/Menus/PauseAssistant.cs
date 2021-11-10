@@ -24,7 +24,7 @@ namespace Menus
 
         public void PauseGame()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             _gameSession.gameSpeed = PauseGameSpeedValue;
             _gameSession.GameTimerStop();
@@ -33,7 +33,7 @@ namespace Menus
 
         public void UnPauseGame()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             _gameSession.gameSpeed = _gameSpeed;
             _gameSession.GameTimerStart();

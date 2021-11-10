@@ -14,7 +14,7 @@ namespace Entities.Player
             UpdateSkin();
         }
 
-        public void UpdateSkin()
+        private void UpdateSkin()
         {
             var animator = GetComponent<Animator>();
 

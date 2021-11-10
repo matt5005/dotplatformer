@@ -13,7 +13,7 @@ namespace Menus
         public const string EnemyWalkerSkinKey = "EnemyWalkerSkin";
         public const string PlayerSkinKey = "PlayerSkin";
         private GameSettings _gameSettings;
-        private bool _isLockOn = false;
+        private bool _isLockOn;
         [SerializeField] private Toggle enemySkinFlyOneToggle;
         [SerializeField] private Toggle enemySkinFlyZeroToggle;
         [SerializeField] private Toggle enemySkinWalkerOneToggle;
@@ -53,7 +53,7 @@ namespace Menus
                 }
             }
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIToggle);
         }
 
         public void EnemyWalkerSkinToggleChanged(Toggle skinToggle)
@@ -85,7 +85,7 @@ namespace Menus
                 }
             }
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIToggle);
         }
 
         public void InvalidateSkinToggles()
@@ -136,7 +136,7 @@ namespace Menus
                 player.UpdateSkin();
             }
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Toggle);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIToggle);
         }
 
         public void UpdateSelectionFromUserPrefs()

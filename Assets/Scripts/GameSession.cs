@@ -175,7 +175,7 @@ public class GameSession : MonoBehaviour
     public void ClearScore()
     {
         _playerScore = 0;
-        Debug.Log($"Score cleared");
+        Debug.Log("Score cleared");
         if (TextScore != null)
         {
             TextScore.text = _playerScore.ToString();

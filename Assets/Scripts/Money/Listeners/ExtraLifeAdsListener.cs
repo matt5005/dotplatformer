@@ -28,7 +28,7 @@ namespace Money.Listeners
                 Debug.Log($"Ad did not finish (id:{placementId} / result:{showResult}");
             }
 
-            _gameSession.SetLifes(1);
+            _gameSession.SetLifes();
             AnimatedSceneLoader.Instance.LoadAnimatedScene(_gameSettings.restartToSceneIndex);
 
             Advertisement.RemoveListener(this);

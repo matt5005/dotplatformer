@@ -70,6 +70,9 @@ TagManager:
   - name: Decorations
     uniqueID: 746736031
     locked: 0
+  - name: DetailsForeground
+    uniqueID: 2235318189
+    locked: 0
   - name: Foreground
     uniqueID: 2558574203
     locked: 0
@@ -78,6 +81,9 @@ TagManager:
     locked: 0
   - name: Hazards
     uniqueID: 2127920483
+    locked: 0
+  - name: Springs
+    uniqueID: 4056642019
     locked: 0
   - name: Enemy
     uniqueID: 3239316433

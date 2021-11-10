@@ -1,17 +1,18 @@
 ﻿using System;
 using Level_Design.Levels.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Entities.Enemy
 {
     public abstract class Enemy : Entity
     {
-        [SerializeField]
-        private StunCountdownPopup _stunPopup = null;
+        [FormerlySerializedAs("_stunPopup")] [SerializeField]
+        private StunCountdownPopup stunPopup;
 
         public DifficultyLevelType DifficultyLevel { get; private set; } = DifficultyLevelType.Easy;
 
-        protected const float StunTimeInSeconds = 2f;
+        private const float StunTimeInSeconds = 2f;
 
         protected CapsuleCollider2D BodyCollider;
 
@@ -20,13 +21,13 @@ namespace Entities.Enemy
         private static readonly int IdleAction = Animator.StringToHash("Idle");
         private static readonly int StunnedAction = Animator.StringToHash("Stunned");
 
-        protected float timeStunned = 0f;
-        private bool _isStunned = false;
+        private float _timeStunned;
+        private bool _isStunned;
 
-        public bool IsStunnedState
+        private bool IsStunnedState
         {
             get => _isStunned;
-            protected set
+            set
             {
                 _isStunned = value;
                 gameObject.layer = LayerMask.NameToLayer(value ? Names.Layers.StunnedEnemy : Names.Layers.Enemy);
@@ -51,19 +52,21 @@ namespace Entities.Enemy
         public virtual void Stun(GameObject stunEffect = null)
         {
             IsStunnedState = true;
-            timeStunned = 0f;
+            _timeStunned = 0f;
             Rigidbody.velocity = Vector2.zero;
+            
+            var enemyTransform = transform;
 
             if (stunEffect != null)
             {
-                var stunEffectInstance = Instantiate(stunEffect, transform.position, Quaternion.identity, transform);
+                var stunEffectInstance = Instantiate(stunEffect, enemyTransform.position, Quaternion.identity, enemyTransform);
                 Destroy(stunEffectInstance, StunTimeInSeconds);
             }
 
-            if (_stunPopup != null)
+            if (stunPopup != null)
             {
                 var popupPosition = transform.position + new Vector3(0, 0.14f, 0);
-                var stunCountdownPopupInstance = Instantiate(_stunPopup, popupPosition, Quaternion.identity, this.transform);
+                var stunCountdownPopupInstance = Instantiate(stunPopup, popupPosition, Quaternion.identity, enemyTransform);
                 var stunCountdownPopup = stunCountdownPopupInstance.GetComponent<StunCountdownPopup>();
                 stunCountdownPopup.Setup(TimeSpan.FromSeconds(StunTimeInSeconds));
             }
@@ -71,10 +74,10 @@ namespace Entities.Enemy
             StartCoroutine(GameSession.ScreenShake(1.25f, 5f, .2f));
         }
 
-        protected virtual void Unstun()
+        protected virtual void UnStun()
         {
             IsStunnedState = false;
-            timeStunned = 0f;
+            _timeStunned = 0f;
         }
 
         public abstract void UpdateSkin();
@@ -94,9 +97,10 @@ namespace Entities.Enemy
 
         protected override void Flip()
         {
-            var localScale = transform.localScale;
+            var enemyTransform = transform;
+            var localScale = enemyTransform.localScale;
             localScale = new Vector2(-localScale.x, localScale.y);
-            transform.localScale = localScale;
+            enemyTransform.localScale = localScale;
         }
 
         protected virtual void UpdateAnimationStatus()
@@ -127,10 +131,10 @@ namespace Entities.Enemy
         {
             if (IsStunnedState)
             {
-                timeStunned += Time.deltaTime;
-                if (timeStunned >= StunTimeInSeconds)
+                _timeStunned += Time.deltaTime;
+                if (_timeStunned >= StunTimeInSeconds)
                 {
-                    Unstun();
+                    UnStun();
                 }
                 else
                 {

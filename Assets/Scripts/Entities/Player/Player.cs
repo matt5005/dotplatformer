@@ -3,14 +3,15 @@ using System.Linq;
 using Audio;
 using Menus;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Entities.Player
 {
     public class Player : Entity
     {
-        [SerializeField]
-        public ParticleSystem FireParticles;
+        [FormerlySerializedAs("FireParticles")] [SerializeField]
+        public ParticleSystem fireParticles;
 
         private const float DeathDelay = 0.75f;
         private const float DeathKickUp = 12f;
@@ -25,11 +26,11 @@ namespace Entities.Player
         private bool _canMove = true;
 
         private GameSession _gameSession;
-        private float _jumpPressedRemember = 0f;
+        private float _jumpPressedRemember;
         private Vector2 _movementDirection = Vector2.zero;
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
-        private float _touchingGroundRemember = 0f;
+        private float _touchingGroundRemember;
         private bool _wasPreviouslyMovingRight;
 
         [SerializeField]
@@ -42,15 +43,17 @@ namespace Entities.Player
         private float boltPropelPower = 10f;
 
         [SerializeField]
-        private bool restrictAttackWhenStanding = false;
+        private bool restrictAttackWhenStanding;
 
+        [FormerlySerializedAs("TimeToJumpAfterPressingJumpInSeconds")]
         [SerializeField]
         [Range(0.01f, 0.3f)]
-        private float TimeToJumpAfterPressingJumpInSeconds = 0.12f;
+        private float timeToJumpAfterPressingJumpInSeconds = 0.12f;
 
+        [FormerlySerializedAs("TimeToJumpAfterTouchingGroundInSeconds")]
         [SerializeField]
         [Range(0.01f, 0.5f)]
-        private float TimeToJumpAfterTouchingGroundInSeconds = 0.2f;
+        private float timeToJumpAfterTouchingGroundInSeconds = 0.2f;
 
         public bool CanMove
         {
@@ -90,7 +93,7 @@ namespace Entities.Player
 
         public void Jump()
         {
-            _jumpPressedRemember = TimeToJumpAfterPressingJumpInSeconds;
+            _jumpPressedRemember = timeToJumpAfterPressingJumpInSeconds;
         }
 
         public void KillPlayer()
@@ -240,7 +243,7 @@ namespace Entities.Player
             var isTouchingGround = _playerFeetCollider.IsTouchingLayers(LayerMask.GetMask(Names.Layers.Ground, Names.Layers.StunnedEnemy));
             if (isTouchingGround)
             {
-                _touchingGroundRemember = TimeToJumpAfterTouchingGroundInSeconds;
+                _touchingGroundRemember = timeToJumpAfterTouchingGroundInSeconds;
             }
 
             Move(_movementDirection);

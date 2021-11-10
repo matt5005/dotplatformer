@@ -29,7 +29,7 @@
         public const string EnemyHitMusic = "EnemyHitMusic";
         public const string WinLevel = "WinLevel";
 
-        public const string UI_Button = "ButtonClick";
-        public const string UI_Toggle = "ToggleSwitch";
+        public const string UIButton = "ButtonClick";
+        public const string UIToggle = "ToggleSwitch";
     }
 }

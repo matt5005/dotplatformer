@@ -33,11 +33,12 @@ namespace Entities.Enemy.Types
             if (isWalkingIntoWall)
             {
                 Flip();
-                var transformPosition = transform.position;
+                var enemyTransform = transform;
+                var transformPosition = enemyTransform.position;
                 transformPosition = new Vector2(
-                    transformPosition.x + OffsetOnChangeDirection * transform.localScale.x,
+                    transformPosition.x + OffsetOnChangeDirection * enemyTransform.localScale.x,
                     transformPosition.y);
-                transform.position = transformPosition;
+                enemyTransform.position = transformPosition;
                 Rigidbody.velocity = -Rigidbody.velocity;
                 return;
             }

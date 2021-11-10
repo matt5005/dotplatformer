@@ -14,7 +14,7 @@ namespace Menus
 
         [SerializeField]
         [Range(0.00f, 1.00f)]
-        private float instructionsMenuGameSpeed = 0f;
+        private float instructionsMenuGameSpeed;
 
         private GameSession _gameSession;
         private float _gameSpeed;
@@ -36,7 +36,7 @@ namespace Menus
 
         public void HideInstructions()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             _gameSession.gameSpeed = _gameSpeed;
             instructionsPanel.SetActive(false);

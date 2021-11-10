@@ -9,11 +9,15 @@ using UnityEngine.Serialization;
 
 public class LevelFinish : MonoBehaviour
 {
+    // ReSharper disable once UnusedMember.Local
     private const int ShowAdsAfterLevelsCompletedCount = 8;
 
     [FormerlySerializedAs("DestinationSceneIndex")]
     [SerializeField]
     private int destinationSceneIndex = -1;
+
+    [SerializeField]
+    private bool ignoreEverythingAndLoadNextSceneIndex;
     
     private bool _shouldDisplayAdsAfterFewLevels;
 
@@ -87,7 +91,15 @@ public class LevelFinish : MonoBehaviour
             }
         }
 
-        var sceneIndex = destinationSceneIndex > 0 ? destinationSceneIndex : SceneManager.GetActiveScene().buildIndex;
+        int sceneIndex;
+        if (!ignoreEverythingAndLoadNextSceneIndex)
+        {
+            sceneIndex = destinationSceneIndex > 0 ? destinationSceneIndex : SceneManager.GetActiveScene().buildIndex;
+        }
+        else
+        {
+            sceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        }
         AnimatedSceneLoader.Instance.LoadAnimatedScene(sceneIndex);
     }
 

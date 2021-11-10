@@ -5,6 +5,7 @@ using Entities.Player;
 using Level_Design.Levels;
 using Level_Design.Levels.Serialization;
 using Pickups;
+using RemoteConfigs;
 using Unity.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -13,7 +14,7 @@ namespace Level_Design
 {
     public class LevelGenerator : MonoBehaviour
     {
-        private DifficultyLevelType _difficultyLevel { get; set; } = DifficultyLevelType.Hard;
+        private DifficultyLevelType DifficultyLevel { get; set; } = DifficultyLevelType.Hard;
 
         private const int GameFrameStartX = -2;
         private const int GameFrameEndX = 31;
@@ -162,7 +163,7 @@ namespace Level_Design
 
         private void AddEnemy(EnemyData enemy, int x, int y)
         {
-            if ((int)enemy.Difficulty > (int)_difficultyLevel)
+            if ((int)enemy.Difficulty > (int)DifficultyLevel)
             {
                 return;
             }
@@ -185,8 +186,8 @@ namespace Level_Design
                         instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
                         instance.SetSpeed(enemy.HorizontalPower);
                         instance.SetJumpPower(enemy.VerticalPower);
-                        instance.DistanceToFlyHorizontally = enemy.RangeHorizontal;
-                        instance.DistanceToFlyVertically = enemy.RangeVertical;
+                        instance.distanceToFlyHorizontally = enemy.RangeHorizontal;
+                        instance.distanceToFlyVertically = enemy.RangeVertical;
                         instance.SetDifficultyLevel(enemy.Difficulty);
                         break;
                     }
@@ -258,8 +259,8 @@ namespace Level_Design
         {
             ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
             ConfigManager.FetchConfigs(
-                new RemoteConfigs.Attributes.User(),
-                new RemoteConfigs.Attributes.Application());
+                new Attributes.User(),
+                new Attributes.Application());
         }
 
         private void OnDestroy()
@@ -270,9 +271,9 @@ namespace Level_Design
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
             var difficulty = ConfigManager.appConfig.GetInt("DifficultyLevel");
-            _difficultyLevel = (DifficultyLevelType)difficulty;
+            DifficultyLevel = (DifficultyLevelType)difficulty;
 
-            Debug.Log($"Read level difficulty level: {difficulty} => {_difficultyLevel}");
+            Debug.Log($"Read level difficulty level: {difficulty} => {DifficultyLevel}");
 
             ClearInvalidEnemies(FindObjectsOfType<EnemyWalker>());
             ClearInvalidEnemies(FindObjectsOfType<EnemyFlying>());
@@ -282,7 +283,7 @@ namespace Level_Design
         {
             foreach (var enemy in enemies)
             {
-                if (enemy.DifficultyLevel > _difficultyLevel)
+                if (enemy.DifficultyLevel > DifficultyLevel)
                 {
                     DestroyImmediate(enemy.gameObject);
                 }

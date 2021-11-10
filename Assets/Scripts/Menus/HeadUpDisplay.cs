@@ -4,34 +4,38 @@ using System.Linq;
 using Entities.Player;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Menus
 {
     public class HeadUpDisplay : MonoBehaviour
     {
-        [SerializeField]
-        private TextMeshProUGUI TextLives;
+        [FormerlySerializedAs("TextLives")] [SerializeField]
+        private TextMeshProUGUI textLives;
 
-        [SerializeField]
-        private TextMeshProUGUI TextScore;
+        [FormerlySerializedAs("TextScore")] [SerializeField]
+        private TextMeshProUGUI textScore;
 
-        [SerializeField]
-        private TextMeshProUGUI TextPopup;
+        [FormerlySerializedAs("TextPopup")] [SerializeField]
+        private TextMeshProUGUI textPopup;
 
-        [SerializeField]
-        private TextMeshProUGUI TextTimer;
+        [FormerlySerializedAs("TextTimer")] [SerializeField]
+        private TextMeshProUGUI textTimer;
 
+        [FormerlySerializedAs("PopupLevelInformationDisplayDuration")]
         [SerializeField]
         [Range(0f, 5f)]
-        private float PopupLevelInformationDisplayDuration = 2f;
+        private float popupLevelInformationDisplayDuration = 2f;
 
+        [FormerlySerializedAs("PopupStartFontSize")]
         [SerializeField]
         [Range(40f, 120f)]
-        private float PopupStartFontSize = 60f;
+        private float popupStartFontSize = 60f;
 
+        [FormerlySerializedAs("PopupGoSignFontSize")]
         [SerializeField]
         [Range(40f, 120f)]
-        private float PopupGoSignFontSize = 80f;
+        private float popupGoSignFontSize = 80f;
 
         private Queue _popupDisplayStrings;
         private int _popupQueueInitialCount;
@@ -40,14 +44,14 @@ namespace Menus
         private void Start()
         {
             var session = GetGameSession();
-            TextLives.text = session.GetLifes().ToString();
-            TextScore.text = session.GetScore().ToString();
+            textLives.text = session.GetLifes().ToString();
+            textScore.text = session.GetScore().ToString();
 
             var player = FindObjectOfType<Player>();
             player.CanMove = false;
 
-            TextPopup.gameObject.SetActive(true);
-            TextPopup.SetText(string.Empty);
+            textPopup.gameObject.SetActive(true);
+            textPopup.SetText(string.Empty);
             _timePopupCreated = DateTime.Now;
 
             _popupDisplayStrings = new Queue();
@@ -61,11 +65,11 @@ namespace Menus
         {
             var session = GetGameSession();
             var timeRemaining = session.GameTimeRemaining;
-            TextTimer.text = timeRemaining.ToString("ss");
+            textTimer.text = timeRemaining.ToString("ss");
 
             var timeSinceMessagePopupCreated = (DateTime.Now - _timePopupCreated).TotalSeconds;
-            var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < PopupLevelInformationDisplayDuration && _popupDisplayStrings.Count < _popupQueueInitialCount;
-            if (!TextPopup.IsActive() || isLevelInfoFinishedDisplaying)
+            var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < popupLevelInformationDisplayDuration && _popupDisplayStrings.Count < _popupQueueInitialCount;
+            if (!textPopup.IsActive() || isLevelInfoFinishedDisplaying)
             {
                 if (session.GameTimerIsActive())
                 {
@@ -75,13 +79,13 @@ namespace Menus
                     var player = FindObjectOfType<Player>();
                     var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
                     playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
-                    var emission = player.FireParticles.emission;
+                    var emission = player.fireParticles.emission;
                     emission.rateOverTime = (float)((session.GameTimePerRound.TotalMilliseconds - timeRemaining.TotalMilliseconds) / 100);
 
                     if (timeRemaining <= TimeSpan.Zero)
                     {
                         timeRemaining = TimeSpan.Zero;
-                        TextTimer.text = timeRemaining.ToString("ss");
+                        textTimer.text = timeRemaining.ToString("ss");
 
                         session.GameTimerStop();
                         player.KillPlayer();
@@ -92,30 +96,30 @@ namespace Menus
             }
 
             const float messageSpeedCoefficient = 1.6f;
-            TextPopup.color = new Color(
-                    TextPopup.color.r,
-                    TextPopup.color.g,
-                    TextPopup.color.b,
-                    TextPopup.color.a - (Time.deltaTime * messageSpeedCoefficient));
-            TextPopup.fontSize -= Time.deltaTime * 20f;
+            textPopup.color = new Color(
+                    textPopup.color.r,
+                    textPopup.color.g,
+                    textPopup.color.b,
+                    textPopup.color.a - (Time.deltaTime * messageSpeedCoefficient));
+            textPopup.fontSize -= Time.deltaTime * 20f;
 
-            if (TextPopup.color.a <= 0)
+            if (textPopup.color.a <= 0)
             {
-                TextPopup.color = new Color(TextPopup.color.r, TextPopup.color.g, TextPopup.color.b, 1);
+                textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1);
 
                 if (_popupDisplayStrings.Count > 0)
                 {
                     if (_popupDisplayStrings.Count <= _popupQueueInitialCount - 1)
                     {
-                        TextPopup.fontSize = _popupDisplayStrings.Count == 1 ? PopupGoSignFontSize : PopupStartFontSize;
+                        textPopup.fontSize = _popupDisplayStrings.Count == 1 ? popupGoSignFontSize : popupStartFontSize;
                     }
 
                     var textToDisplay = _popupDisplayStrings.Dequeue() as string;
-                    TextPopup.SetText(textToDisplay);
+                    textPopup.SetText(textToDisplay);
                 }
                 else
                 {
-                    TextPopup.gameObject.SetActive(false);
+                    textPopup.gameObject.SetActive(false);
 
                     var player = FindObjectOfType<Player>();
                     player.CanMove = true;

@@ -1,28 +1,30 @@
 ﻿using System;
 using Menus;
 using UnityEngine;
+using UnityEngine.Serialization;
+using static System.String;
 
 namespace Audio
 {
     public class AudioManager : MonoBehaviour
     {
-        public const int DefaultMusicVolume = 5;
-        public const int DefaultSoundEffectsVolume = 2;
+        private const int DefaultMusicVolume = 5;
+        private const int DefaultSoundEffectsVolume = 2;
 
         public static AudioManager Instance;
 
-        public Sound[] Sounds;
+        [FormerlySerializedAs("Sounds")] public Sound[] sounds;
 
         public void ChangeVolume(string soundName, float volume)
         {
-            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            var sound = Array.Find(sounds, s => Compare(s.name, soundName, StringComparison.Ordinal) == 0);
             if (sound == null)
             {
                 Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
                 return;
             }
 
-            sound.Source.volume = volume;
+            sound.source.volume = volume;
         }
 
         public void PlayMusic(string soundName)
@@ -37,26 +39,26 @@ namespace Audio
 
         public void Stop(string soundName)
         {
-            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            var sound = Array.Find(sounds, s => Compare(s.name, soundName, StringComparison.Ordinal) == 0);
             if (sound == null)
             {
                 Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
                 return;
             }
 
-            sound.Source.Stop();
+            sound.source.Stop();
         }
 
         private void Awake()
         {
             Instantiate();
 
-            foreach (var sound in Sounds)
+            foreach (var sound in sounds)
             {
-                sound.Source = gameObject.AddComponent<AudioSource>();
-                sound.Source.clip = sound.Clip;
-                sound.Source.pitch = sound.Pitch;
-                sound.Source.loop = sound.IsLooped;
+                sound.source = gameObject.AddComponent<AudioSource>();
+                sound.source.clip = sound.clip;
+                sound.source.pitch = sound.pitch;
+                sound.source.loop = sound.isLooped;
             }
         }
 
@@ -80,22 +82,22 @@ namespace Audio
                 return;
             }
 
-            var sound = Array.Find(Sounds, s => s.Name.CompareTo(soundName) == 0);
+            var sound = Array.Find(sounds, s => Compare(s.name, soundName, StringComparison.Ordinal) == 0);
             if (sound == null)
             {
                 Debug.LogWarning($"Sound '{soundName}' not found in the Audio Manager");
                 return;
             }
 
-            if (sound.Source.isPlaying)
+            if (sound.source.isPlaying)
             {
                 return;
             }
 
             var isMusicSet = volumeKey == Options.MusicVolumeKey;
             float volume = (PlayerPrefs.HasKey(volumeKey) ? PlayerPrefs.GetInt(volumeKey) : isMusicSet ? DefaultMusicVolume : DefaultSoundEffectsVolume) / 10f;
-            sound.Source.volume = volume;
-            sound.Source.Play();
+            sound.source.volume = volume;
+            sound.source.Play();
         }
     }
 }

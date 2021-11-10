@@ -1,7 +1,10 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Linq;
 using Audio;
 using Money;
+using Money.Listeners;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,7 +21,7 @@ namespace Menus
 
         public void MainMenu()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
@@ -35,50 +38,50 @@ namespace Menus
 
         public void OptionsClose()
         {
-            _shopAssistant.PanelOptions.SetActive(false);
-            _shopAssistant.PanelMain.SetActive(true);
+            _shopAssistant.panelOptions.SetActive(false);
+            _shopAssistant.panelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void OptionsOpen()
         {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelOptions.SetActive(true);
+            _shopAssistant.panelMain.SetActive(false);
+            _shopAssistant.panelOptions.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void NewGameClose()
         {
-            _shopAssistant.PanelNewGame.SetActive(false);
-            _shopAssistant.PanelMain.SetActive(true);
+            _shopAssistant.panelNewGame.SetActive(false);
+            _shopAssistant.panelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void NewGameOpen()
         {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelNewGame.SetActive(true);
+            _shopAssistant.panelMain.SetActive(false);
+            _shopAssistant.panelNewGame.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void AboutOpen()
         {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelAbout.SetActive(true);
+            _shopAssistant.panelMain.SetActive(false);
+            _shopAssistant.panelAbout.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void AboutClose()
         {
-            _shopAssistant.PanelMain.SetActive(true);
-            _shopAssistant.PanelAbout.SetActive(false);
+            _shopAssistant.panelMain.SetActive(true);
+            _shopAssistant.panelAbout.SetActive(false);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void OpenWebsitePrivacyPolicy()
@@ -88,10 +91,10 @@ namespace Menus
 
         public void Quit()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
 #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
+            EditorApplication.isPlaying = false;
 #else
             Application.Quit();
 #endif
@@ -99,18 +102,18 @@ namespace Menus
 
         public void ShopClose()
         {
-            _shopAssistant.PanelShop.SetActive(false);
-            _shopAssistant.PanelMain.SetActive(true);
+            _shopAssistant.panelShop.SetActive(false);
+            _shopAssistant.panelMain.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void ShopOpen()
         {
-            _shopAssistant.PanelMain.SetActive(false);
-            _shopAssistant.PanelShop.SetActive(true);
+            _shopAssistant.panelMain.SetActive(false);
+            _shopAssistant.panelShop.SetActive(true);
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
         }
 
         public void StartFirstLevel()
@@ -132,7 +135,7 @@ namespace Menus
                 return;
             }
 
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             session.SpendScore(GainLifeCost);
@@ -141,14 +144,14 @@ namespace Menus
             {
                 assistant.UpdateScore();
             }
-            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Money.Listeners.RewardType.ExtraLife);
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, RewardType.ExtraLife);
         }
 
         public void WatchAdToGetMoney()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
-            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, Money.Listeners.RewardType.ExtraMoney);
+            _adsManager.ShowRewardedAd(AdsManager.RewardedAdPlacement, RewardType.ExtraMoney);
         }
 
         private IEnumerator DisableSceneTransitionButtonsForThreeSeconds()
@@ -192,7 +195,7 @@ namespace Menus
 
         private void LoadLevel(int sceneIndex = SceneIndexes.FirstLevel)
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
@@ -228,11 +231,11 @@ namespace Menus
             _shopAssistant = FindObjectOfType<ShopAssistant>();
             _adsManager = FindObjectOfType<AdsManager>();
 
-            _continueButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Continue"));
-            _retryButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
-            _newGameButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
-            _mainMenuButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
-            _tutorialButton = System.Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Tutorial"));
+            _continueButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Continue"));
+            _retryButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
+            _newGameButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
+            _mainMenuButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
+            _tutorialButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Tutorial"));
 
             if (_retryButton == null)
             {

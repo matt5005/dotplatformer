@@ -7,10 +7,10 @@ namespace Menus
     {
         private const float MovementSpeed = 1f;
 
-        private int _movementDirectionCoefficient = 0;
+        private int _movementDirectionCoefficient;
 
         [SerializeField]
-        private bool hideControlsWhenOnDesktop = false;
+        private bool hideControlsWhenOnDesktop;
 
         public void Attack()
         {

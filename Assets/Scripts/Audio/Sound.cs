@@ -1,21 +1,22 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Audio
 {
     [Serializable]
     public class Sound
     {
-        public AudioClip Clip;
+        [FormerlySerializedAs("Clip")] public AudioClip clip;
 
-        public bool IsLooped;
+        [FormerlySerializedAs("IsLooped")] public bool isLooped;
 
-        public string Name;
+        [FormerlySerializedAs("Name")] public string name;
 
-        [Range(0.1f, 3f)]
-        public float Pitch = 1f;
+        [FormerlySerializedAs("Pitch")] [Range(0.1f, 3f)]
+        public float pitch = 1f;
 
-        [HideInInspector]
-        public AudioSource Source;
+        [FormerlySerializedAs("Source")] [HideInInspector]
+        public AudioSource source;
     }
 }

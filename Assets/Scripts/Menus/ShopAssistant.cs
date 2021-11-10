@@ -2,19 +2,21 @@
 using Audio;
 using Entities.Enemy.Types;
 using Entities.Player;
+using RemoteConfigs;
 using Unity.RemoteConfig;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Menus
 {
     public class ShopAssistant : MonoBehaviour
     {
-        [SerializeField] public GameObject PanelMain;
-        [SerializeField] public GameObject PanelOptions;
-        [SerializeField] public GameObject PanelShop;
-        [SerializeField] public GameObject PanelNewGame;
-        [SerializeField] public GameObject PanelAbout;
+        [FormerlySerializedAs("PanelMain")] [SerializeField] public GameObject panelMain;
+        [FormerlySerializedAs("PanelOptions")] [SerializeField] public GameObject panelOptions;
+        [FormerlySerializedAs("PanelShop")] [SerializeField] public GameObject panelShop;
+        [FormerlySerializedAs("PanelNewGame")] [SerializeField] public GameObject panelNewGame;
+        [FormerlySerializedAs("PanelAbout")] [SerializeField] public GameObject panelAbout;
 
         private const int EnemySkinCost = 12500;
         private const int PlayerSkinCost = 15750;
@@ -145,8 +147,8 @@ namespace Menus
         {
             ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
             ConfigManager.FetchConfigs(
-                new RemoteConfigs.Attributes.User(),
-                new RemoteConfigs.Attributes.Application());
+                new Attributes.User(),
+                new Attributes.Application());
         }
 
         private void OnDestroy()
@@ -162,7 +164,7 @@ namespace Menus
 
         private void ProcessSkinBought()
         {
-            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UI_Button);
+            AudioManager.Instance.PlaySoundEffect(Names.Sounds.UIButton);
 
             _gameSettings.StoreUserData();
             InvalidateButtons();

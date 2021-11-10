@@ -10,7 +10,7 @@ namespace Pickups
         [SerializeField]
         private int lifeGranted = 1;
 
-        private CircleCollider2D _collider = null;
+        private CircleCollider2D _collider;
 
         private void Start()
         {
