@@ -14,7 +14,7 @@ public class LevelFinish : MonoBehaviour
 
     [FormerlySerializedAs("DestinationSceneIndex")]
     [SerializeField]
-    private int destinationSceneIndex = -1;
+    private int destinationSceneIndex = 2;
 
     [SerializeField]
     private bool ignoreEverythingAndLoadNextSceneIndex;

@@ -121,11 +121,6 @@ namespace Menus
             LoadLevel();
         }
 
-        public void StartTutorialLevel()
-        {
-            LoadLevel(SceneIndexes.Tutorial);
-        }
-
         public void WatchAdAndRestartLevel()
         {
             var session = GetSession();
