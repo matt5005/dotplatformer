@@ -50,7 +50,7 @@ public class GameSettings : MonoBehaviour
     public void StoreUserData()
     {
         var formatter = new BinaryFormatter();
-        using (FileStream file = File.Create(Application.persistentDataPath + $"/{SaveGameFileName}"))
+        using (var file = File.Create(Application.persistentDataPath + $"/{SaveGameFileName}"))
         {
             formatter.Serialize(file, StoredData);
         }
@@ -79,7 +79,7 @@ public class GameSettings : MonoBehaviour
         }
 
         var formatter = new BinaryFormatter();
-        using (FileStream file = File.Open(Application.persistentDataPath + $"/{SaveGameFileName}", FileMode.Open))
+        using (var file = File.Open(Application.persistentDataPath + $"/{SaveGameFileName}", FileMode.Open))
         {
             return (SavedData)formatter.Deserialize(file);
         }
