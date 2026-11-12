@@ -97,9 +97,10 @@ namespace Entities.Player
             _jumpPressedRemember = timeToJumpAfterPressingJumpInSeconds;
         }
 
-        public void KillPlayer()
+        public void KillPlayer(DeathCause cause = DeathCause.Unknown)
         {
             IsAlive = false;
+            _gameSession?.RecordDeathCause(cause);
             Die();
         }
 
@@ -181,6 +182,7 @@ namespace Entities.Player
             if (isCollidingWithHazard)
             {
                 AudioManager.Instance.PlaySoundEffect(Names.Sounds.EnemyHit);
+                _gameSession?.RecordDeathCause(DeathCause.Hazard);
                 GetDamage(HazardsDamageSustained);
                 return;
             }
@@ -192,6 +194,7 @@ namespace Entities.Player
             }
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.EnemyHit);
+            _gameSession?.RecordDeathCause(DeathCause.Enemy);
             GetDamage(EnemyDamageSustained);
         }
 

@@ -104,7 +104,7 @@ namespace Menus
                         textTimer.text = timeRemaining.ToString("ss");
 
                         session.GameTimerStop();
-                        player.KillPlayer();
+                        player.KillPlayer(DeathCause.Timeout);
                     }
                 }
 

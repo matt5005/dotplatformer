@@ -42,6 +42,7 @@ public class GameSession : MonoBehaviour
     private int _gameSessionLevelsCompleted;
     private Chunk _middleChunk;
     private int _playerScore;
+    private DeathCause _lastDeathCause;
     private TextMeshProUGUI _textLives;
     private TextMeshProUGUI _textScore;
     private TimeSpan _timeRemaining;
@@ -56,6 +57,7 @@ public class GameSession : MonoBehaviour
 
     public TimeSpan GameTimeRemaining => _timeRemaining;
     public GameplayDifficultyProfile CurrentDifficultyProfile { get; private set; }
+    public DeathCause LastDeathCause => _lastDeathCause;
     public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null && _foregroundBackgroundTile != null;
     public bool LoadNextLevel { get; set; } = true;
     public DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -194,6 +196,29 @@ public class GameSession : MonoBehaviour
         if (TextScore != null)
         {
             TextScore.text = _playerScore.ToString();
+        }
+    }
+
+    public void RecordDeathCause(DeathCause cause)
+    {
+        _lastDeathCause = cause;
+        Debug.Log($"Death cause recorded: {cause}");
+    }
+
+    public string GetLastDeathCauseMessage()
+    {
+        switch (_lastDeathCause)
+        {
+            case DeathCause.Hazard:
+                return "You hit a hazard. Jump earlier and use the extra time pickups.";
+            case DeathCause.Enemy:
+                return "An enemy caught you. Keep moving, jump over it, or attack when ready.";
+            case DeathCause.Timeout:
+                return "The timer ran out. Take the safer route and collect blue time pickups.";
+            case DeathCause.Fall:
+                return "You fell. Watch the next platform gap and use your jump buffer.";
+            default:
+                return "Try again—the next run will use the same forgiving controls.";
         }
     }
 

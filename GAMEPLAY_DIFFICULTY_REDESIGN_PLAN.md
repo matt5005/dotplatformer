@@ -817,6 +817,7 @@ Updated: 2026-11-12
 - `GameSession` now exposes `AddTime`, `GetRoundDuration`, and `GetMinimumDeathResetTime` so recovery systems do not edit timer state directly.
 - Early profiles convert a deterministic subset of later coin sockets into visible cyan time pickups. Beginner and EarlyGame pickups grant five seconds; Advanced grants three seconds; Mastery has none.
 - The existing HUD start overlay now teaches movement, jumping, and the goal on a new save, then keeps a shorter reminder through the EarlyGame band. The timer remains stopped until the overlay is dismissed.
+- `DeathCause` is now recorded for hazard hits, enemy hits, and timer expiry. The lose screen reuses its existing game-over label to show a short corrective hint, while keeping score and rewarded-life actions unchanged.
 
 ### Verification already completed
 
@@ -827,7 +828,7 @@ Updated: 2026-11-12
 
 ### Current state and known limits
 
-- The code changes above are the implemented foundation, not the full redesign. The tutorial flow is currently an in-level start overlay rather than a separate guided tutorial scene. Explicit checkpoint presentation, death-cause feedback, deterministic seed/replay, and local attempt telemetry are still pending.
+- The code changes above are the implemented foundation, not the full redesign. The tutorial flow is currently an in-level start overlay rather than a separate guided tutorial scene. Explicit checkpoint presentation, deterministic seed/replay, and local attempt telemetry are still pending; death-cause feedback now exists in its first runtime form.
 - Chunk validation is structural and boundary-based. It does not yet prove physics reachability across all possible player trajectories; the planned candidate simulation/playtest matrix remains necessary.
 - The existing chunk data remains embedded in `LevelDesignJson.cs`. Moving it to a versioned asset is desirable, but should be done only after the validator and fallback behavior are covered by tests.
 - The existing Remote Config event subscription is intentionally retained for compatibility. It should be consolidated later if duplicate persistent/scene objects are observed in a production build.

@@ -16,6 +16,9 @@ namespace Menus
         [FormerlySerializedAs("_buttonWatchAdToGetLife")] [SerializeField]
         private Button buttonWatchAdToGetLife;
 
+        [SerializeField]
+        private TextMeshProUGUI textDeathCause;
+
         public void UpdateScore()
         {
             var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
@@ -28,9 +31,26 @@ namespace Menus
             textScore.text = score.ToString();
         }
 
+        public void UpdateDeathCause()
+        {
+            var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
+            if (session == null)
+            {
+                return;
+            }
+
+            var label = textDeathCause ?? FindObjectsOfType<TextMeshProUGUI>()
+                .FirstOrDefault(text => text.name == "TextGameOver");
+            if (label != null)
+            {
+                label.text = $"GAME OVER\n<size=55>{session.GetLastDeathCauseMessage()}</size>";
+            }
+        }
+
         private void Start()
         {
             UpdateScore();
+            UpdateDeathCause();
         }
 
         private void Awake()
