@@ -57,6 +57,10 @@ namespace Menus
 
             _popupDisplayStrings = new Queue();
             _popupDisplayStrings.Enqueue($"Level #{session.GetLevelsCompleted() + 1}");
+            foreach (var prompt in GetIntroPrompts(session))
+            {
+                _popupDisplayStrings.Enqueue(prompt);
+            }
             _popupDisplayStrings.Enqueue("Go!");
 
             _popupQueueInitialCount = _popupDisplayStrings.Count;
@@ -153,6 +157,27 @@ namespace Menus
             }
 
             return 0;
+        }
+
+        private static string[] GetIntroPrompts(GameSession session)
+        {
+            var profile = session.GetDifficultyProfile();
+            if (!profile.TutorialPromptsEnabled)
+            {
+                return new string[0];
+            }
+
+            if (session.GetTotalLevelsCompleted() == 0)
+            {
+                return new[]
+                {
+                    "Move with A/D or the left/right buttons",
+                    "Jump with Space or the jump button",
+                    "Reach the flag before the timer runs out"
+                };
+            }
+
+            return new[] { "Move, jump, and reach the flag" };
         }
 
         private GameSession GetGameSession()

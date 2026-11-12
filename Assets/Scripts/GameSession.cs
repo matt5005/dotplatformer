@@ -234,6 +234,21 @@ public class GameSession : MonoBehaviour
         _timerStarted = true;
     }
 
+    public void AddTime(int seconds)
+    {
+        if (seconds <= 0)
+        {
+            return;
+        }
+
+        _timeRemaining += TimeSpan.FromSeconds(seconds);
+        Debug.Log($"Time gained ({seconds}s), remaining: {_timeRemaining.TotalSeconds:0}s");
+    }
+
+    public TimeSpan GetRoundDuration() => GameTimePerRound;
+
+    public TimeSpan GetMinimumDeathResetTime() => _gameMinTimeSetOnDeath;
+
     public void GameTimerStop()
     {
         _timerStarted = false;

@@ -220,7 +220,18 @@ namespace Level_Design
                     {
                         if (ignoreScenePersists) break;
 
-                        InstantiateScenePersistObject(coin, x, y);
+                        var coinInstance = InstantiateScenePersistObject(coin, x, y);
+                        if (ShouldSpawnTimePickup(x, y))
+                        {
+                            var coinPickup = coinInstance.GetComponent<CoinPickup>();
+                            if (coinPickup != null)
+                            {
+                                coinPickup.enabled = false;
+                            }
+
+                            var timePickup = coinInstance.gameObject.AddComponent<TimePickup>();
+                            timePickup.Configure(_activeProfile.TimePickupSeconds);
+                        }
                         break;
                     }
                 case TileType.Heart:
@@ -283,11 +294,27 @@ namespace Level_Design
             return value <= profile.HazardDensityMultiplier;
         }
 
-        private void InstantiateScenePersistObject(MonoBehaviour obj, int x, int y)
+        private bool ShouldSpawnTimePickup(int x, int y)
+        {
+            var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
+            if (profile.TimePickupSeconds <= 0 || profile.TimePickupChance <= 0f || x < 10)
+            {
+                return false;
+            }
+
+            var completedLevels = FindObjectOfType<GameSession>()?.GetTotalLevelsCompleted() ?? 0;
+            var value = Mathf.Sin((x + completedLevels * 47) * 17.123f +
+                                  (y + completedLevels * 13) * 31.731f) * 15731.743f;
+            value -= Mathf.Floor(value);
+            return value <= profile.TimePickupChance;
+        }
+
+        private MonoBehaviour InstantiateScenePersistObject(MonoBehaviour obj, int x, int y)
         {
             var scenePersist = FindObjectOfType<ScenePersist>();
             var instance = Instantiate(obj, scenePersist.transform);
             instance.transform.position = new Vector3(x + ObjectOffset, y + 0.45f, 0);
+            return instance;
         }
 
         private void Awake()

@@ -814,6 +814,9 @@ Updated: 2026-11-12
 - The timer HUD only starts a screen-shake warning when crossing a warning threshold; it no longer starts a coroutine every frame near timeout.
 - Mobile movement releases now clear both the input direction and horizontal player velocity on pointer cancellation, focus loss, pause, disable, or a scene transition.
 - `LevelChunkValidator` checks chunk dimensions, tile enum values, enemy bounds/types/difficulty, and finite movement parameters. `LevelLibrary` reports invalid authoring data and makes bounded attempts to select fresh candidates with safe entry/exit boundaries.
+- `GameSession` now exposes `AddTime`, `GetRoundDuration`, and `GetMinimumDeathResetTime` so recovery systems do not edit timer state directly.
+- Early profiles convert a deterministic subset of later coin sockets into visible cyan time pickups. Beginner and EarlyGame pickups grant five seconds; Advanced grants three seconds; Mastery has none.
+- The existing HUD start overlay now teaches movement, jumping, and the goal on a new save, then keeps a shorter reminder through the EarlyGame band. The timer remains stopped until the overlay is dismissed.
 
 ### Verification already completed
 
@@ -824,7 +827,7 @@ Updated: 2026-11-12
 
 ### Current state and known limits
 
-- The code changes above are the implemented foundation, not the full redesign. The tutorial flow, explicit checkpoints, time pickups, death-cause feedback, deterministic seed/replay, and local attempt telemetry are still pending.
+- The code changes above are the implemented foundation, not the full redesign. The tutorial flow is currently an in-level start overlay rather than a separate guided tutorial scene. Explicit checkpoint presentation, death-cause feedback, deterministic seed/replay, and local attempt telemetry are still pending.
 - Chunk validation is structural and boundary-based. It does not yet prove physics reachability across all possible player trajectories; the planned candidate simulation/playtest matrix remains necessary.
 - The existing chunk data remains embedded in `LevelDesignJson.cs`. Moving it to a versioned asset is desirable, but should be done only after the validator and fallback behavior are covered by tests.
 - The existing Remote Config event subscription is intentionally retained for compatibility. It should be consolidated later if duplicate persistent/scene objects are observed in a production build.
@@ -835,8 +838,8 @@ Updated: 2026-11-12
 2. Open `Level_Generated`, complete at least three rounds, and verify the profile log changes only at the documented completion thresholds.
 3. Force an empty/invalid Remote Config response and verify that the local timer and profile still make the round playable.
 4. Add a small editor/runtime test suite around `LevelChunkValidator`; include malformed tile count, invalid enemy coordinates, non-finite movement values, and unsafe start/end boundary cases.
-5. Implement the tutorial coordinator and first-run scene flow from Sections 9–11 before adding more enemy variety.
-6. Add checkpoints/respawn and visible death causes from Section 19, then add profile-aware time pickups from Section 20.
+5. Implement the tutorial coordinator and first-run scene flow from Sections 9–11 before adding more enemy variety. The current HUD prompts are the fallback path.
+6. Make checkpoints/respawn explicit and visible from Section 19, then replace coin-derived time pickups with authored pickup sockets if level data is externalized.
 7. Add deterministic seed capture and attempt telemetry from Section 23, and run the Phase 3–5 playtest matrix before final balance tuning.
 
 ### Commit boundary for this work
