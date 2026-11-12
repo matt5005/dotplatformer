@@ -17,6 +17,8 @@ namespace Level_Design
         private DifficultyLevelType DifficultyLevel { get; set; } = DifficultyLevelType.Hard;
 
         private GameplayDifficultyProfile _activeProfile;
+        private float _effectiveHazardDensityMultiplier;
+        private int _effectiveMaximumEnemyCount;
         private int _spawnedEnemyCount;
 
         private const int GameFrameStartX = -2;
@@ -57,6 +59,17 @@ namespace Level_Design
             _activeProfile = gameSession != null ? gameSession.GetDifficultyProfile() :
                 GameplayDifficultyProfile.ForCompletedLevels(0);
             DifficultyLevel = _activeProfile.MaximumEnemyDifficulty;
+            var retryAssistance = gameSession != null && gameSession.IsRetryAssistanceActive;
+            _effectiveHazardDensityMultiplier = retryAssistance ?
+                Mathf.Max(0.1f, _activeProfile.HazardDensityMultiplier * 0.65f) :
+                _activeProfile.HazardDensityMultiplier;
+            _effectiveMaximumEnemyCount = retryAssistance ?
+                Mathf.Max(0, _activeProfile.MaximumEnemyCount - 1) :
+                _activeProfile.MaximumEnemyCount;
+            if (retryAssistance)
+            {
+                Debug.Log("Retry assistance active: reducing hazards and enemy budget for this attempt.");
+            }
             _spawnedEnemyCount = 0;
             var ignoreScenePersists = !gameSession.LoadNextLevel;
 
@@ -172,7 +185,7 @@ namespace Level_Design
         {
             var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
             if ((int)enemy.Difficulty > (int)profile.MaximumEnemyDifficulty ||
-                _spawnedEnemyCount >= profile.MaximumEnemyCount ||
+                _spawnedEnemyCount >= _effectiveMaximumEnemyCount ||
                 enemy.Type == EnemyType.Flying && !profile.FlyersEnabled)
             {
                 return;
@@ -277,12 +290,14 @@ namespace Level_Design
         private bool ShouldSpawnHazard(int x, int y)
         {
             var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
-            if (profile.HazardDensityMultiplier >= 0.99f)
+            var hazardDensityMultiplier = _effectiveHazardDensityMultiplier > 0f ?
+                _effectiveHazardDensityMultiplier : profile.HazardDensityMultiplier;
+            if (hazardDensityMultiplier >= 0.99f)
             {
                 return true;
             }
 
-            if (profile.HazardDensityMultiplier <= 0.01f)
+            if (hazardDensityMultiplier <= 0.01f)
             {
                 return false;
             }
@@ -291,7 +306,7 @@ namespace Level_Design
             var value = Mathf.Sin((x + completedLevels * 31) * 12.9898f +
                                   (y + completedLevels * 17) * 78.233f) * 43758.5453f;
             value -= Mathf.Floor(value);
-            return value <= profile.HazardDensityMultiplier;
+            return value <= hazardDensityMultiplier;
         }
 
         private bool ShouldSpawnTimePickup(int x, int y)

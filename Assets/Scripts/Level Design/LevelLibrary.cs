@@ -49,7 +49,15 @@ namespace Level_Design
 
         private bool ParseJsonIntoLevelChunks(string json)
         {
-            _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+            try
+            {
+                _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogError($"Level data could not be parsed: {exception.Message}");
+                return false;
+            }
 
             if (_chunks == null || _chunks.ChunksEntry == null || _chunks.ChunksMiddle == null || _chunks.ChunksExit == null)
             {
@@ -160,19 +168,37 @@ namespace Level_Design
         private (Chunk, Chunk, Chunk) GeneratePlayableLevel(Chunk previousEntry, Chunk previousMiddle, Chunk previousExit)
         {
             const int maximumAttempts = 24;
+            (Chunk, Chunk, Chunk) fallback = default;
+            var hasFallback = false;
             for (var attempt = 0; attempt < maximumAttempts; attempt++)
             {
                 var candidate = GenerateRandomLevel();
-                if (IsDifferentFromPrevious(candidate, previousEntry, previousMiddle, previousExit) &&
-                    LevelChunkValidator.HasSafeBoundary(candidate.Item1, true) &&
+                if (!IsDifferentFromPrevious(candidate, previousEntry, previousMiddle, previousExit))
+                {
+                    continue;
+                }
+
+                if (!hasFallback)
+                {
+                    fallback = candidate;
+                    hasFallback = true;
+                }
+
+                if (LevelChunkValidator.HasSafeBoundary(candidate.Item1, true) &&
                     LevelChunkValidator.HasSafeBoundary(candidate.Item3, false))
                 {
                     return candidate;
                 }
             }
 
-            Debug.LogWarning("Could not find a fresh candidate with safe boundaries; using a structurally validated fallback candidate.");
-            return GenerateRandomLevel();
+            if (hasFallback)
+            {
+                Debug.LogWarning("Could not find a fresh candidate with safe boundaries; using a structurally validated fresh candidate.");
+                return fallback;
+            }
+
+            Debug.LogWarning("Could not find a fresh candidate; retaining the current chunk combination.");
+            return (previousEntry, previousMiddle, previousExit);
         }
 
         private static bool IsDifferentFromPrevious(

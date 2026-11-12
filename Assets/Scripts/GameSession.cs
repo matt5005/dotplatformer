@@ -49,6 +49,7 @@ public class GameSession : MonoBehaviour
     private TimeSpan _timeRemaining;
     private bool _timerStarted;
     private int _totalLevelsCompleted;
+    private int _consecutiveDeaths;
     private int _remoteGameTimeOverrideSeconds;
     private int _remoteDeathResetOverrideSeconds;
     private int _generationSeed;
@@ -67,6 +68,8 @@ public class GameSession : MonoBehaviour
     public DeathCause LastDeathCause => _lastDeathCause;
     public int CurrentLevelSeed => _currentLevelSeed;
     public bool HasCheckpoint => _hasCheckpoint;
+    public int ConsecutiveDeaths => _consecutiveDeaths;
+    public bool IsRetryAssistanceActive => _consecutiveDeaths >= 2 && GetDifficultyProfile().TutorialPromptsEnabled;
     public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null && _foregroundBackgroundTile != null;
     public bool LoadNextLevel { get; set; } = true;
     public DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -274,6 +277,7 @@ public class GameSession : MonoBehaviour
 
     public void RecordAttemptDeath(Vector3 position)
     {
+        _consecutiveDeaths++;
         _attemptRecorder.RecordDeath(
             _lastDeathCause == DeathCause.None ? DeathCause.Unknown : _lastDeathCause,
             position,
@@ -284,6 +288,7 @@ public class GameSession : MonoBehaviour
     {
         var completionTime = Mathf.Max(0f, (float)(GameTimePerRound - GameTimeRemaining).TotalSeconds);
         _attemptRecorder.RecordCompletion(completionTime);
+        _consecutiveDeaths = 0;
     }
 
     public string GetLastDeathCauseMessage()
