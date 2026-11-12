@@ -1,4 +1,4 @@
-﻿using Cinemachine;
+﻿
 using Entities.Enemy;
 using Entities.Enemy.Types;
 using Entities.Player;
@@ -6,7 +6,7 @@ using Level_Design.Levels;
 using Level_Design.Levels.Serialization;
 using Pickups;
 using RemoteConfigs;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -235,7 +235,7 @@ namespace Level_Design
                     {
                         var playerInstance = Instantiate(player);
                         playerInstance.transform.position = new Vector3(x + ObjectOffset, y + PlayerOffset, 0);
-                        var vcam = FindObjectOfType<CinemachineVirtualCamera>();
+                        var vcam = FindObjectOfType<Unity.Cinemachine.CinemachineVirtualCamera>();
                         vcam.LookAt = playerInstance.transform;
                         vcam.Follow = playerInstance.transform;
                         break;
@@ -257,20 +257,20 @@ namespace Level_Design
 
         private void Awake()
         {
-            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
-            ConfigManager.FetchConfigs(
+            RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchConfigs(
                 new Attributes.User(),
                 new Attributes.Application());
         }
 
         private void OnDestroy()
         {
-            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchCompleted -= ConfigManagerFetchCompleted;
         }
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var difficulty = ConfigManager.appConfig.GetInt("DifficultyLevel");
+            var difficulty = RemoteConfigService.Instance.appConfig.GetInt("DifficultyLevel");
             DifficultyLevel = (DifficultyLevelType)difficulty;
 
             Debug.Log($"Read level difficulty level: {difficulty} => {DifficultyLevel}");

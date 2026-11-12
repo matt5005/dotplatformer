@@ -34,7 +34,7 @@ public class Spring : MonoBehaviour
                 var playerBody = player.GetComponent<Rigidbody2D>();
                 if (playerBody != null)
                 {
-                    playerBody.velocity = new Vector2(playerBody.velocity.x, springPower);
+                    playerBody.linearVelocity = new Vector2(playerBody.linearVelocity.x, springPower);
                 }
             }
         }

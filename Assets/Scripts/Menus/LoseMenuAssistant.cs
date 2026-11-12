@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using RemoteConfigs;
 using TMPro;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -35,20 +35,20 @@ namespace Menus
 
         private void Awake()
         {
-            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
-            ConfigManager.FetchConfigs(
+            RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchConfigs(
                 new Attributes.User(),
                 new Attributes.Application());
         }
 
         private void OnDestroy()
         {
-            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchCompleted -= ConfigManagerFetchCompleted;
         }
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var shouldDisplayAds = ConfigManager.appConfig.GetBool("DisplayAdsAndGetLife");
+            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetLife");
             buttonWatchAdToGetLife.gameObject.SetActive(shouldDisplayAds);
         }
     }

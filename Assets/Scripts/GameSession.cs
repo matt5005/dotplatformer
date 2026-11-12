@@ -2,11 +2,11 @@
 using System.Collections;
 using System.Linq;
 using Audio;
-using Cinemachine;
+
 using Level_Design.Levels.Serialization;
 using RemoteConfigs;
 using TMPro;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -119,8 +119,8 @@ public class GameSession : MonoBehaviour
             _totalLevelsCompleted = settings.StoredData.TotalLevelsCompleted;
         }
 
-        ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
-        ConfigManager.FetchConfigs(
+        RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
+        RemoteConfigService.Instance.FetchConfigs(
             new Attributes.User(),
             new Attributes.Application());
     }
@@ -139,18 +139,18 @@ public class GameSession : MonoBehaviour
     public static IEnumerator ScreenShake(float amplitudeGain, float frequencyGain, float durationInSeconds)
     {
         float amplitude = 0f, frequency = 0f;
-        CinemachineBasicMultiChannelPerlin noise = null;
-        var vcam = FindObjectOfType<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineBasicMultiChannelPerlin noise = null;
+        var vcam = FindObjectOfType<Unity.Cinemachine.CinemachineVirtualCamera>();
         if (vcam != null)
         {
-            noise = vcam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+            noise = vcam.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
             if (noise != null)
             {
-                amplitude = noise.m_AmplitudeGain;
-                frequency = noise.m_FrequencyGain;
+                amplitude = noise.AmplitudeGain;
+                frequency = noise.FrequencyGain;
 
-                noise.m_AmplitudeGain = amplitudeGain;
-                noise.m_FrequencyGain = frequencyGain;
+                noise.AmplitudeGain = amplitudeGain;
+                noise.FrequencyGain = frequencyGain;
             }
         }
 
@@ -158,8 +158,8 @@ public class GameSession : MonoBehaviour
 
         if (vcam != null && noise != null)
         {
-            noise.m_AmplitudeGain = amplitude;
-            noise.m_FrequencyGain = frequency;
+            noise.AmplitudeGain = amplitude;
+            noise.FrequencyGain = frequency;
         }
     }
 
@@ -331,10 +331,10 @@ public class GameSession : MonoBehaviour
 
     private void ConfigManagerFetchCompleted(ConfigResponse obj)
     {
-        var gameTimePerRound = ConfigManager.appConfig.GetInt("GameTimePerRoundInSeconds");
+        var gameTimePerRound = RemoteConfigService.Instance.appConfig.GetInt("GameTimePerRoundInSeconds");
         GameTimePerRound = TimeSpan.FromSeconds(gameTimePerRound);
 
-        var gameMinTimeSetOnDeath = ConfigManager.appConfig.GetInt("GameMinTimeSetOnDeathInSeconds");
+        var gameMinTimeSetOnDeath = RemoteConfigService.Instance.appConfig.GetInt("GameMinTimeSetOnDeathInSeconds");
         _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(gameMinTimeSetOnDeath);
 
         _timeRemaining = GameTimePerRound;

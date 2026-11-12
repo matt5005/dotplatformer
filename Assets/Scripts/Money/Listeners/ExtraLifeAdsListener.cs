@@ -3,7 +3,7 @@ using UnityEngine.Advertisements;
 
 namespace Money.Listeners
 {
-    internal class ExtraLifeAdsListener : IUnityAdsListener
+    internal class ExtraLifeAdsListener : IUnityAdsLoadListener, IUnityAdsShowListener
     {
         private readonly GameSettings _gameSettings;
         private readonly GameSession _gameSession;
@@ -14,32 +14,36 @@ namespace Money.Listeners
             _gameSession = gameSession;
         }
 
-        public void OnUnityAdsDidError(string message)
+        public void OnUnityAdsAdLoaded(string adUnitId)
         {
-            Debug.LogWarning(message);
-
-            Advertisement.RemoveListener(this);
+            Advertisement.Show(adUnitId, this);
         }
 
-        public void OnUnityAdsDidFinish(string placementId, ShowResult showResult)
+        public void OnUnityAdsFailedToLoad(string adUnitId, UnityAdsLoadError error, string message)
         {
-            if (showResult != ShowResult.Finished)
+            Debug.LogWarning($"Could not load ad {adUnitId}: {error} - {message}");
+        }
+
+        public void OnUnityAdsShowFailure(string adUnitId, UnityAdsShowError error, string message)
+        {
+            Debug.LogWarning($"Could not show ad {adUnitId}: {error} - {message}");
+        }
+
+        public void OnUnityAdsShowStart(string adUnitId)
+        {
+        }
+
+        public void OnUnityAdsShowClick(string adUnitId)
+        {
+        }
+
+        public void OnUnityAdsShowComplete(string adUnitId, UnityAdsShowCompletionState showCompletionState)
+        {
+            if (showCompletionState == UnityAdsShowCompletionState.COMPLETED)
             {
-                Debug.Log($"Ad did not finish (id:{placementId} / result:{showResult}");
+                _gameSession.SetLifes();
+                AnimatedSceneLoader.Instance.LoadAnimatedScene(_gameSettings.restartToSceneIndex);
             }
-
-            _gameSession.SetLifes();
-            AnimatedSceneLoader.Instance.LoadAnimatedScene(_gameSettings.restartToSceneIndex);
-
-            Advertisement.RemoveListener(this);
-        }
-
-        public void OnUnityAdsDidStart(string placementId)
-        {
-        }
-
-        public void OnUnityAdsReady(string placementId)
-        {
         }
     }
 }

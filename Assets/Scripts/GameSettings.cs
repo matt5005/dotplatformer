@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -49,11 +48,11 @@ public class GameSettings : MonoBehaviour
 
     public void StoreUserData()
     {
-        var formatter = new BinaryFormatter();
-        using (var file = File.Create(Application.persistentDataPath + $"/{SaveGameFileName}"))
-        {
-            formatter.Serialize(file, StoredData);
-        }
+        if (StoredData == null)
+            StoredData = new SavedData();
+
+        var path = Path.Combine(Application.persistentDataPath, SaveGameFileName);
+        File.WriteAllText(path, JsonUtility.ToJson(StoredData, true));
     }
 
     public void LoadUserData()
@@ -78,10 +77,21 @@ public class GameSettings : MonoBehaviour
             return null;
         }
 
-        var formatter = new BinaryFormatter();
-        using (var file = File.Open(Application.persistentDataPath + $"/{SaveGameFileName}", FileMode.Open))
+        var path = Path.Combine(Application.persistentDataPath, SaveGameFileName);
+        try
         {
-            return (SavedData)formatter.Deserialize(file);
+            var json = File.ReadAllText(path);
+            return string.IsNullOrWhiteSpace(json) ? null : JsonUtility.FromJson<SavedData>(json);
+        }
+        catch (IOException exception)
+        {
+            Debug.LogWarning($"Could not read saved data: {exception.Message}");
+            return null;
+        }
+        catch (ArgumentException exception)
+        {
+            Debug.LogWarning($"Saved data is invalid and will be reset: {exception.Message}");
+            return null;
         }
     }
 

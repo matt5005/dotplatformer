@@ -114,7 +114,7 @@ namespace Entities.Player
                 return;
             }
 
-            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(direction.x), Rigidbody.velocity.y);
+            Rigidbody.linearVelocity = new Vector2(speed * Mathf.Sign(direction.x), Rigidbody.linearVelocity.y);
 
             if (Mathf.Abs(direction.x) > MovementMagnitudeThreshold)
             {
@@ -133,7 +133,7 @@ namespace Entities.Player
         protected override void Die()
         {
             Animator.SetTrigger(Hurt);
-            Rigidbody.velocity = new Vector2(-Rigidbody.velocity.x, DeathKickUp);
+            Rigidbody.linearVelocity = new Vector2(-Rigidbody.linearVelocity.x, DeathKickUp);
             ProcessDeath();
         }
 
@@ -200,10 +200,10 @@ namespace Entities.Player
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.PlayerJump);
 
-            var velocity = Rigidbody.velocity;
+            var velocity = Rigidbody.linearVelocity;
             var speedHorizontalFraction = velocity.x * Time.deltaTime;
             velocity += new Vector2(-speedHorizontalFraction, jumpPower);
-            Rigidbody.velocity = velocity;
+            Rigidbody.linearVelocity = velocity;
             _jumpPressedRemember = 0f;
             _touchingGroundRemember = 0f;
         }
@@ -275,7 +275,7 @@ namespace Entities.Player
 
         private void UpdateState()
         {
-            Animator.SetTrigger(Rigidbody.velocity == Vector2.zero ? "Idle" : "Run");
+            Animator.SetTrigger(Rigidbody.linearVelocity == Vector2.zero ? "Idle" : "Run");
         }
     }
 }

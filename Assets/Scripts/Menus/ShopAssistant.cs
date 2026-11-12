@@ -3,7 +3,7 @@ using Audio;
 using Entities.Enemy.Types;
 using Entities.Player;
 using RemoteConfigs;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -145,20 +145,20 @@ namespace Menus
 
         private void Awake()
         {
-            ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
-            ConfigManager.FetchConfigs(
+            RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchConfigs(
                 new Attributes.User(),
                 new Attributes.Application());
         }
 
         private void OnDestroy()
         {
-            ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchCompleted -= ConfigManagerFetchCompleted;
         }
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var shouldDisplayAds = ConfigManager.appConfig.GetBool("DisplayAdsAndGetMoney");
+            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetMoney");
             shopPanelCommercial.SetActive(shouldDisplayAds);
         }
 

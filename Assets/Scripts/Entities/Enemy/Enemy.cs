@@ -53,7 +53,7 @@ namespace Entities.Enemy
         {
             IsStunnedState = true;
             _timeStunned = 0f;
-            Rigidbody.velocity = Vector2.zero;
+            Rigidbody.linearVelocity = Vector2.zero;
             
             var enemyTransform = transform;
 
@@ -118,7 +118,7 @@ namespace Entities.Enemy
                 return;
             }
 
-            if (Mathf.Abs(Rigidbody.velocity.x) > 0)
+            if (Mathf.Abs(Rigidbody.linearVelocity.x) > 0)
             {
                 Animator.SetTrigger(RunAction);
                 return;

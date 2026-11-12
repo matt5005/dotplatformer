@@ -2,7 +2,7 @@
 using Entities.Player;
 using Money;
 using RemoteConfigs;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -47,20 +47,20 @@ public class LevelFinish : MonoBehaviour
 
     private void Awake()
     {
-        ConfigManager.FetchCompleted += ConfigManagerFetchCompleted;
-        ConfigManager.FetchConfigs(
+        RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
+        RemoteConfigService.Instance.FetchConfigs(
             new Attributes.User(),
             new Attributes.Application());
     }
 
     private void OnDestroy()
     {
-        ConfigManager.FetchCompleted -= ConfigManagerFetchCompleted;
+        RemoteConfigService.Instance.FetchCompleted -= ConfigManagerFetchCompleted;
     }
 
     private void ConfigManagerFetchCompleted(ConfigResponse obj)
     {
-        _shouldDisplayAdsAfterFewLevels = ConfigManager.appConfig.GetBool("DisplayAdsAfterFewLevels");
+        _shouldDisplayAdsAfterFewLevels = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAfterFewLevels");
     }
 
     private void LoadNextLevel()

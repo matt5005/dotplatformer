@@ -39,7 +39,7 @@ namespace Entities.Enemy.Types
                     transformPosition.x + OffsetOnChangeDirection * enemyTransform.localScale.x,
                     transformPosition.y);
                 enemyTransform.position = transformPosition;
-                Rigidbody.velocity = -Rigidbody.velocity;
+                Rigidbody.linearVelocity = -Rigidbody.linearVelocity;
                 return;
             }
 
@@ -49,12 +49,12 @@ namespace Entities.Enemy.Types
                 return;
             }
             Flip();
-            Rigidbody.velocity = -Rigidbody.velocity;
+            Rigidbody.linearVelocity = -Rigidbody.linearVelocity;
         }
 
         private void Move()
         {
-            Rigidbody.velocity = new Vector2(speed * Mathf.Sign(transform.localScale.x), Rigidbody.velocity.y);
+            Rigidbody.linearVelocity = new Vector2(speed * Mathf.Sign(transform.localScale.x), Rigidbody.linearVelocity.y);
         }
 
         private void Start()

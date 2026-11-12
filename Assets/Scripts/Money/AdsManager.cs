@@ -1,7 +1,7 @@
 ﻿using Menus;
 using Money.Listeners;
 using RemoteConfigs;
-using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.Advertisements;
 
@@ -19,7 +19,7 @@ namespace Money
 
         public void ShowRewardedAd(string placementId, RewardType rewardType)
         {
-            IUnityAdsListener adsListener = null;
+            IUnityAdsLoadListener adsListener = null;
             switch (rewardType)
             {
                 case RewardType.ExtraLife:
@@ -38,8 +38,10 @@ namespace Money
                     break;
                 }
             }
-            Advertisement.AddListener(adsListener);
-            Advertisement.Show(placementId);
+            if (adsListener != null)
+            {
+                Advertisement.Load(placementId, adsListener);
+            }
         }
 
         public void ShowInterstitialAdAfterNumberOfLevelsCompleted(int levelsCompleted)
@@ -49,25 +51,25 @@ namespace Money
                 return;
             }
 
-            Advertisement.Show(InterstitialAdPlacement);
+            Advertisement.Load(InterstitialAdPlacement, new InterstitialAdListener());
         }
 
         private void Awake()
         {
-            ConfigManager.FetchCompleted += UpdateConfigManagerFetchCompleted;
-            ConfigManager.FetchConfigs(
+            RemoteConfigService.Instance.FetchCompleted += UpdateConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchConfigs(
                 new Attributes.User(),
                 new Attributes.Application());
         }
 
         private void OnDestroy()
         {
-            ConfigManager.FetchCompleted -= UpdateConfigManagerFetchCompleted;
+            RemoteConfigService.Instance.FetchCompleted -= UpdateConfigManagerFetchCompleted;
         }
 
         private void Start()
         {
-            Advertisement.Initialize(GooglePlayId, true);
+            Advertisement.Initialize(GooglePlayId, true, new AdsInitializationListener());
         }
 
         private void UpdateConfigManagerFetchCompleted(ConfigResponse configResponse)
@@ -82,11 +84,24 @@ namespace Money
 
         private void UpdateExtraMoneyParameters()
         {
-            _minAdExtraMoney = ConfigManager.appConfig.GetInt("MinAdExtraMoney");
-            _maxAdExtraMoney = ConfigManager.appConfig.GetInt("MaxAdExtraMoney");
-            _levelsCompletedCapForAd = ConfigManager.appConfig.GetInt("LevelsCompletedCapForAd");
+            _minAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MinAdExtraMoney");
+            _maxAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MaxAdExtraMoney");
+            _levelsCompletedCapForAd = RemoteConfigService.Instance.appConfig.GetInt("LevelsCompletedCapForAd");
 
             Debug.Log($"Ad money updated: {_minAdExtraMoney}, {_maxAdExtraMoney}; LevelsCompletedCapForAd: {_levelsCompletedCapForAd}");
+        }
+
+        private sealed class AdsInitializationListener : IUnityAdsInitializationListener
+        {
+            public void OnInitializationComplete()
+            {
+                Debug.Log("Unity Ads initialization complete.");
+            }
+
+            public void OnInitializationFailed(UnityAdsInitializationError error, string message)
+            {
+                Debug.LogWarning($"Unity Ads initialization failed: {error} - {message}");
+            }
         }
     }
 }

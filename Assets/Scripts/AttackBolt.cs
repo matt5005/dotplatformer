@@ -29,7 +29,7 @@ public class AttackBolt : MonoBehaviour
     public void Propel(Vector2 direction)
     {
         var rigidbodyComponent = GetComponent<Rigidbody2D>();
-        rigidbodyComponent.velocity += direction;
+        rigidbodyComponent.linearVelocity += direction;
     }
 
     private void Awake()

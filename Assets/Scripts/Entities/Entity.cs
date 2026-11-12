@@ -32,13 +32,13 @@ namespace Entities
 
         protected virtual void Flip()
         {
-            var hasHorizontalSpeed = Mathf.Abs(Rigidbody.velocity.x) > Mathf.Epsilon;
+            var hasHorizontalSpeed = Mathf.Abs(Rigidbody.linearVelocity.x) > Mathf.Epsilon;
             if (!hasHorizontalSpeed)
             {
                 return;
             }
 
-            var directionSign = Mathf.Sign(Rigidbody.velocity.x);
+            var directionSign = Mathf.Sign(Rigidbody.linearVelocity.x);
             var localScale = transform.localScale;
             localScale = new Vector2(Mathf.Abs(localScale.x) * directionSign, localScale.y);
             transform.localScale = localScale;

@@ -3,10 +3,10 @@
 [Serializable]
 public class ShopPurchases
 {
-    public bool IsPlayerSkinOneBought { get; set; }
-    public bool IsPlayerSkinTwoBought { get; set; }
-    public bool IsPlayerSkinThreeBought { get; set; }
-    public bool IsEnemySkinOneBought { get; set; }
-    public bool IsEnemySkinTwoBought { get; set; }
-    public bool IsEnemySkinThreeBought { get; set; }
+    public bool IsPlayerSkinOneBought;
+    public bool IsPlayerSkinTwoBought;
+    public bool IsPlayerSkinThreeBought;
+    public bool IsEnemySkinOneBought;
+    public bool IsEnemySkinTwoBought;
+    public bool IsEnemySkinThreeBought;
 }

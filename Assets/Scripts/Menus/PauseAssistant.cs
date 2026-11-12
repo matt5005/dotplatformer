@@ -58,7 +58,7 @@ namespace Menus
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape | KeyCode.P))
+            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
             {
                 PauseUnpauseOnOneKey();
             }

@@ -3,9 +3,9 @@
 [Serializable]
 public class SavedData
 {
-    public int TotalLevelsCompleted { get; set; }
-    public ShopPurchases Purchases { get; set; }
-    public int Score { get; set; }
+    public int TotalLevelsCompleted;
+    public ShopPurchases Purchases;
+    public int Score;
 
     public SavedData()
     {

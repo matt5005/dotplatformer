@@ -88,7 +88,7 @@ namespace Entities.Enemy.Types
             var horizontalMovement = horizontalMovementSign * speed;
             var verticalMovement = verticalMovementSign * jumpPower;
 
-            Rigidbody.velocity = new Vector2(horizontalMovement, verticalMovement);
+            Rigidbody.linearVelocity = new Vector2(horizontalMovement, verticalMovement);
         }
 
         private void Start()
