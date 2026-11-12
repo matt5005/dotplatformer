@@ -16,7 +16,10 @@ namespace Level_Design
 
         private void RenderLevel()
         {
-            ParseJsonIntoLevelChunks(LevelDesign.DataJson);
+            if (!ParseJsonIntoLevelChunks(LevelDesign.DataJson))
+            {
+                return;
+            }
 
             var gameSession = FindObjectOfType<GameSession>();
             var generator = FindObjectOfType<LevelGenerator>();
@@ -26,12 +29,8 @@ namespace Level_Design
             {
                 Chunk newEntry, newMiddle, newExit;
 
-                do
-                {
-                    (newEntry, newMiddle, newExit) = GenerateRandomLevel();
-                    Debug.Log($"New chunks generated: #{newEntry.Id}, #{newMiddle.Id}, #{newExit.Id}");
-                }
-                while (newEntry.Id == (entry?.Id ?? -1) || newMiddle.Id == (middle?.Id ?? -1) || newExit.Id == (exit?.Id ?? -1));
+                (newEntry, newMiddle, newExit) = GeneratePlayableLevel(entry, middle, exit);
+                Debug.Log($"New chunks generated: #{newEntry.Id}, #{newMiddle.Id}, #{newExit.Id}");
 
                 gameSession.SaveChunks(newEntry, newMiddle, newExit);
                 generator.DrawFromChunks(newEntry, newMiddle, newExit);
@@ -42,9 +41,15 @@ namespace Level_Design
             gameSession.LoadNextLevel = false;
         }
 
-        private void ParseJsonIntoLevelChunks(string json)
+        private bool ParseJsonIntoLevelChunks(string json)
         {
             _chunks = JsonConvert.DeserializeObject<LevelChunks>(json);
+
+            if (_chunks == null || _chunks.ChunksEntry == null || _chunks.ChunksMiddle == null || _chunks.ChunksExit == null)
+            {
+                Debug.LogError("Level data is missing one or more chunk groups.");
+                return false;
+            }
 
             //Entry Id update
             if (_chunks.ChunksEntry.HighExit != null)
@@ -107,6 +112,72 @@ namespace Level_Design
                     _chunks.ChunksExit.HighEntry[i].Id = i;
                 }
             }
+
+            return ValidateChunkGroups();
+        }
+
+        private bool ValidateChunkGroups()
+        {
+            var isValid = true;
+            isValid &= ValidateChunkGroup(_chunks.ChunksEntry.HighExit, "entry/high-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksEntry.LowExit, "entry/low-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksMiddle.LowEntryHighExit, "middle/low-entry-high-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksMiddle.LowEntryLowExit, "middle/low-entry-low-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksMiddle.HighEntryHighExit, "middle/high-entry-high-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksMiddle.HighEntryLowExit, "middle/high-entry-low-exit");
+            isValid &= ValidateChunkGroup(_chunks.ChunksExit.LowEntry, "exit/low-entry");
+            isValid &= ValidateChunkGroup(_chunks.ChunksExit.HighEntry, "exit/high-entry");
+            return isValid;
+        }
+
+        private static bool ValidateChunkGroup(System.Collections.Generic.List<Chunk> chunks, string groupName)
+        {
+            if (chunks == null || chunks.Count == 0)
+            {
+                Debug.LogError($"Level data group '{groupName}' is empty.");
+                return false;
+            }
+
+            var isValid = true;
+            foreach (var chunk in chunks)
+            {
+                if (!LevelChunkValidator.TryValidate(chunk, $"{groupName} chunk", out var error))
+                {
+                    Debug.LogError(error);
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        private (Chunk, Chunk, Chunk) GeneratePlayableLevel(Chunk previousEntry, Chunk previousMiddle, Chunk previousExit)
+        {
+            const int maximumAttempts = 24;
+            for (var attempt = 0; attempt < maximumAttempts; attempt++)
+            {
+                var candidate = GenerateRandomLevel();
+                if (IsDifferentFromPrevious(candidate, previousEntry, previousMiddle, previousExit) &&
+                    LevelChunkValidator.HasSafeBoundary(candidate.Item1, true) &&
+                    LevelChunkValidator.HasSafeBoundary(candidate.Item3, false))
+                {
+                    return candidate;
+                }
+            }
+
+            Debug.LogWarning("Could not find a fresh candidate with safe boundaries; using a structurally validated fallback candidate.");
+            return GenerateRandomLevel();
+        }
+
+        private static bool IsDifferentFromPrevious(
+            (Chunk, Chunk, Chunk) candidate,
+            Chunk previousEntry,
+            Chunk previousMiddle,
+            Chunk previousExit)
+        {
+            return candidate.Item1.Id != (previousEntry?.Id ?? -1) &&
+                   candidate.Item2.Id != (previousMiddle?.Id ?? -1) &&
+                   candidate.Item3.Id != (previousExit?.Id ?? -1);
         }
 
         private (Chunk, Chunk, Chunk) GenerateRandomLevel()

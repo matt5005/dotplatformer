@@ -797,3 +797,49 @@ Store only a bounded number of recent attempts in memory and write a compact JSO
 
 At the end of every step, open `Level_Generated`, run it, stop and restart it, and verify that the Console has no new project exceptions or compiler errors.
 
+## 26. Implementation progress and resume log
+
+Updated: 2026-11-12
+
+### Completed in the current implementation
+
+- The project is migrated to Unity `6000.6.9f1` and the package/runtime compile errors that blocked opening and building were repaired in earlier commits.
+- The original zero-second timer failure is guarded locally. A missing or unavailable Remote Config response can no longer create a zero-duration round.
+- `GameplayDifficultyProfile` and `DifficultyDirector` now provide six local progression profiles: Beginner, EarlyGame, Developing, MidGame, Advanced, and Mastery.
+- `GameSession` applies profile values to round length, post-death minimum time, and the player’s forgiving jump timings. Remote Config can extend the local timer but cannot make the documented beginner timer shorter.
+- Saved `TotalLevelsCompleted` is now loaded through `GameSettings.GetStoredData()` during session initialization. This avoids the Unity `Awake`/`Start` ordering bug that previously reset returning players to the Beginner profile.
+- Profile and timer values are refreshed after each completed level, so a new difficulty band takes effect on the next round rather than one scene later.
+- `LevelGenerator` now limits enemy count and enemy difficulty, disables flyers in early profiles, scales movement speed, and deterministically reduces spikes for early profiles.
+- Player damage now has profile-controlled post-hit invulnerability. Coyote time and jump buffering are also profile-controlled.
+- The timer HUD only starts a screen-shake warning when crossing a warning threshold; it no longer starts a coroutine every frame near timeout.
+- Mobile movement releases now clear both the input direction and horizontal player velocity on pointer cancellation, focus loss, pause, disable, or a scene transition.
+- `LevelChunkValidator` checks chunk dimensions, tile enum values, enemy bounds/types/difficulty, and finite movement parameters. `LevelLibrary` reports invalid authoring data and makes bounded attempts to select fresh candidates with safe entry/exit boundaries.
+
+### Verification already completed
+
+- Unity batch compilation has been run with zero C# compilation-error matches.
+- Repeated Play Mode sessions were run through startup, generated level loading, timer start, timeout/reload, pause/resume, and mobile-input release paths.
+- No new runtime exception matches were found in the Unity log during those sessions.
+- The generated level log showed the Beginner profile and the non-zero timer path on first launch.
+
+### Current state and known limits
+
+- The code changes above are the implemented foundation, not the full redesign. The tutorial flow, explicit checkpoints, time pickups, death-cause feedback, deterministic seed/replay, and local attempt telemetry are still pending.
+- Chunk validation is structural and boundary-based. It does not yet prove physics reachability across all possible player trajectories; the planned candidate simulation/playtest matrix remains necessary.
+- The existing chunk data remains embedded in `LevelDesignJson.cs`. Moving it to a versioned asset is desirable, but should be done only after the validator and fallback behavior are covered by tests.
+- The existing Remote Config event subscription is intentionally retained for compatibility. It should be consolidated later if duplicate persistent/scene objects are observed in a production build.
+
+### Resume checklist
+
+1. Run the Unity batch compile and inspect `Logs/batch-compile.log` for `error CS`, `Exception`, or `ScriptCompilation` entries.
+2. Open `Level_Generated`, complete at least three rounds, and verify the profile log changes only at the documented completion thresholds.
+3. Force an empty/invalid Remote Config response and verify that the local timer and profile still make the round playable.
+4. Add a small editor/runtime test suite around `LevelChunkValidator`; include malformed tile count, invalid enemy coordinates, non-finite movement values, and unsafe start/end boundary cases.
+5. Implement the tutorial coordinator and first-run scene flow from Sections 9–11 before adding more enemy variety.
+6. Add checkpoints/respawn and visible death causes from Section 19, then add profile-aware time pickups from Section 20.
+7. Add deterministic seed capture and attempt telemetry from Section 23, and run the Phase 3–5 playtest matrix before final balance tuning.
+
+### Commit boundary for this work
+
+The current follow-up commit contains the saved-progression/timer synchronization fix and the chunk validation/fallback foundation. Earlier migration, timer, steering, and profile work is preserved in the preceding commits. The working tree should be clean after the follow-up commit; generated Unity `Library`, `Logs`, and user-local settings must remain uncommitted.
+
