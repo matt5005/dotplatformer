@@ -110,7 +110,7 @@ namespace Menus
 
         private void OnEnable()
         {
-            var assistant = FindObjectOfType<OptionsAssistant>();
+            var assistant = FindAnyObjectByType<OptionsAssistant>();
             if (assistant != null)
             {
                 assistant.UpdateSelectionFromUserPrefs();

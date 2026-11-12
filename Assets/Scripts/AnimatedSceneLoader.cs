@@ -35,7 +35,7 @@ public class AnimatedSceneLoader : MonoBehaviour
         {
             if (_instance == null)
             {
-                _instance = FindObjectOfType<AnimatedSceneLoader>();
+                _instance = FindAnyObjectByType<AnimatedSceneLoader>();
             }
             return _instance;
         }
@@ -102,7 +102,7 @@ public class AnimatedSceneLoader : MonoBehaviour
         var asyncOperation = SceneManager.LoadSceneAsync(sceneIndex, LoadSceneMode.Single);
         asyncOperation.allowSceneActivation = true;
 
-        Array.Find(FindObjectsOfType<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(true);
+        Array.Find(FindObjectsByType<Canvas>(), x => x.CompareTag("HUD"))?.gameObject.SetActive(true);
     }
 
     private void Start()

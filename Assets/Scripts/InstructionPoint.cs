@@ -19,7 +19,7 @@ public class InstructionPoint : FloatingItem
     {
         Initialize();
 
-        _instructionsAssistant = FindObjectOfType<InstructionsAssistant>();
+            _instructionsAssistant = FindAnyObjectByType<InstructionsAssistant>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

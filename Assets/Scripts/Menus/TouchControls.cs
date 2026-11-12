@@ -14,7 +14,7 @@ namespace Menus
 
         public void Attack()
         {
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player == null)
             {
                 return;
@@ -25,7 +25,7 @@ namespace Menus
 
         public void Jump()
         {
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player == null)
             {
                 return;
@@ -42,7 +42,7 @@ namespace Menus
 
         public void Pause()
         {
-            var assistant = FindObjectOfType<PauseAssistant>();
+            var assistant = FindAnyObjectByType<PauseAssistant>();
             if (assistant == null)
             {
                 return;
@@ -56,7 +56,7 @@ namespace Menus
             Debug.Log("Stopped character movement");
             _movementDirectionCoefficient = 0;
 
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             player?.StopHorizontalMovement();
         }
 
@@ -144,7 +144,7 @@ namespace Menus
                 return;
             }
 
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player == null)
             {
                 return;

@@ -14,11 +14,11 @@ namespace UnityEditor.Tilemaps
         {
             get
             {
-                TintTextureGenerator generator = FindObjectOfType<TintTextureGenerator>();
+                TintTextureGenerator generator = FindAnyObjectByType<TintTextureGenerator>();
                 if (generator == null)
                 {
                     // Note: Code assumes only one grid in scene
-                    Grid grid = FindObjectOfType<Grid>();
+                    Grid grid = FindAnyObjectByType<Grid>();
                     if (grid != null)
                     {
                         generator = grid.gameObject.AddComponent<TintTextureGenerator>();
@@ -90,7 +90,7 @@ namespace UnityEditor.Tilemaps
 
         private TintTextureGenerator GetGenerator(GridLayout grid)
         {
-            TintTextureGenerator generator = FindObjectOfType<TintTextureGenerator>();
+            TintTextureGenerator generator = FindAnyObjectByType<TintTextureGenerator>();
             if (generator == null)
             {
                 if (grid != null)
@@ -119,7 +119,7 @@ namespace UnityEditor.Tilemaps
         {
             get
             {
-                return GameObject.FindObjectsOfType<Tilemap>().Select(x => x.gameObject).ToArray();
+                return GameObject.FindObjectsByType<Tilemap>().Select(x => x.gameObject).ToArray();
             }
         }
 

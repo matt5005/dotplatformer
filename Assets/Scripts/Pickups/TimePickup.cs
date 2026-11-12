@@ -37,7 +37,7 @@ namespace Pickups
             }
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.PickupCoin);
-            var gameSession = FindObjectOfType<GameSession>();
+            var gameSession = FindAnyObjectByType<GameSession>();
             gameSession?.AddTime(_seconds);
             base.Pick();
         }

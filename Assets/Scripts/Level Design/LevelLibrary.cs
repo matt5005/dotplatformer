@@ -21,8 +21,8 @@ namespace Level_Design
                 return;
             }
 
-            var gameSession = FindObjectOfType<GameSession>();
-            var generator = FindObjectOfType<LevelGenerator>();
+            var gameSession = FindAnyObjectByType<GameSession>();
+            var generator = FindAnyObjectByType<LevelGenerator>();
             var levelSeed = gameSession.PrepareLevelSeed();
             Random.InitState(levelSeed);
 

@@ -47,9 +47,9 @@ namespace UnityEditor.Tilemaps
         private Vector3Int m_Gap = Vector3Int.one;
         [SerializeField]
         private Vector3Int m_Limit = Vector3Int.one * 3;
-        [SerializeField]
+        [System.NonSerialized]
         private BitArray m_VisitedLocations = new BitArray(7 * 7 * 7);
-        [SerializeField]
+        [System.NonSerialized]
         private Stack<Vector3Int> m_NextPosition = new Stack<Vector3Int>();
 
         private void OnValidate()
@@ -66,8 +66,10 @@ namespace UnityEditor.Tilemaps
                 m_Limit.y = 0;
             if (m_Limit.z < 0)
                 m_Limit.z = 0;
-            if (m_VisitedLocations.Length != visitedLocationsSize)
+            if (m_VisitedLocations == null || m_VisitedLocations.Length != visitedLocationsSize)
                 m_VisitedLocations = new BitArray(visitedLocationsSize);
+            if (m_NextPosition == null)
+                m_NextPosition = new Stack<Vector3Int>();
         }
 
         /// <summary>

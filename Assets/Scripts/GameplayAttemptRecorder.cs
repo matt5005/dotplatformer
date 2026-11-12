@@ -39,7 +39,7 @@ internal sealed class GameplayAttemptLog
 public sealed class GameplayAttemptRecorder
 {
     private const int MaximumRecords = 50;
-    private const bool EnableFileOutput = false;
+    private static readonly bool EnableFileOutput = false;
 
     private readonly List<GameplayAttemptRecord> _records = new();
     private GameplayAttemptRecord _activeAttempt;
@@ -119,14 +119,12 @@ public sealed class GameplayAttemptRecorder
 
     private void SaveIfEnabled()
     {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        if (!EnableFileOutput)
+        if (!EnableFileOutput || !Debug.isDebugBuild)
         {
             return;
         }
 
         var path = Path.Combine(Application.persistentDataPath, "gameplay-attempts.json");
         File.WriteAllText(path, JsonUtility.ToJson(new GameplayAttemptLog { records = _records }, true));
-#endif
     }
 }

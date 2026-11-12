@@ -70,6 +70,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Externals\TextureAtlasSlicer\Editor\TextureAtlasSlicer.cs" />
+    <Compile Include="Assets\Editor\SceneBuildSettingsValidator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\MobileDependencyResolver\Editor\Google.VersionHandler.dll" />

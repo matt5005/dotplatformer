@@ -52,7 +52,7 @@ namespace Menus
 
         private void Start()
         {
-            _gameSession = FindObjectOfType<GameSession>();
+            _gameSession = FindAnyObjectByType<GameSession>();
             _gameSpeed = _gameSession.gameSpeed;
         }
 

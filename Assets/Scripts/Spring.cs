@@ -28,7 +28,7 @@ public class Spring : MonoBehaviour
                 StartCoroutine(ReloadSpringAfterTime(TimeSpan.FromSeconds(springReloadTime)));
             }
 
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player != null)
             {
                 var playerBody = player.GetComponent<Rigidbody2D>();

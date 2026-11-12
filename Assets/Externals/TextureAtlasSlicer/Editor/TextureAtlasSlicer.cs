@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 public class TextureAtlasSlicer : EditorWindow {
@@ -219,16 +220,29 @@ public class TextureAtlasSlicer : EditorWindow {
 
         var wantedSpriteSheet = (from subTexture in subTextures
                                 let actualY = textureHeight - (subTexture.y + subTexture.height)
-                                select new SpriteMetaData {
-                                    alignment = (int) spriteAlignment,
+                                select new SpriteRect {
+                                    alignment = spriteAlignment,
                                     border = new Vector4(),
                                     name = subTexture.name,
                                     pivot = GetPivotValue(spriteAlignment, customOffset),
                                     rect = new Rect(subTexture.x, actualY, subTexture.width, subTexture.height)
                                 }).ToArray();
-        if (!needsUpdate && !importer.spritesheet.SequenceEqual(wantedSpriteSheet)) {
+
+        var spriteDataProviderFactories = new SpriteDataProviderFactories();
+        spriteDataProviderFactories.Init();
+        var spriteDataProvider = spriteDataProviderFactories.GetSpriteEditorDataProviderFromObject(importer);
+        spriteDataProvider.InitSpriteEditorDataProvider();
+        var currentSpriteRects = spriteDataProvider.GetSpriteRects();
+        var spriteRectsMatch = currentSpriteRects.Length == wantedSpriteSheet.Length &&
+                               currentSpriteRects.Zip(wantedSpriteSheet, (current, wanted) =>
+                                   current.name == wanted.name && current.rect == wanted.rect &&
+                                   current.alignment == wanted.alignment && current.pivot == wanted.pivot &&
+                                   current.border == wanted.border).All(matches => matches);
+
+        if (needsUpdate || !spriteRectsMatch) {
             needsUpdate = true;
-            importer.spritesheet = wantedSpriteSheet;
+            spriteDataProvider.SetSpriteRects(wantedSpriteSheet);
+            spriteDataProvider.Apply();
         }
 
         if (needsUpdate) {

@@ -44,7 +44,7 @@ namespace Menus
 
             UpdateStoredEnemyFlySkinPreferences();
 
-            var enemies = FindObjectsOfType<EnemyFlying>();
+            var enemies = FindObjectsByType<EnemyFlying>();
             if (enemies?.Any() ?? false)
             {
                 foreach (var enemy in enemies)
@@ -76,7 +76,7 @@ namespace Menus
 
             UpdateStoredEnemyWalkerSkinPreferences();
 
-            var enemies = FindObjectsOfType<EnemyWalker>();
+            var enemies = FindObjectsByType<EnemyWalker>();
             if (enemies?.Any() ?? false)
             {
                 foreach (var enemy in enemies)
@@ -130,7 +130,7 @@ namespace Menus
 
             UpdateStoredPlayerSkinPreferences();
 
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player != null)
             {
                 player.UpdateSkin();
@@ -159,7 +159,7 @@ namespace Menus
 
         private void Start()
         {
-            _gameSettings = FindObjectOfType<GameSettings>();
+            _gameSettings = FindAnyObjectByType<GameSettings>();
             InvalidateSkinToggles();
             UpdateSelectionFromUserPrefs();
         }

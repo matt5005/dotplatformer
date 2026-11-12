@@ -27,8 +27,8 @@ namespace Menus
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(SceneIndexes.Menu);
 
-            var session = FindObjectOfType<GameSession>();
-            var settings = FindObjectOfType<GameSettings>();
+            var session = FindAnyObjectByType<GameSession>();
+            var settings = FindAnyObjectByType<GameSettings>();
             if (settings != null && session != null)
             {
                 settings.StoredData.Score += session.GetScore();
@@ -134,7 +134,7 @@ namespace Menus
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
             session.SpendScore(GainLifeCost);
-            var assistant = FindObjectOfType<LoseMenuAssistant>();
+            var assistant = FindAnyObjectByType<LoseMenuAssistant>();
             if (assistant != null)
             {
                 assistant.UpdateScore();
@@ -178,7 +178,7 @@ namespace Menus
 
         private GameSession GetSession()
         {
-            var sessions = FindObjectsOfType<GameSession>();
+            var sessions = FindObjectsByType<GameSession>();
             if (sessions == null || !sessions.Any())
             {
                 return null;
@@ -194,7 +194,7 @@ namespace Menus
 
             StartCoroutine(DisableSceneTransitionButtonsForThreeSeconds());
 
-            var scenePersists = FindObjectsOfType<ScenePersist>();
+            var scenePersists = FindObjectsByType<ScenePersist>();
             if (scenePersists != null)
             {
                 foreach (var scenePersist in scenePersists)
@@ -208,8 +208,8 @@ namespace Menus
 
             AnimatedSceneLoader.Instance.LoadAnimatedScene(sceneIndex);
 
-            var session = FindObjectOfType<GameSession>();
-            var settings = FindObjectOfType<GameSettings>();
+            var session = FindAnyObjectByType<GameSession>();
+            var settings = FindAnyObjectByType<GameSettings>();
             if (settings != null && session != null)
             {
                 settings.StoredData.Score += session.GetScore();
@@ -223,14 +223,15 @@ namespace Menus
 
         private void Start()
         {
-            _shopAssistant = FindObjectOfType<ShopAssistant>();
-            _adsManager = FindObjectOfType<AdsManager>();
+            _shopAssistant = FindAnyObjectByType<ShopAssistant>();
+            _adsManager = FindAnyObjectByType<AdsManager>();
 
-            _continueButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Continue"));
-            _retryButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Retry"));
-            _newGameButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("NewGame"));
-            _mainMenuButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("MainMenu"));
-            _tutorialButton = Array.Find(FindObjectsOfType<Button>(), b => b.CompareTag("Tutorial"));
+            var buttons = FindObjectsByType<Button>();
+            _continueButton = Array.Find(buttons, b => b.CompareTag("Continue"));
+            _retryButton = Array.Find(buttons, b => b.CompareTag("Retry"));
+            _newGameButton = Array.Find(buttons, b => b.CompareTag("NewGame"));
+            _mainMenuButton = Array.Find(buttons, b => b.CompareTag("MainMenu"));
+            _tutorialButton = Array.Find(buttons, b => b.CompareTag("Tutorial"));
 
             if (_retryButton == null)
             {

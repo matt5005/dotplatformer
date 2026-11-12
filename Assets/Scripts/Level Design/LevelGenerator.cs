@@ -55,7 +55,7 @@ namespace Level_Design
 
         public void DrawFromChunks(Chunk entry, Chunk middle, Chunk exit)
         {
-            var gameSession = FindObjectOfType<GameSession>();
+            var gameSession = FindAnyObjectByType<GameSession>();
             _activeProfile = gameSession != null ? gameSession.GetDifficultyProfile() :
                 GameplayDifficultyProfile.ForCompletedLevels(0);
             DifficultyLevel = _activeProfile.MaximumEnemyDifficulty;
@@ -271,7 +271,7 @@ namespace Level_Design
                     {
                         var playerInstance = Instantiate(player);
                         playerInstance.transform.position = new Vector3(x + ObjectOffset, y + PlayerOffset, 0);
-                        var vcam = FindObjectOfType<Unity.Cinemachine.CinemachineVirtualCamera>();
+                        var vcam = FindAnyObjectByType<Unity.Cinemachine.CinemachineVirtualCameraBase>();
                         vcam.LookAt = playerInstance.transform;
                         vcam.Follow = playerInstance.transform;
                         break;
@@ -302,7 +302,7 @@ namespace Level_Design
                 return false;
             }
 
-            var completedLevels = FindObjectOfType<GameSession>()?.GetLevelsCompleted() ?? 0;
+            var completedLevels = FindAnyObjectByType<GameSession>()?.GetLevelsCompleted() ?? 0;
             var value = Mathf.Sin((x + completedLevels * 31) * 12.9898f +
                                   (y + completedLevels * 17) * 78.233f) * 43758.5453f;
             value -= Mathf.Floor(value);
@@ -317,7 +317,7 @@ namespace Level_Design
                 return false;
             }
 
-            var completedLevels = FindObjectOfType<GameSession>()?.GetTotalLevelsCompleted() ?? 0;
+            var completedLevels = FindAnyObjectByType<GameSession>()?.GetTotalLevelsCompleted() ?? 0;
             var value = Mathf.Sin((x + completedLevels * 47) * 17.123f +
                                   (y + completedLevels * 13) * 31.731f) * 15731.743f;
             value -= Mathf.Floor(value);
@@ -326,7 +326,7 @@ namespace Level_Design
 
         private MonoBehaviour InstantiateScenePersistObject(MonoBehaviour obj, int x, int y)
         {
-            var scenePersist = FindObjectOfType<ScenePersist>();
+            var scenePersist = FindAnyObjectByType<ScenePersist>();
             var instance = Instantiate(obj, scenePersist.transform);
             instance.transform.position = new Vector3(x + ObjectOffset, y + 0.45f, 0);
             return instance;
@@ -355,8 +355,8 @@ namespace Level_Design
 
             Debug.Log($"Read level difficulty level: {difficulty} => {DifficultyLevel}");
 
-            ClearInvalidEnemies(FindObjectsOfType<EnemyWalker>());
-            ClearInvalidEnemies(FindObjectsOfType<EnemyFlying>());
+            ClearInvalidEnemies(FindObjectsByType<EnemyWalker>());
+            ClearInvalidEnemies(FindObjectsByType<EnemyFlying>());
         }
 
         private void ClearInvalidEnemies(Enemy[] enemies)

@@ -74,7 +74,7 @@ public class AttackBolt : MonoBehaviour
 
     private List<Enemy> GetEnemiesInRange()
     {
-        return FindObjectsOfType<Enemy>()
+        return FindObjectsByType<Enemy>()
             .Where(x => Vector2.Distance(gameObject.transform.position, x.transform.position) <= splashDamageRange)
             .ToList();
     }

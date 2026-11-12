@@ -21,7 +21,7 @@ namespace Menus
 
         public void UpdateScore()
         {
-            var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
+            var session = FindObjectsByType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
             if (session == null)
             {
                 textScore.text = string.Empty;
@@ -33,13 +33,13 @@ namespace Menus
 
         public void UpdateDeathCause()
         {
-            var session = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
+            var session = FindObjectsByType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
             if (session == null)
             {
                 return;
             }
 
-            var label = textDeathCause ?? FindObjectsOfType<TextMeshProUGUI>()
+            var label = textDeathCause ?? FindObjectsByType<TextMeshProUGUI>()
                 .FirstOrDefault(text => text.name == "TextGameOver");
             if (label != null)
             {

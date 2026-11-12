@@ -24,16 +24,16 @@ namespace Money
             {
                 case RewardType.ExtraLife:
                 {
-                    var gameSettings = FindObjectOfType<GameSettings>();
-                    var gameSession = FindObjectOfType<GameSession>();
+                    var gameSettings = FindAnyObjectByType<GameSettings>();
+                    var gameSession = FindAnyObjectByType<GameSession>();
 
                     adsListener = new ExtraLifeAdsListener(gameSettings, gameSession);
                     break;
                 }
                 case RewardType.ExtraMoney:
                 {
-                    var gameSettings = FindObjectOfType<GameSettings>();
-                    var shopAssistant = FindObjectOfType<ShopAssistant>();
+                    var gameSettings = FindAnyObjectByType<GameSettings>();
+                    var shopAssistant = FindAnyObjectByType<ShopAssistant>();
                     adsListener = new ExtraMoneyAdsListener(gameSettings, shopAssistant, _minAdExtraMoney, _maxAdExtraMoney);
                     break;
                 }

@@ -17,7 +17,7 @@ public class GameSettings : MonoBehaviour
 
     private void Awake()
     {
-        var gameSettings = FindObjectsOfType<GameSettings>();
+        var gameSettings = FindObjectsByType<GameSettings>();
         if (gameSettings.Length > 1)
         {
             var minDate = gameSettings.Min(x => x.SettingsCreatedTime);

@@ -49,7 +49,7 @@ namespace Menus
             textLives.text = session.GetLifes().ToString();
             textScore.text = session.GetScore().ToString();
 
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             player.CanMove = false;
 
             textPopup.gameObject.SetActive(true);
@@ -93,7 +93,7 @@ namespace Menus
                         }
                     }
 
-                    var player = FindObjectOfType<Player>();
+                    var player = FindAnyObjectByType<Player>();
                     var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
                     playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
                     var emission = player.fireParticles.emission;
@@ -138,7 +138,7 @@ namespace Menus
                 {
                     textPopup.gameObject.SetActive(false);
 
-                    var player = FindObjectOfType<Player>();
+                    var player = FindAnyObjectByType<Player>();
                     player.CanMove = true;
                     session.GameTimerStart();
                 }
@@ -215,7 +215,7 @@ namespace Menus
 
         private GameSession GetGameSession()
         {
-            var gameSessions = FindObjectsOfType<GameSession>();
+            var gameSessions = FindObjectsByType<GameSession>();
             var session = gameSessions.OrderByDescending(i => i.SessionCreatedTime).LastOrDefault();
             return session;
         }

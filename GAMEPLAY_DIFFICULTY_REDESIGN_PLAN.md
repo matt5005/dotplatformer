@@ -801,6 +801,17 @@ At the end of every step, open `Level_Generated`, run it, stop and restart it, a
 
 Updated: 2026-11-12
 
+### Unity 6 warning and compile cleanup pass
+
+- Fixed the signed integer constant conversions in `GameSession.MixSeed`, which were producing the blocking `CS0266` error under Unity 6.
+- Removed invalid `SerializeField` attributes from `TimeSpan` fields and replaced the deprecated `DEVELOPMENT_BUILD` conditional with a runtime `Debug.isDebugBuild` guard.
+- Migrated all project runtime uses of `FindObjectOfType`/`FindObjectsOfType` to Unity 6 `FindAnyObjectByType`/parameterless `FindObjectsByType` calls.
+- Updated camera lookup to use `CinemachineVirtualCameraBase`, so the code no longer depends on the deprecated Cinemachine virtual-camera type while remaining compatible with existing scene cameras.
+- Removed the isolated editor-test assembly definition that could not reference the project’s predefined runtime assembly. Tests remain under `Assets/Tests/Editor` and are compiled as part of the standard Unity editor assembly.
+- Updated the two legacy Newtonsoft plugin metadata files to the current `PluginImporter` serialization version, removing Unity’s import-format warning.
+
+The earlier Unity log entries showing the old diagnostics are stale: the open editor had not completed a fresh import after these file changes. A new isolated editor compile/test pass is still required for final runtime confirmation.
+
 ### Completed in the current implementation
 
 - The project is migrated to Unity `6000.6.9f1` and the package/runtime compile errors that blocked opening and building were repaired in earlier commits.

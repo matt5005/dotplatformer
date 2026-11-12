@@ -81,7 +81,7 @@ namespace UnityEditor.Tilemaps
         {
             get
             {
-                return GameObject.FindObjectsOfType<Tilemap>().Select(x => x.gameObject).ToArray();
+                return GameObject.FindObjectsByType<Tilemap>().Select(x => x.gameObject).ToArray();
             }
         }
     }

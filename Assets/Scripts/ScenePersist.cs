@@ -15,7 +15,7 @@ public class ScenePersist : MonoBehaviour
                 return _instance;
             }
 
-            _instance = FindObjectOfType<ScenePersist>();
+            _instance = FindAnyObjectByType<ScenePersist>();
             DontDestroyOnLoad(_instance.gameObject);
             return _instance;
         }

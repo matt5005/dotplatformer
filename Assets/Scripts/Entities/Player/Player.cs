@@ -208,7 +208,7 @@ namespace Entities.Player
                 yield break;
             }
 
-            var lamps = FindObjectsOfType<Lamp>()?.Where(x => x.ActivationTime.HasValue).ToList();
+            var lamps = FindObjectsByType<Lamp>()?.Where(x => x.ActivationTime.HasValue).ToList();
             if (lamps?.Any() ?? false)
             {
                 transform.position = lamps.OrderByDescending(x => x.ActivationTime).First().transform.position + new Vector3(0f, .25f, 0f);
@@ -217,7 +217,7 @@ namespace Entities.Player
 
         private void Pause()
         {
-            var assistant = FindObjectOfType<PauseAssistant>();
+            var assistant = FindAnyObjectByType<PauseAssistant>();
             if (assistant == null)
             {
                 return;
@@ -260,10 +260,10 @@ namespace Entities.Player
 
             StartCoroutine(InitiationCoroutine());
 
-            var buttons = FindObjectsOfType<Button>();
+            var buttons = FindObjectsByType<Button>();
             _attackButton = buttons?.FirstOrDefault(x => x.tag == "Attack");
 
-            _gameSession = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
+            _gameSession = FindObjectsByType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
 
             if (_gameSession != null)
             {

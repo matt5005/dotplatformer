@@ -31,7 +31,8 @@ public class Lamp : MonoBehaviour
             return;
         }
 
-        if (!FindObjectOfType<Player>().IsAlive)
+        var player = FindAnyObjectByType<Player>();
+        if (player == null || !player.IsAlive)
         {
             return;
         }
@@ -39,8 +40,8 @@ public class Lamp : MonoBehaviour
         lights.SetActive(true);
         ActivationTime = DateTime.Now;
 
-        var gameSession = FindObjectOfType<GameSession>();
+        var gameSession = FindAnyObjectByType<GameSession>();
         gameSession?.RegisterCheckpoint(transform.position);
-        FindObjectOfType<HeadUpDisplay>()?.ShowCheckpointReached();
+        FindAnyObjectByType<HeadUpDisplay>()?.ShowCheckpointReached();
     }
 }

@@ -23,7 +23,7 @@ public class LevelFinish : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        var player = FindObjectOfType<Player>();
+        var player = FindAnyObjectByType<Player>();
         if (player == null || !player.IsAlive || !player.CanMove)
         {
             return;
@@ -65,7 +65,7 @@ public class LevelFinish : MonoBehaviour
 
     private void LoadNextLevel()
     {
-        var gameSession = FindObjectOfType<GameSession>();
+        var gameSession = FindAnyObjectByType<GameSession>();
         gameSession.RecordAttemptCompletion();
         gameSession.MarkToLoadNewLevel();
         gameSession.LevelCompletedCountIncrease();
@@ -77,14 +77,14 @@ public class LevelFinish : MonoBehaviour
 
         if (_shouldDisplayAdsAfterFewLevels)
         {
-            var adsManager = FindObjectOfType<AdsManager>();
+            var adsManager = FindAnyObjectByType<AdsManager>();
             if (adsManager != null)
             {
                 adsManager.ShowInterstitialAdAfterNumberOfLevelsCompleted(levelsCompletedCount);
             }
         }
 
-        foreach (var scenePersist in FindObjectsOfType<ScenePersist>())
+        foreach (var scenePersist in FindObjectsByType<ScenePersist>())
         {
             foreach (Transform child in scenePersist.transform)
             {
@@ -110,7 +110,7 @@ public class LevelFinish : MonoBehaviour
     {
         var currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
-        var gameSettings = FindObjectOfType<GameSettings>();
+        var gameSettings = FindAnyObjectByType<GameSettings>();
         if (gameSettings != null)
         {
             gameSettings.restartToSceneIndex = currentSceneIndex;

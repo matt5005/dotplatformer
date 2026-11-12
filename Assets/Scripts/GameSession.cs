@@ -37,7 +37,6 @@ public class GameSession : MonoBehaviour
     private Chunk _exitChunk;
     private Tile _foregroundBackgroundTile;
 
-    [SerializeField]
     private TimeSpan _gameMinTimeSetOnDeath;
 
     private int _gameSessionLevelsCompleted;
@@ -60,8 +59,9 @@ public class GameSession : MonoBehaviour
     private readonly GameplayAttemptRecorder _attemptRecorder = new();
     private readonly DifficultyDirector _difficultyDirector = new();
 
-    [SerializeField]
-    public TimeSpan GameTimePerRound;
+    private TimeSpan _gameTimePerRound;
+
+    public TimeSpan GameTimePerRound => _gameTimePerRound;
 
     public TimeSpan GameTimeRemaining => _timeRemaining;
     public GameplayDifficultyProfile CurrentDifficultyProfile { get; private set; }
@@ -80,7 +80,7 @@ public class GameSession : MonoBehaviour
         {
             if (_textLives == null)
             {
-                _textLives = FindObjectsOfType<TextMeshProUGUI>().FirstOrDefault(t => t.CompareTag("Lives"));
+                _textLives = FindObjectsByType<TextMeshProUGUI>().FirstOrDefault(t => t.CompareTag("Lives"));
             }
             return _textLives;
         }
@@ -92,7 +92,7 @@ public class GameSession : MonoBehaviour
         {
             if (_textScore == null)
             {
-                _textScore = FindObjectsOfType<TextMeshProUGUI>().FirstOrDefault(t => t.CompareTag("Score"));
+                _textScore = FindObjectsByType<TextMeshProUGUI>().FirstOrDefault(t => t.CompareTag("Score"));
             }
             return _textScore;
         }
@@ -108,7 +108,7 @@ public class GameSession : MonoBehaviour
         RefreshDifficultyProfile();
         ApplyDefaultTimerConfiguration();
 
-        var gameSessions = FindObjectsOfType<GameSession>();
+        var gameSessions = FindObjectsByType<GameSession>();
         if (gameSessions.Length > 1)
         {
             var minDate = gameSessions.Min(x => x.SessionCreatedTime);
@@ -139,7 +139,7 @@ public class GameSession : MonoBehaviour
             TextScore.text = _playerScore.ToString();
         }
 
-        var settings = FindObjectOfType<GameSettings>();
+        var settings = FindAnyObjectByType<GameSettings>();
         var storedData = settings?.GetStoredData();
         if (storedData != null)
         {
@@ -180,10 +180,10 @@ public class GameSession : MonoBehaviour
     {
         float amplitude = 0f, frequency = 0f;
         Unity.Cinemachine.CinemachineBasicMultiChannelPerlin noise = null;
-        var vcam = FindObjectOfType<Unity.Cinemachine.CinemachineVirtualCamera>();
+        var vcam = FindAnyObjectByType<Unity.Cinemachine.CinemachineVirtualCameraBase>();
         if (vcam != null)
         {
-            noise = vcam.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
+            noise = vcam.GetCinemachineComponent(Unity.Cinemachine.CinemachineCore.Stage.Noise) as Unity.Cinemachine.CinemachineBasicMultiChannelPerlin;
             if (noise != null)
             {
                 amplitude = noise.AmplitudeGain;
@@ -399,7 +399,7 @@ public class GameSession : MonoBehaviour
         _gameSessionLevelsCompleted++;
         RefreshDifficultyProfile();
         ApplyDefaultTimerConfiguration();
-        var settings = FindObjectOfType<GameSettings>();
+        var settings = FindAnyObjectByType<GameSettings>();
         if (settings == null || settings.StoredData == null)
         {
             return;
@@ -420,7 +420,7 @@ public class GameSession : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(delay);
 
-        var player = FindObjectOfType<Entities.Player.Player>();
+        var player = FindAnyObjectByType<Entities.Player.Player>();
         RecordAttemptDeath(player != null ? player.transform.position : Vector3.zero);
 
         if (playerLifes > 1)
@@ -494,7 +494,7 @@ public class GameSession : MonoBehaviour
             profile.RoundTimeSeconds : DefaultGameTimePerRoundSeconds;
         var profileDeathResetTime = profile.MinimumTimeAfterDeathSeconds > 0 ?
             profile.MinimumTimeAfterDeathSeconds : DefaultGameMinTimeSetOnDeathSeconds;
-        GameTimePerRound = TimeSpan.FromSeconds(Math.Max(profileRoundTime, _remoteGameTimeOverrideSeconds));
+        _gameTimePerRound = TimeSpan.FromSeconds(Math.Max(profileRoundTime, _remoteGameTimeOverrideSeconds));
         _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(Math.Max(profileDeathResetTime, _remoteDeathResetOverrideSeconds));
         _timeRemaining = GameTimePerRound;
     }
@@ -539,11 +539,11 @@ public class GameSession : MonoBehaviour
     {
         unchecked
         {
-            var seed = baseSeed ^ (completedLevels + 0x9E3779B9);
+            var seed = baseSeed ^ (completedLevels + unchecked((int)0x9E3779B9));
             seed ^= seed >> 16;
-            seed *= 0x85EBCA6B;
+            seed *= unchecked((int)0x85EBCA6B);
             seed ^= seed >> 13;
-            seed *= 0xC2B2AE35;
+            seed *= unchecked((int)0xC2B2AE35);
             seed ^= seed >> 16;
             return seed == 0 ? 1 : seed;
         }

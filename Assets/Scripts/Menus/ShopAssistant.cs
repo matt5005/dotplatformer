@@ -136,8 +136,8 @@ namespace Menus
 
         private void Start()
         {
-            _gameSettings = FindObjectOfType<GameSettings>();
-            _optionsAssistant = FindObjectOfType<OptionsAssistant>();
+            _gameSettings = FindAnyObjectByType<GameSettings>();
+            _optionsAssistant = FindAnyObjectByType<OptionsAssistant>();
 
             InvalidateButtons();
             UpdateScoreText();
@@ -175,7 +175,7 @@ namespace Menus
 
         private void UpdatePlayerSkinInBackground()
         {
-            var player = FindObjectOfType<Player>();
+            var player = FindAnyObjectByType<Player>();
             if (player != null)
             {
                 player.UpdateSkin();
@@ -184,7 +184,7 @@ namespace Menus
 
         private void UpdateEnemyWalkerSkinInBackground()
         {
-            var enemies = FindObjectsOfType<EnemyWalker>();
+            var enemies = FindObjectsByType<EnemyWalker>();
             if (enemies?.Any() ?? false)
             {
                 foreach (var enemy in enemies)
@@ -196,7 +196,7 @@ namespace Menus
 
         private void UpdateEnemyFlyingSkinInBackground()
         {
-            var enemies = FindObjectsOfType<EnemyFlying>();
+            var enemies = FindObjectsByType<EnemyFlying>();
             if (enemies?.Any() ?? false)
             {
                 foreach (var enemy in enemies)

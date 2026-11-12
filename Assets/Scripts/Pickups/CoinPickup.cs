@@ -22,7 +22,7 @@ namespace Pickups
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.PickupCoin);
 
-            var gameSession = FindObjectOfType<GameSession>();
+            var gameSession = FindAnyObjectByType<GameSession>();
             gameSession.GainScore(amount);
             base.Pick();
         }

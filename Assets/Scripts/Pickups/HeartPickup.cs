@@ -27,7 +27,7 @@ namespace Pickups
 
             AudioManager.Instance.PlaySoundEffect(Names.Sounds.PickupHeart);
 
-            var gameSession = FindObjectOfType<GameSession>();
+            var gameSession = FindAnyObjectByType<GameSession>();
             gameSession.GainLife(lifeGranted);
             base.Pick();
         }
