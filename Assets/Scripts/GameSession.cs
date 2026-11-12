@@ -100,8 +100,6 @@ public class GameSession : MonoBehaviour
 
     private void Awake()
     {
-        Input.backButtonLeavesApp = true;
-
         // TimeSpan is not serialized by Unity. Initialize a valid timer before the
         // asynchronous Remote Config request so a missing/offline config can never
         // start a round with a zero-second countdown.

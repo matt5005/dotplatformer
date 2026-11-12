@@ -1,11 +1,12 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ScreenCaptureAgent : MonoBehaviour
 {
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.C))
+        if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
         {
             CaptureScreenshot();
         }

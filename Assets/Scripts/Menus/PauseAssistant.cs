@@ -1,6 +1,8 @@
 ﻿using Audio;
 using UnityEngine;
 
+using UnityEngine.InputSystem;
+
 namespace Menus
 {
     public class PauseAssistant : MonoBehaviour
@@ -58,7 +60,9 @@ namespace Menus
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
+            var keyboard = Keyboard.current;
+            if (keyboard != null &&
+                (keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame))
             {
                 PauseUnpauseOnOneKey();
             }

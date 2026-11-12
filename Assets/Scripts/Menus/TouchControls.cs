@@ -1,6 +1,8 @@
 ﻿using Entities.Player;
 using UnityEngine;
 
+using UnityEngine.InputSystem;
+
 namespace Menus
 {
     public class TouchControls : MonoBehaviour
@@ -92,41 +94,45 @@ namespace Menus
             }
         }
 
-        private void ManageOldInputFromKeyboard()
+        private void ManageKeyboardInput()
         {
-            if (Input.GetKeyDown(KeyCode.Space))
+            var keyboard = Keyboard.current;
+            if (keyboard == null)
+            {
+                return;
+            }
+
+            if (keyboard.spaceKey.wasPressedThisFrame)
             {
                 Jump();
             }
 
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+            var leftPressed = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed;
+            var rightPressed = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed;
+            if (leftPressed && !rightPressed)
             {
                 Move(false);
             }
-
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+            else if (rightPressed && !leftPressed)
             {
                 Move(true);
             }
-
-            if (Input.GetKeyUp(KeyCode.D) || Input.GetKeyUp(KeyCode.RightArrow) || Input.GetKeyUp(KeyCode.A) || Input.GetKeyUp(KeyCode.LeftArrow))
+            else if (!leftPressed && !rightPressed &&
+                     (keyboard.aKey.wasReleasedThisFrame || keyboard.dKey.wasReleasedThisFrame ||
+                      keyboard.leftArrowKey.wasReleasedThisFrame || keyboard.rightArrowKey.wasReleasedThisFrame))
             {
                 StopMovement();
             }
 
-            if (Input.GetKeyDown(KeyCode.LeftControl))
+            if (keyboard.leftCtrlKey.wasPressedThisFrame)
             {
                 Attack();
-            }
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                Pause();
             }
         }
 
         private void Update()
         {
-            ManageOldInputFromKeyboard();
+            ManageKeyboardInput();
 
             // A mobile touch can be cancelled without Unity delivering the
             // EventTrigger PointerUp callback (for example when another touch
@@ -134,7 +140,7 @@ namespace Menus
             // movement state latched in that case.
             if (Application.isMobilePlatform &&
                 _movementDirectionCoefficient != 0 &&
-                Input.touchCount == 0)
+                !IsAnyTouchActive())
             {
                 StopMovement();
             }
@@ -151,6 +157,25 @@ namespace Menus
             }
 
             player.Move(new Vector2(_movementDirectionCoefficient * MovementSpeed, 0f));
+        }
+
+        private static bool IsAnyTouchActive()
+        {
+            var touchscreen = Touchscreen.current;
+            if (touchscreen == null)
+            {
+                return false;
+            }
+
+            for (var index = 0; index < touchscreen.touches.Count; index++)
+            {
+                if (touchscreen.touches[index].press.isPressed)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
