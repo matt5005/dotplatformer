@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using Audio;
 
+using Level_Design.Levels;
 using Level_Design.Levels.Serialization;
 using RemoteConfigs;
 using TMPro;
@@ -50,6 +51,12 @@ public class GameSession : MonoBehaviour
     private int _totalLevelsCompleted;
     private int _remoteGameTimeOverrideSeconds;
     private int _remoteDeathResetOverrideSeconds;
+    private int _generationSeed;
+    private int _currentLevelSeed;
+    private bool _currentLevelSeedInitialized;
+    private Vector3 _lastCheckpointPosition;
+    private bool _hasCheckpoint;
+    private readonly GameplayAttemptRecorder _attemptRecorder = new();
     private readonly DifficultyDirector _difficultyDirector = new();
 
     [SerializeField]
@@ -58,6 +65,8 @@ public class GameSession : MonoBehaviour
     public TimeSpan GameTimeRemaining => _timeRemaining;
     public GameplayDifficultyProfile CurrentDifficultyProfile { get; private set; }
     public DeathCause LastDeathCause => _lastDeathCause;
+    public int CurrentLevelSeed => _currentLevelSeed;
+    public bool HasCheckpoint => _hasCheckpoint;
     public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null && _foregroundBackgroundTile != null;
     public bool LoadNextLevel { get; set; } = true;
     public DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -132,8 +141,19 @@ public class GameSession : MonoBehaviour
         if (storedData != null)
         {
             _totalLevelsCompleted = Mathf.Max(0, storedData.TotalLevelsCompleted);
+            _generationSeed = storedData.GenerationSeed;
+            if (_generationSeed == 0)
+            {
+                _generationSeed = CreateGenerationSeed();
+                storedData.GenerationSeed = _generationSeed;
+                settings.StoreUserData();
+            }
             RefreshDifficultyProfile();
             ApplyDefaultTimerConfiguration();
+        }
+        else
+        {
+            _generationSeed = CreateGenerationSeed();
         }
 
         RemoteConfigService.Instance.FetchCompleted += ConfigManagerFetchCompleted;
@@ -189,6 +209,25 @@ public class GameSession : MonoBehaviour
         _foregroundBackgroundTile = null;
     }
 
+    public void RegisterCheckpoint(Vector3 position)
+    {
+        _lastCheckpointPosition = position;
+        _hasCheckpoint = true;
+        Debug.Log($"Checkpoint activated at {_lastCheckpointPosition}");
+    }
+
+    public void ClearCheckpoint()
+    {
+        _lastCheckpointPosition = Vector3.zero;
+        _hasCheckpoint = false;
+    }
+
+    public bool TryGetLastCheckpoint(out Vector3 position)
+    {
+        position = _lastCheckpointPosition;
+        return _hasCheckpoint;
+    }
+
     public void ClearScore()
     {
         _playerScore = 0;
@@ -203,6 +242,48 @@ public class GameSession : MonoBehaviour
     {
         _lastDeathCause = cause;
         Debug.Log($"Death cause recorded: {cause}");
+    }
+
+    public int PrepareLevelSeed()
+    {
+        if (!_currentLevelSeedInitialized || LoadNextLevel)
+        {
+            _currentLevelSeed = MixSeed(_generationSeed, GetTotalLevelsCompleted());
+            _currentLevelSeedInitialized = true;
+        }
+
+        return _currentLevelSeed;
+    }
+
+    public void BeginLevelAttempt(Chunk entry, Chunk middle, Chunk exit)
+    {
+        var chunks = new[] { entry, middle, exit };
+        _attemptRecorder.StartAttempt(
+            GetDifficultyProfile().Id,
+            GetTotalLevelsCompleted(),
+            CurrentLevelSeed,
+            entry?.Id ?? -1,
+            middle?.Id ?? -1,
+            exit?.Id ?? -1,
+            (float)GameTimeRemaining.TotalSeconds,
+            CountEnemies(chunks),
+            CountTiles(chunks, TileType.Spikes),
+            CountTiles(chunks, TileType.Heart));
+        Debug.Log($"Gameplay attempt started: run={_attemptRecorder.RunId}, seed={CurrentLevelSeed}, chunks={entry?.Id}/{middle?.Id}/{exit?.Id}");
+    }
+
+    public void RecordAttemptDeath(Vector3 position)
+    {
+        _attemptRecorder.RecordDeath(
+            _lastDeathCause == DeathCause.None ? DeathCause.Unknown : _lastDeathCause,
+            position,
+            (float)GameTimeRemaining.TotalSeconds);
+    }
+
+    public void RecordAttemptCompletion()
+    {
+        var completionTime = Mathf.Max(0f, (float)(GameTimePerRound - GameTimeRemaining).TotalSeconds);
+        _attemptRecorder.RecordCompletion(completionTime);
     }
 
     public string GetLastDeathCauseMessage()
@@ -334,6 +415,9 @@ public class GameSession : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(delay);
 
+        var player = FindObjectOfType<Entities.Player.Player>();
+        RecordAttemptDeath(player != null ? player.transform.position : Vector3.zero);
+
         if (playerLifes > 1)
         {
             PlayerLoseLife();
@@ -424,6 +508,40 @@ public class GameSession : MonoBehaviour
     {
         CurrentDifficultyProfile = _difficultyDirector.ResolveProfile(GetTotalLevelsCompleted());
         Debug.Log($"Gameplay profile selected: {CurrentDifficultyProfile.Id} (total completed levels: {GetTotalLevelsCompleted()}, session: {_gameSessionLevelsCompleted})");
+    }
+
+    private static int CountEnemies(Chunk[] chunks)
+    {
+        return chunks.Where(chunk => chunk?.Enemies != null).Sum(chunk => chunk.Enemies.Count);
+    }
+
+    private static int CountTiles(Chunk[] chunks, TileType tileType)
+    {
+        return chunks.Where(chunk => chunk?.Tiles != null)
+            .Sum(chunk => chunk.Tiles.Count(tile => tile == tileType));
+    }
+
+    private static int CreateGenerationSeed()
+    {
+        unchecked
+        {
+            var ticks = DateTime.UtcNow.Ticks;
+            return (int)(ticks ^ (ticks >> 32)) | 1;
+        }
+    }
+
+    private static int MixSeed(int baseSeed, int completedLevels)
+    {
+        unchecked
+        {
+            var seed = baseSeed ^ (completedLevels + 0x9E3779B9);
+            seed ^= seed >> 16;
+            seed *= 0x85EBCA6B;
+            seed ^= seed >> 13;
+            seed *= 0xC2B2AE35;
+            seed ^= seed >> 16;
+            return seed == 0 ? 1 : seed;
+        }
     }
 
     private void LoseMenu()

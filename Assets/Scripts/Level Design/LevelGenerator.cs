@@ -60,11 +60,11 @@ namespace Level_Design
             _spawnedEnemyCount = 0;
             var ignoreScenePersists = !gameSession.LoadNextLevel;
 
-            var backgroundTileIndex = Random.Range(0, backgroundTiles.Length - 1);
+            var backgroundTileIndex = Random.Range(0, backgroundTiles.Length);
             int foregroundBackgroundTileIndex;
             do
             {
-                foregroundBackgroundTileIndex = Random.Range(0, backgroundTiles.Length - 1);
+                foregroundBackgroundTileIndex = Random.Range(0, backgroundTiles.Length);
             }
             while (backgroundTileIndex == foregroundBackgroundTileIndex && backgroundTiles.Length > 1);
 

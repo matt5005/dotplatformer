@@ -818,6 +818,9 @@ Updated: 2026-11-12
 - Early profiles convert a deterministic subset of later coin sockets into visible cyan time pickups. Beginner and EarlyGame pickups grant five seconds; Advanced grants three seconds; Mastery has none.
 - The existing HUD start overlay now teaches movement, jumping, and the goal on a new save, then keeps a shorter reminder through the EarlyGame band. The timer remains stopped until the overlay is dismissed.
 - `DeathCause` is now recorded for hazard hits, enemy hits, and timer expiry. The lose screen reuses its existing game-over label to show a short corrective hint, while keeping score and rewarded-life actions unchanged.
+- Lamps now register their position as the session checkpoint, show a `Checkpoint reached` HUD notification, and respawn the player at the stored checkpoint position after a life loss. The checkpoint is cleared when the level is completed.
+- Each generated level receives a stable seed derived from the saved generation seed and completed-level count. Retries reuse the same seed, while completed levels advance to a new seed. The seed is logged with the selected chunk IDs.
+- `GameplayAttemptRecorder` keeps the latest 50 attempts in memory with run ID, profile, seed, chunk IDs, authored counts, timer, death cause/position, and completion time. File output is guarded behind an opt-in development flag and is disabled by default.
 
 ### Verification already completed
 
@@ -828,7 +831,7 @@ Updated: 2026-11-12
 
 ### Current state and known limits
 
-- The code changes above are the implemented foundation, not the full redesign. The tutorial flow is currently an in-level start overlay rather than a separate guided tutorial scene. Explicit checkpoint presentation, deterministic seed/replay, and local attempt telemetry are still pending; death-cause feedback now exists in its first runtime form.
+- The code changes above are the implemented foundation, not the full redesign. The tutorial flow is currently an in-level start overlay rather than a separate guided tutorial scene. Physics reachability simulation, authored pickup sockets, and broader PC/mobile playtest coverage are still pending; checkpoint feedback, deterministic seed/replay, local attempt telemetry, and death-cause feedback now exist in runtime form.
 - Chunk validation is structural and boundary-based. It does not yet prove physics reachability across all possible player trajectories; the planned candidate simulation/playtest matrix remains necessary.
 - The existing chunk data remains embedded in `LevelDesignJson.cs`. Moving it to a versioned asset is desirable, but should be done only after the validator and fallback behavior are covered by tests.
 - The existing Remote Config event subscription is intentionally retained for compatibility. It should be consolidated later if duplicate persistent/scene objects are observed in a production build.
@@ -841,9 +844,9 @@ Updated: 2026-11-12
 4. Add a small editor/runtime test suite around `LevelChunkValidator`; include malformed tile count, invalid enemy coordinates, non-finite movement values, and unsafe start/end boundary cases.
 5. Implement the tutorial coordinator and first-run scene flow from Sections 9–11 before adding more enemy variety. The current HUD prompts are the fallback path.
 6. Make checkpoints/respawn explicit and visible from Section 19, then replace coin-derived time pickups with authored pickup sockets if level data is externalized.
-7. Add deterministic seed capture and attempt telemetry from Section 23, and run the Phase 3–5 playtest matrix before final balance tuning.
+7. Run the Phase 3–5 playtest matrix with the logged seeds, then tune profile values and add physics reachability checks before final balance tuning.
 
 ### Commit boundary for this work
 
-The current follow-up commit contains the saved-progression/timer synchronization fix and the chunk validation/fallback foundation. Earlier migration, timer, steering, and profile work is preserved in the preceding commits. The working tree should be clean after the follow-up commit; generated Unity `Library`, `Logs`, and user-local settings must remain uncommitted.
+The follow-up commits now contain the saved-progression/timer synchronization fix, chunk validation/fallback foundation, early-game guidance/time recovery, actionable death feedback, checkpoint registration, deterministic level seeds, and bounded attempt recording. Earlier migration, timer, steering, and profile work is preserved in the preceding commits. Generated Unity `Library`, `Logs`, and user-local settings must remain uncommitted.
 

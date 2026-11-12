@@ -66,6 +66,7 @@ public class LevelFinish : MonoBehaviour
     private void LoadNextLevel()
     {
         var gameSession = FindObjectOfType<GameSession>();
+        gameSession.RecordAttemptCompletion();
         gameSession.MarkToLoadNewLevel();
         gameSession.LevelCompletedCountIncrease();
         gameSession.GameTimerStop();
@@ -90,6 +91,8 @@ public class LevelFinish : MonoBehaviour
                 Destroy(child.gameObject);
             }
         }
+
+        gameSession.ClearCheckpoint();
 
         int sceneIndex;
         if (!ignoreEverythingAndLoadNextSceneIndex)

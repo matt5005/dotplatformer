@@ -1,5 +1,6 @@
 ﻿using System;
 using Entities.Player;
+using Menus;
 using UnityEngine;
 
 public class Lamp : MonoBehaviour
@@ -37,5 +38,9 @@ public class Lamp : MonoBehaviour
 
         lights.SetActive(true);
         ActivationTime = DateTime.Now;
+
+        var gameSession = FindObjectOfType<GameSession>();
+        gameSession?.RegisterCheckpoint(transform.position);
+        FindObjectOfType<HeadUpDisplay>()?.ShowCheckpointReached();
     }
 }

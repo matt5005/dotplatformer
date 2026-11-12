@@ -41,6 +41,7 @@ namespace Menus
         private int _popupQueueInitialCount;
         private int _timerWarningLevel;
         private DateTime _timePopupCreated;
+        private Coroutine _checkpointMessageCoroutine;
 
         private void Start()
         {
@@ -178,6 +179,38 @@ namespace Menus
             }
 
             return new[] { "Move, jump, and reach the flag" };
+        }
+
+        public void ShowCheckpointReached()
+        {
+            if (textPopup == null)
+            {
+                return;
+            }
+
+            if (_checkpointMessageCoroutine != null)
+            {
+                StopCoroutine(_checkpointMessageCoroutine);
+            }
+
+            _checkpointMessageCoroutine = StartCoroutine(ShowCheckpointMessage());
+        }
+
+        private IEnumerator ShowCheckpointMessage()
+        {
+            textPopup.gameObject.SetActive(true);
+            textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1f);
+            textPopup.fontSize = popupStartFontSize;
+            textPopup.SetText("Checkpoint reached");
+
+            yield return new WaitForSecondsRealtime(1.25f);
+
+            if (_popupDisplayStrings == null || _popupDisplayStrings.Count == 0)
+            {
+                textPopup.gameObject.SetActive(false);
+            }
+
+            _checkpointMessageCoroutine = null;
         }
 
         private GameSession GetGameSession()

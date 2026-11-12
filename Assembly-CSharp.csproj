@@ -80,11 +80,13 @@
     <Compile Include="Assets\Scripts\Level Design\Levels\Serialization\ChunksExit.cs" />
     <Compile Include="Assets\Scripts\GameSettings.cs" />
     <Compile Include="Assets\Scripts\Names.cs" />
+    <Compile Include="Assets\Scripts\GameplayAttemptRecorder.cs" />
     <Compile Include="Assets\Scripts\Menus\HeadUpDisplay.cs" />
     <Compile Include="Assets\Scripts\TransitionAnimationType.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\Serialization\DifficultyLevelType.cs" />
     <Compile Include="Assets\Scripts\InstructionPoint.cs" />
     <Compile Include="Assets\Scripts\ScreenCaptureAgent.cs" />
+    <Compile Include="Assets\Scripts\Level Design\LevelChunkValidator.cs" />
     <Compile Include="Assets\Scripts\Money\Listeners\ExtraMoneyAdsListener.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\Serialization\EnemyType.cs" />
     <Compile Include="Assets\Scripts\Money\AdsManager.cs" />
@@ -98,10 +100,12 @@
     <Compile Include="Assets\Scripts\Level Design\Levels\TileField.cs" />
     <Compile Include="Assets\Scripts\GameplayDifficultyProfile.cs" />
     <Compile Include="Assets\Scripts\Audio\LoseMenuMusicPlayer.cs" />
+    <Compile Include="Assets\Scripts\Pickups\TimePickup.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\Serialization\LevelChunks.cs" />
     <Compile Include="Assets\Scripts\ScenePersist.cs" />
     <Compile Include="Assets\Scripts\Menus\PauseAssistant.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\TileType.cs" />
+    <Compile Include="Assets\Scripts\DeathCause.cs" />
     <Compile Include="Assets\Scripts\Entities\Enemy\Types\EnemyFlying.cs" />
     <Compile Include="Assets\Scripts\Level Design\LevelLibrary.cs" />
     <Compile Include="Assets\Scripts\Pickups\Pickup.cs" />

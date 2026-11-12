@@ -202,6 +202,12 @@ namespace Entities.Player
         {
             yield return new WaitForEndOfFrame();
 
+            if (_gameSession != null && _gameSession.TryGetLastCheckpoint(out var checkpointPosition))
+            {
+                transform.position = checkpointPosition + new Vector3(0f, .25f, 0f);
+                yield break;
+            }
+
             var lamps = FindObjectsOfType<Lamp>()?.Where(x => x.ActivationTime.HasValue).ToList();
             if (lamps?.Any() ?? false)
             {

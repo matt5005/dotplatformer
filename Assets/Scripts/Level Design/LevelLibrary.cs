@@ -23,6 +23,8 @@ namespace Level_Design
 
             var gameSession = FindObjectOfType<GameSession>();
             var generator = FindObjectOfType<LevelGenerator>();
+            var levelSeed = gameSession.PrepareLevelSeed();
+            Random.InitState(levelSeed);
 
             var (entry, middle, exit) = gameSession.GetSavedChunks();
             if (gameSession.LoadNextLevel || entry == null || middle == null || exit == null)
@@ -33,11 +35,15 @@ namespace Level_Design
                 Debug.Log($"New chunks generated: #{newEntry.Id}, #{newMiddle.Id}, #{newExit.Id}");
 
                 gameSession.SaveChunks(newEntry, newMiddle, newExit);
+                gameSession.BeginLevelAttempt(newEntry, newMiddle, newExit);
                 generator.DrawFromChunks(newEntry, newMiddle, newExit);
+                Debug.Log($"Generated level seed: {levelSeed}");
                 gameSession.LoadNextLevel = false;
                 return;
             }
+            gameSession.BeginLevelAttempt(entry, middle, exit);
             generator.DrawFromChunks(entry, middle, exit);
+            Debug.Log($"Reloaded level seed: {levelSeed}");
             gameSession.LoadNextLevel = false;
         }
 
