@@ -822,6 +822,7 @@ Updated: 2026-11-12
 - Each generated level receives a stable seed derived from the saved generation seed and completed-level count. Retries reuse the same seed, while completed levels advance to a new seed. The seed is logged with the selected chunk IDs.
 - `GameplayAttemptRecorder` keeps the latest 50 attempts in memory with run ID, profile, seed, chunk IDs, authored counts, timer, death cause/position, and completion time. File output is guarded behind an opt-in development flag and is disabled by default.
 - After two consecutive deaths in a tutorial-enabled profile, the next retry keeps the same seed but lowers hazard density and enemy budget. Completing a level resets this retry assistance, so it teaches the current challenge without permanently flattening progression.
+- A Unity Editor test assembly now covers Beginner/Mastery profile contracts and valid/invalid chunk boundary invariants. The test assembly imports and compiles with the project; the command-line runner could not emit a result file while the project was already open in the GUI editor, so those tests still need one isolated editor-run pass.
 
 ### Verification already completed
 
@@ -839,7 +840,7 @@ Updated: 2026-11-12
 
 ### Resume checklist
 
-1. Run the Unity batch compile and inspect `Logs/batch-compile.log` for `error CS`, `Exception`, or `ScriptCompilation` entries.
+1. Run the Unity batch compile and inspect `Logs/batch-compile.log` for `error CS`, `Exception`, or `ScriptCompilation` entries. Run the EditMode test assembly once with the GUI editor closed so Unity can create `Logs/editmode-results.xml`.
 2. Open `Level_Generated`, complete at least three rounds, and verify the profile log changes only at the documented completion thresholds.
 3. Force an empty/invalid Remote Config response and verify that the local timer and profile still make the round playable.
 4. Add a small editor/runtime test suite around `LevelChunkValidator` and the seed mixer; include malformed tile count, invalid enemy coordinates, non-finite movement values, unsafe start/end boundary cases, and identical-seed repeatability.
