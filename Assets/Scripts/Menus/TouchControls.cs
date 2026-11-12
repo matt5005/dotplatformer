@@ -55,6 +55,30 @@ namespace Menus
         {
             Debug.Log("Stopped character movement");
             _movementDirectionCoefficient = 0;
+
+            var player = FindObjectOfType<Player>();
+            player?.StopHorizontalMovement();
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                StopMovement();
+            }
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus)
+            {
+                StopMovement();
+            }
+        }
+
+        private void OnDisable()
+        {
+            StopMovement();
         }
 
         private void Awake()
@@ -103,6 +127,17 @@ namespace Menus
         private void Update()
         {
             ManageOldInputFromKeyboard();
+
+            // A mobile touch can be cancelled without Unity delivering the
+            // EventTrigger PointerUp callback (for example when another touch
+            // takes over or the OS interrupts the gesture). Do not leave the
+            // movement state latched in that case.
+            if (Application.isMobilePlatform &&
+                _movementDirectionCoefficient != 0 &&
+                Input.touchCount == 0)
+            {
+                StopMovement();
+            }
 
             if (_movementDirectionCoefficient == 0)
             {

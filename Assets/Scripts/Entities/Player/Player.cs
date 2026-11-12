@@ -122,6 +122,17 @@ namespace Entities.Player
             }
         }
 
+        public void StopHorizontalMovement()
+        {
+            var body = Rigidbody != null ? Rigidbody : GetComponent<Rigidbody2D>();
+            if (body == null)
+            {
+                return;
+            }
+
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        }
+
         public void UpdateSkin()
         {
             var animator = GetComponent<Animator>();
