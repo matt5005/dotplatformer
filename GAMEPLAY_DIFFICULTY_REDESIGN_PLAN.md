@@ -823,6 +823,8 @@ Updated: 2026-11-12
 - `GameplayAttemptRecorder` keeps the latest 50 attempts in memory with run ID, profile, seed, chunk IDs, authored counts, timer, death cause/position, and completion time. File output is guarded behind an opt-in development flag and is disabled by default.
 - After two consecutive deaths in a tutorial-enabled profile, the next retry keeps the same seed but lowers hazard density and enemy budget. Completing a level resets this retry assistance, so it teaches the current challenge without permanently flattening progression.
 - A Unity Editor test assembly now covers Beginner/Mastery profile contracts and valid/invalid chunk boundary invariants. The test assembly imports and compiles with the project; the command-line runner could not emit a result file while the project was already open in the GUI editor, so those tests still need one isolated editor-run pass.
+- The Build Settings now include Main Menu, Lose, Generated, Levels 1–4, Win, Title, and all four tutorial scenes. Existing scene indices are preserved, and an editor validator reports missing required scenes through `Tools/DotPlatformer/Validate Build Scenes`.
+- `AnimatedSceneLoader` now validates scene indices and still loads when transition animator references are absent, which keeps a fresh checkout runnable even if optional transition wiring is incomplete.
 
 ### Verification already completed
 
