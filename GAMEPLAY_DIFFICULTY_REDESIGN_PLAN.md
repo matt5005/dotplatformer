@@ -361,7 +361,7 @@ Use these values as the first playable implementation. They are deliberately con
 | Profile | Completed levels | Timer | Enemy rules | Hazards | Forgiveness | Recovery |
 | --- | ---: | ---: | --- | --- | --- | --- |
 | Tutorial | special | 0 or 90 sec | none, then one Easy walker | isolated only | coyote 0.25s, jump buffer 0.20s | 3 lives, hearts/checkpoints |
-| Beginner | 0–2 | 75 sec | max 1 Easy walker, no flyers | density 0.35, max run 2 | 0.25s damage grace | heart guaranteed |
+| Beginner | 0–2 | 90 sec | max 1 Easy walker, no flyers | density 0.35, max run 2 | 0.25s damage grace | heart guaranteed |
 | EarlyGame | 3–5 | 65 sec | max 2 Easy walkers | density 0.50, max run 3 | 0.20s damage grace | heart guaranteed every 2 levels |
 | Developing | 6–9 | 55 sec | max 2 enemies, one slow flyer allowed | density 0.65, max run 3 | 0.15s damage grace | heart chance 0.75 |
 | MidGame | 10–15 | 48 sec | max 3 mixed enemies, max Medium | density 0.80, max run 4 | 0.10s damage grace | heart chance 0.50 |
@@ -391,7 +391,7 @@ Remote Config should not be allowed to set an unsafe arbitrary difficulty. Clamp
 When a profile is resolved, log one compact line:
 
 ```text
-Gameplay profile=Beginner level=2 seed=123456 timer=75 enemies=1 hazardDensity=0.35
+Gameplay profile=Beginner level=2 seed=123456 timer=90 enemies=1 hazardDensity=0.35
 ```
 
 The log must be disabled or rate-limited in release builds.

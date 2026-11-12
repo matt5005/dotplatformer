@@ -54,7 +54,7 @@ public sealed class GameplayDifficultyProfile
         if (completedLevels <= 2)
         {
             return new GameplayDifficultyProfile(
-                "Beginner", 75, 45, 1, DifficultyLevelType.Easy, false,
+                "Beginner", 90, 60, 1, DifficultyLevelType.Easy, false,
                 0.35f, 0.85f, 1.0f, 0.25f, 0.20f, 5, 0.25f, true);
         }
 

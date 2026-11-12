@@ -11,7 +11,7 @@ public class GameplayDifficultyTests
     {
         var profile = GameplayDifficultyProfile.ForCompletedLevels(0);
 
-        Assert.That(profile.RoundTimeSeconds, Is.EqualTo(75));
+        Assert.That(profile.RoundTimeSeconds, Is.EqualTo(90));
         Assert.That(profile.MaximumEnemyCount, Is.EqualTo(1));
         Assert.That(profile.FlyersEnabled, Is.False);
         Assert.That(profile.TimePickupSeconds, Is.EqualTo(5));
