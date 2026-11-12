@@ -47,11 +47,13 @@ public class GameSession : MonoBehaviour
     private TimeSpan _timeRemaining;
     private bool _timerStarted;
     private int _totalLevelsCompleted;
+    private readonly DifficultyDirector _difficultyDirector = new();
 
     [SerializeField]
     public TimeSpan GameTimePerRound;
 
     public TimeSpan GameTimeRemaining => _timeRemaining;
+    public GameplayDifficultyProfile CurrentDifficultyProfile { get; private set; }
     public bool IsChunksAndTilesDataSaved => _entryChunk != null && _middleChunk != null && _exitChunk != null && _backgroundTile != null && _foregroundBackgroundTile != null;
     public bool LoadNextLevel { get; set; } = true;
     public DateTime SessionCreatedTime { get; } = DateTime.Now;
@@ -83,6 +85,8 @@ public class GameSession : MonoBehaviour
     private void Awake()
     {
         Input.backButtonLeavesApp = true;
+
+        RefreshDifficultyProfile();
 
         // TimeSpan is not serialized by Unity. Initialize a valid timer before the
         // asynchronous Remote Config request so a missing/offline config can never
@@ -261,6 +265,7 @@ public class GameSession : MonoBehaviour
     public void LevelCompletedCountIncrease()
     {
         _gameSessionLevelsCompleted++;
+        RefreshDifficultyProfile();
         var settings = FindObjectOfType<GameSettings>();
         if (settings == null || settings.StoredData == null)
         {
@@ -338,22 +343,19 @@ public class GameSession : MonoBehaviour
 
     private void ConfigManagerFetchCompleted(ConfigResponse obj)
     {
-        var gameTimePerRound = RemoteConfigService.Instance.appConfig.GetInt(
-            "GameTimePerRoundInSeconds",
-            DefaultGameTimePerRoundSeconds);
-        if (gameTimePerRound <= 0)
-        {
-            gameTimePerRound = DefaultGameTimePerRoundSeconds;
-        }
+        var profile = GetDifficultyProfile();
+        var remoteTimeOverride = RemoteConfigService.Instance.appConfig.GetInt(
+            "GameTimePerRoundInSeconds", 0);
+        var gameTimePerRound = remoteTimeOverride > 0 ?
+            Math.Max(profile.RoundTimeSeconds, remoteTimeOverride) :
+            profile.RoundTimeSeconds;
         GameTimePerRound = TimeSpan.FromSeconds(gameTimePerRound);
 
-        var gameMinTimeSetOnDeath = RemoteConfigService.Instance.appConfig.GetInt(
-            "GameMinTimeSetOnDeathInSeconds",
-            DefaultGameMinTimeSetOnDeathSeconds);
-        if (gameMinTimeSetOnDeath <= 0)
-        {
-            gameMinTimeSetOnDeath = DefaultGameMinTimeSetOnDeathSeconds;
-        }
+        var remoteDeathResetOverride = RemoteConfigService.Instance.appConfig.GetInt(
+            "GameMinTimeSetOnDeathInSeconds", 0);
+        var gameMinTimeSetOnDeath = remoteDeathResetOverride > 0 ?
+            Math.Max(profile.MinimumTimeAfterDeathSeconds, remoteDeathResetOverride) :
+            profile.MinimumTimeAfterDeathSeconds;
         _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(gameMinTimeSetOnDeath);
 
         _timeRemaining = GameTimePerRound;
@@ -361,9 +363,28 @@ public class GameSession : MonoBehaviour
 
     private void ApplyDefaultTimerConfiguration()
     {
-        GameTimePerRound = TimeSpan.FromSeconds(DefaultGameTimePerRoundSeconds);
-        _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(DefaultGameMinTimeSetOnDeathSeconds);
+        var profile = GetDifficultyProfile();
+        GameTimePerRound = TimeSpan.FromSeconds(profile.RoundTimeSeconds > 0 ?
+            profile.RoundTimeSeconds : DefaultGameTimePerRoundSeconds);
+        _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(profile.MinimumTimeAfterDeathSeconds > 0 ?
+            profile.MinimumTimeAfterDeathSeconds : DefaultGameMinTimeSetOnDeathSeconds);
         _timeRemaining = GameTimePerRound;
+    }
+
+    public GameplayDifficultyProfile GetDifficultyProfile()
+    {
+        if (CurrentDifficultyProfile == null)
+        {
+            RefreshDifficultyProfile();
+        }
+
+        return CurrentDifficultyProfile;
+    }
+
+    private void RefreshDifficultyProfile()
+    {
+        CurrentDifficultyProfile = _difficultyDirector.ResolveProfile(_gameSessionLevelsCompleted);
+        Debug.Log($"Gameplay profile selected: {CurrentDifficultyProfile.Id} (completed levels: {_gameSessionLevelsCompleted})");
     }
 
     private void LoseMenu()

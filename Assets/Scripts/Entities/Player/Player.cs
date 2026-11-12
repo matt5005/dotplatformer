@@ -30,6 +30,7 @@ namespace Entities.Player
         private Vector2 _movementDirection = Vector2.zero;
         private CapsuleCollider2D _playerBodyCollider;
         private BoxCollider2D _playerFeetCollider;
+        private float _damageInvulnerabilityRemaining;
         private float _touchingGroundRemember;
         private bool _wasPreviouslyMovingRight;
 
@@ -148,6 +149,21 @@ namespace Entities.Player
             ProcessDeath();
         }
 
+        protected override void GetDamage(float damage)
+        {
+            if (IsImmune || _damageInvulnerabilityRemaining > 0f)
+            {
+                return;
+            }
+
+            base.GetDamage(damage);
+
+            if (IsAlive && _gameSession != null)
+            {
+                _damageInvulnerabilityRemaining = _gameSession.GetDifficultyProfile().PostHitInvulnerabilitySeconds;
+            }
+        }
+
         private void Awake()
         {
             IsAlive = true;
@@ -240,12 +256,21 @@ namespace Entities.Player
 
             _gameSession = FindObjectsOfType<GameSession>()?.Aggregate((s1, s2) => s1.SessionCreatedTime < s2.SessionCreatedTime ? s1 : s2);
 
+            if (_gameSession != null)
+            {
+                var profile = _gameSession.GetDifficultyProfile();
+                timeToJumpAfterPressingJumpInSeconds = profile.JumpBufferSeconds;
+                timeToJumpAfterTouchingGroundInSeconds = profile.CoyoteTimeSeconds;
+            }
+
             var skinIndex = PlayerPrefs.GetInt(OptionsAssistant.PlayerSkinKey);
             Animator.runtimeAnimatorController = animatorControllers[skinIndex];
         }
 
         private void Update()
         {
+            _damageInvulnerabilityRemaining = Mathf.Max(0f, _damageInvulnerabilityRemaining - Time.deltaTime);
+
             if (!CanMove)
             {
                 return;

@@ -92,9 +92,11 @@
     <Compile Include="Assets\Scripts\StunCountdownPopup.cs" />
     <Compile Include="Assets\Scripts\Menus\ShopAssistant.cs" />
     <Compile Include="Assets\Scripts\Menus\LoseMenuAssistant.cs" />
+    <Compile Include="Assets\Scripts\DifficultyDirector.cs" />
     <Compile Include="Assets\Scripts\ShopPurchases.cs" />
     <Compile Include="Assets\Scripts\Money\Listeners\InterstitialAdListener.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\TileField.cs" />
+    <Compile Include="Assets\Scripts\GameplayDifficultyProfile.cs" />
     <Compile Include="Assets\Scripts\Audio\LoseMenuMusicPlayer.cs" />
     <Compile Include="Assets\Scripts\Level Design\Levels\Serialization\LevelChunks.cs" />
     <Compile Include="Assets\Scripts\ScenePersist.cs" />

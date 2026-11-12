@@ -16,6 +16,9 @@ namespace Level_Design
     {
         private DifficultyLevelType DifficultyLevel { get; set; } = DifficultyLevelType.Hard;
 
+        private GameplayDifficultyProfile _activeProfile;
+        private int _spawnedEnemyCount;
+
         private const int GameFrameStartX = -2;
         private const int GameFrameEndX = 31;
         private const int GameFrameStaryY = -3;
@@ -51,6 +54,10 @@ namespace Level_Design
         public void DrawFromChunks(Chunk entry, Chunk middle, Chunk exit)
         {
             var gameSession = FindObjectOfType<GameSession>();
+            _activeProfile = gameSession != null ? gameSession.GetDifficultyProfile() :
+                GameplayDifficultyProfile.ForCompletedLevels(0);
+            DifficultyLevel = _activeProfile.MaximumEnemyDifficulty;
+            _spawnedEnemyCount = 0;
             var ignoreScenePersists = !gameSession.LoadNextLevel;
 
             var backgroundTileIndex = Random.Range(0, backgroundTiles.Length - 1);
@@ -163,10 +170,15 @@ namespace Level_Design
 
         private void AddEnemy(EnemyData enemy, int x, int y)
         {
-            if ((int)enemy.Difficulty > (int)DifficultyLevel)
+            var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
+            if ((int)enemy.Difficulty > (int)profile.MaximumEnemyDifficulty ||
+                _spawnedEnemyCount >= profile.MaximumEnemyCount ||
+                enemy.Type == EnemyType.Flying && !profile.FlyersEnabled)
             {
                 return;
             }
+
+            _spawnedEnemyCount++;
 
             switch (enemy.Type)
             {
@@ -175,8 +187,8 @@ namespace Level_Design
                         var instance = Instantiate(enemyWalker);
                         instance.transform.position = new Vector3(x + ObjectOffset, y + PlayerOffset, 0);
                         var randomFactor = Random.Range(-0.25f, 0.6f);
-                        instance.SetSpeed(enemy.HorizontalPower + randomFactor);
-                        instance.SetJumpPower(enemy.VerticalPower + randomFactor);
+                        instance.SetSpeed((enemy.HorizontalPower + randomFactor) * profile.EnemySpeedMultiplier);
+                        instance.SetJumpPower((enemy.VerticalPower + randomFactor) * profile.EnemySpeedMultiplier);
                         instance.SetDifficultyLevel(enemy.Difficulty);
                         break;
                     }
@@ -184,10 +196,10 @@ namespace Level_Design
                     {
                         var instance = Instantiate(enemyFlying);
                         instance.transform.position = new Vector3(x + ObjectOffset, y + ObjectOffset, 0);
-                        instance.SetSpeed(enemy.HorizontalPower);
-                        instance.SetJumpPower(enemy.VerticalPower);
-                        instance.distanceToFlyHorizontally = enemy.RangeHorizontal;
-                        instance.distanceToFlyVertically = enemy.RangeVertical;
+                        instance.SetSpeed(enemy.HorizontalPower * profile.EnemySpeedMultiplier);
+                        instance.SetJumpPower(enemy.VerticalPower * profile.EnemySpeedMultiplier);
+                        instance.distanceToFlyHorizontally = enemy.RangeHorizontal * profile.EnemySpeedMultiplier;
+                        instance.distanceToFlyVertically = enemy.RangeVertical * profile.EnemySpeedMultiplier;
                         instance.SetDifficultyLevel(enemy.Difficulty);
                         break;
                     }
@@ -242,10 +254,33 @@ namespace Level_Design
                     }
                 case TileType.Spikes:
                     {
-                        hazardsTilemap.SetTile(new Vector3Int(x, y, 0), hazardsTile);
+                        if (ShouldSpawnHazard(x, y))
+                        {
+                            hazardsTilemap.SetTile(new Vector3Int(x, y, 0), hazardsTile);
+                        }
                         break;
                     }
             }
+        }
+
+        private bool ShouldSpawnHazard(int x, int y)
+        {
+            var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
+            if (profile.HazardDensityMultiplier >= 0.99f)
+            {
+                return true;
+            }
+
+            if (profile.HazardDensityMultiplier <= 0.01f)
+            {
+                return false;
+            }
+
+            var completedLevels = FindObjectOfType<GameSession>()?.GetLevelsCompleted() ?? 0;
+            var value = Mathf.Sin((x + completedLevels * 31) * 12.9898f +
+                                  (y + completedLevels * 17) * 78.233f) * 43758.5453f;
+            value -= Mathf.Floor(value);
+            return value <= profile.HazardDensityMultiplier;
         }
 
         private void InstantiateScenePersistObject(MonoBehaviour obj, int x, int y)
@@ -270,7 +305,10 @@ namespace Level_Design
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var difficulty = RemoteConfigService.Instance.appConfig.GetInt("DifficultyLevel", 1);
+            var profile = _activeProfile ?? GameplayDifficultyProfile.ForCompletedLevels(0);
+            var difficulty = RemoteConfigService.Instance.appConfig.GetInt(
+                "DifficultyLevel", (int)profile.MaximumEnemyDifficulty);
+            difficulty = Mathf.Clamp(difficulty, (int)DifficultyLevelType.Easy, (int)profile.MaximumEnemyDifficulty);
             DifficultyLevel = (DifficultyLevelType)difficulty;
 
             Debug.Log($"Read level difficulty level: {difficulty} => {DifficultyLevel}");

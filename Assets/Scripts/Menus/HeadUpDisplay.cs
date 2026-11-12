@@ -39,6 +39,7 @@ namespace Menus
 
         private Queue _popupDisplayStrings;
         private int _popupQueueInitialCount;
+        private int _timerWarningLevel;
         private DateTime _timePopupCreated;
 
         private void Start()
@@ -74,7 +75,18 @@ namespace Menus
                 if (session.GameTimerIsActive())
                 {
                     var timeRemainingPercent = (float)(1 - timeRemaining.TotalMilliseconds / session.GameTimePerRound.TotalMilliseconds);
-                    StartCoroutine(GameSession.ScreenShake(GameSession.ShakeAmplitude * timeRemainingPercent, GameSession.ShakeFrequency * timeRemainingPercent, .2f));
+                    var timerWarningLevel = GetTimerWarningLevel(timeRemaining);
+                    if (timerWarningLevel != _timerWarningLevel)
+                    {
+                        _timerWarningLevel = timerWarningLevel;
+                        if (_timerWarningLevel > 0)
+                        {
+                            StartCoroutine(GameSession.ScreenShake(
+                                GameSession.ShakeAmplitude * (0.35f + timeRemainingPercent),
+                                GameSession.ShakeFrequency * (0.35f + timeRemainingPercent),
+                                .2f));
+                        }
+                    }
 
                     var player = FindObjectOfType<Player>();
                     var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
@@ -126,6 +138,21 @@ namespace Menus
                     session.GameTimerStart();
                 }
             }
+        }
+
+        private static int GetTimerWarningLevel(TimeSpan timeRemaining)
+        {
+            if (timeRemaining.TotalSeconds <= 5)
+            {
+                return 2;
+            }
+
+            if (timeRemaining.TotalSeconds <= 15)
+            {
+                return 1;
+            }
+
+            return 0;
         }
 
         private GameSession GetGameSession()
