@@ -32,10 +32,14 @@ namespace Menus
         [Range(40f, 120f)]
         private float popupStartFontSize = 60f;
 
+        [SerializeField]
+        [Range(20f, 60f)]
+        private float popupInstructionFontSize = 32f;
+
         [FormerlySerializedAs("PopupGoSignFontSize")]
         [SerializeField]
         [Range(40f, 120f)]
-        private float popupGoSignFontSize = 80f;
+        private float popupGoSignFontSize = 72f;
 
         private Queue _popupDisplayStrings;
         private int _popupQueueInitialCount;
@@ -128,7 +132,11 @@ namespace Menus
                 {
                     if (_popupDisplayStrings.Count <= _popupQueueInitialCount - 1)
                     {
-                        textPopup.fontSize = _popupDisplayStrings.Count == 1 ? popupGoSignFontSize : popupStartFontSize;
+                        textPopup.fontSize = _popupDisplayStrings.Count == 1
+                            ? popupGoSignFontSize
+                            : _popupDisplayStrings.Count == _popupQueueInitialCount - 1
+                                ? popupStartFontSize
+                                : popupInstructionFontSize;
                     }
 
                     var textToDisplay = _popupDisplayStrings.Dequeue() as string;
@@ -200,7 +208,7 @@ namespace Menus
         {
             textPopup.gameObject.SetActive(true);
             textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1f);
-            textPopup.fontSize = popupStartFontSize;
+            textPopup.fontSize = popupInstructionFontSize;
             textPopup.SetText("Checkpoint reached");
 
             yield return new WaitForSecondsRealtime(1.25f);
