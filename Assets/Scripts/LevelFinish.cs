@@ -60,7 +60,7 @@ public class LevelFinish : MonoBehaviour
 
     private void ConfigManagerFetchCompleted(ConfigResponse obj)
     {
-        _shouldDisplayAdsAfterFewLevels = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAfterFewLevels");
+        _shouldDisplayAdsAfterFewLevels = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAfterFewLevels", false);
     }
 
     private void LoadNextLevel()

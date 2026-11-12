@@ -270,7 +270,7 @@ namespace Level_Design
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var difficulty = RemoteConfigService.Instance.appConfig.GetInt("DifficultyLevel");
+            var difficulty = RemoteConfigService.Instance.appConfig.GetInt("DifficultyLevel", 1);
             DifficultyLevel = (DifficultyLevelType)difficulty;
 
             Debug.Log($"Read level difficulty level: {difficulty} => {DifficultyLevel}");

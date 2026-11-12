@@ -84,9 +84,9 @@ namespace Money
 
         private void UpdateExtraMoneyParameters()
         {
-            _minAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MinAdExtraMoney");
-            _maxAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MaxAdExtraMoney");
-            _levelsCompletedCapForAd = RemoteConfigService.Instance.appConfig.GetInt("LevelsCompletedCapForAd");
+            _minAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MinAdExtraMoney", 120);
+            _maxAdExtraMoney = RemoteConfigService.Instance.appConfig.GetInt("MaxAdExtraMoney", 350);
+            _levelsCompletedCapForAd = RemoteConfigService.Instance.appConfig.GetInt("LevelsCompletedCapForAd", 7);
 
             Debug.Log($"Ad money updated: {_minAdExtraMoney}, {_maxAdExtraMoney}; LevelsCompletedCapForAd: {_levelsCompletedCapForAd}");
         }

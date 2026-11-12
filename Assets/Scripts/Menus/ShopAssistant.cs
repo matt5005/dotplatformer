@@ -158,7 +158,7 @@ namespace Menus
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetMoney");
+            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetMoney", false);
             shopPanelCommercial.SetActive(shouldDisplayAds);
         }
 

@@ -16,6 +16,8 @@ public class GameSession : MonoBehaviour
 {
     public const float ShakeAmplitude = 2f;
     public const float ShakeFrequency = 0.55f;
+    private const int DefaultGameTimePerRoundSeconds = 40;
+    private const int DefaultGameMinTimeSetOnDeathSeconds = 25;
 
     [FormerlySerializedAs("GameSpeed")]
     [Range(0.01f, 3f)]
@@ -81,6 +83,11 @@ public class GameSession : MonoBehaviour
     private void Awake()
     {
         Input.backButtonLeavesApp = true;
+
+        // TimeSpan is not serialized by Unity. Initialize a valid timer before the
+        // asynchronous Remote Config request so a missing/offline config can never
+        // start a round with a zero-second countdown.
+        ApplyDefaultTimerConfiguration();
 
         var gameSessions = FindObjectsOfType<GameSession>();
         if (gameSessions.Length > 1)
@@ -331,12 +338,31 @@ public class GameSession : MonoBehaviour
 
     private void ConfigManagerFetchCompleted(ConfigResponse obj)
     {
-        var gameTimePerRound = RemoteConfigService.Instance.appConfig.GetInt("GameTimePerRoundInSeconds");
+        var gameTimePerRound = RemoteConfigService.Instance.appConfig.GetInt(
+            "GameTimePerRoundInSeconds",
+            DefaultGameTimePerRoundSeconds);
+        if (gameTimePerRound <= 0)
+        {
+            gameTimePerRound = DefaultGameTimePerRoundSeconds;
+        }
         GameTimePerRound = TimeSpan.FromSeconds(gameTimePerRound);
 
-        var gameMinTimeSetOnDeath = RemoteConfigService.Instance.appConfig.GetInt("GameMinTimeSetOnDeathInSeconds");
+        var gameMinTimeSetOnDeath = RemoteConfigService.Instance.appConfig.GetInt(
+            "GameMinTimeSetOnDeathInSeconds",
+            DefaultGameMinTimeSetOnDeathSeconds);
+        if (gameMinTimeSetOnDeath <= 0)
+        {
+            gameMinTimeSetOnDeath = DefaultGameMinTimeSetOnDeathSeconds;
+        }
         _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(gameMinTimeSetOnDeath);
 
+        _timeRemaining = GameTimePerRound;
+    }
+
+    private void ApplyDefaultTimerConfiguration()
+    {
+        GameTimePerRound = TimeSpan.FromSeconds(DefaultGameTimePerRoundSeconds);
+        _gameMinTimeSetOnDeath = TimeSpan.FromSeconds(DefaultGameMinTimeSetOnDeathSeconds);
         _timeRemaining = GameTimePerRound;
     }
 

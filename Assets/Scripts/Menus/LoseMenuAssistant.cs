@@ -48,7 +48,7 @@ namespace Menus
 
         private void ConfigManagerFetchCompleted(ConfigResponse obj)
         {
-            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetLife");
+            var shouldDisplayAds = RemoteConfigService.Instance.appConfig.GetBool("DisplayAdsAndGetLife", false);
             buttonWatchAdToGetLife.gameObject.SetActive(shouldDisplayAds);
         }
     }
