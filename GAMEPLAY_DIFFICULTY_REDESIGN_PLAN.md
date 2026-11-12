@@ -836,6 +836,7 @@ The earlier Unity log entries showing the old diagnostics are stale: the open ed
 - A Unity Editor test assembly now covers Beginner/Mastery profile contracts and valid/invalid chunk boundary invariants. The test assembly imports and compiles with the project; the command-line runner could not emit a result file while the project was already open in the GUI editor, so those tests still need one isolated editor-run pass.
 - The Build Settings now include Main Menu, Lose, Generated, Levels 1–4, Win, Title, and all four tutorial scenes. Existing scene indices are preserved, and an editor validator reports missing required scenes through `Tools/DotPlatformer/Validate Build Scenes`.
 - `AnimatedSceneLoader` now validates scene indices and still loads when transition animator references are absent, which keeps a fresh checkout runnable even if optional transition wiring is incomplete.
+- Startup HUD messages now use separate title/instruction/action sizes. The title remains prominent, long instructions use a readable 32pt size, and each message stays visible for a minimum duration plus extra time based on its character count before a short fade so longer instructions can be read.
 
 ### Verification already completed
 

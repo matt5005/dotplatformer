@@ -27,6 +27,14 @@ namespace Menus
         [Range(0f, 5f)]
         private float popupLevelInformationDisplayDuration = 2f;
 
+        [SerializeField]
+        [Range(0.1f, 1.5f)]
+        private float popupMessageFadeDuration = 0.35f;
+
+        [SerializeField]
+        [Range(8f, 24f)]
+        private float popupReadingCharactersPerSecond = 14f;
+
         [FormerlySerializedAs("PopupStartFontSize")]
         [SerializeField]
         [Range(40f, 120f)]
@@ -44,7 +52,9 @@ namespace Menus
         private Queue _popupDisplayStrings;
         private int _popupQueueInitialCount;
         private int _timerWarningLevel;
-        private DateTime _timePopupCreated;
+        private bool _startupSequenceActive;
+        private float _popupMessageElapsed;
+        private float _popupMessageDisplayDuration;
         private Coroutine _checkpointMessageCoroutine;
 
         private void Start()
@@ -58,8 +68,6 @@ namespace Menus
 
             textPopup.gameObject.SetActive(true);
             textPopup.SetText(string.Empty);
-            _timePopupCreated = DateTime.Now;
-
             _popupDisplayStrings = new Queue();
             _popupDisplayStrings.Enqueue($"Level #{session.GetLevelsCompleted() + 1}");
             foreach (var prompt in GetIntroPrompts(session))
@@ -69,88 +77,101 @@ namespace Menus
             _popupDisplayStrings.Enqueue("Go!");
 
             _popupQueueInitialCount = _popupDisplayStrings.Count;
+            _startupSequenceActive = true;
+            DisplayNextStartupMessage();
         }
 
         private void Update()
         {
             var session = GetGameSession();
-            var timeRemaining = session.GameTimeRemaining;
-            textTimer.text = timeRemaining.ToString("ss");
 
-            var timeSinceMessagePopupCreated = (DateTime.Now - _timePopupCreated).TotalSeconds;
-            var isLevelInfoFinishedDisplaying = timeSinceMessagePopupCreated < popupLevelInformationDisplayDuration && _popupDisplayStrings.Count < _popupQueueInitialCount;
-            if (!textPopup.IsActive() || isLevelInfoFinishedDisplaying)
+            if (_startupSequenceActive)
             {
-                if (session.GameTimerIsActive())
-                {
-                    var timeRemainingPercent = (float)(1 - timeRemaining.TotalMilliseconds / session.GameTimePerRound.TotalMilliseconds);
-                    var timerWarningLevel = GetTimerWarningLevel(timeRemaining);
-                    if (timerWarningLevel != _timerWarningLevel)
-                    {
-                        _timerWarningLevel = timerWarningLevel;
-                        if (_timerWarningLevel > 0)
-                        {
-                            StartCoroutine(GameSession.ScreenShake(
-                                GameSession.ShakeAmplitude * (0.35f + timeRemainingPercent),
-                                GameSession.ShakeFrequency * (0.35f + timeRemainingPercent),
-                                .2f));
-                        }
-                    }
-
-                    var player = FindAnyObjectByType<Player>();
-                    var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
-                    playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
-                    var emission = player.fireParticles.emission;
-                    emission.rateOverTime = (float)((session.GameTimePerRound.TotalMilliseconds - timeRemaining.TotalMilliseconds) / 100);
-
-                    if (timeRemaining <= TimeSpan.Zero)
-                    {
-                        timeRemaining = TimeSpan.Zero;
-                        textTimer.text = timeRemaining.ToString("ss");
-
-                        session.GameTimerStop();
-                        player.KillPlayer(DeathCause.Timeout);
-                    }
-                }
-
+                UpdateStartupPopup();
                 return;
             }
 
-            const float messageSpeedCoefficient = 1.6f;
-            textPopup.color = new Color(
-                    textPopup.color.r,
-                    textPopup.color.g,
-                    textPopup.color.b,
-                    textPopup.color.a - (Time.deltaTime * messageSpeedCoefficient));
-            textPopup.fontSize -= Time.deltaTime * 20f;
+            var timeRemaining = session.GameTimeRemaining;
+            textTimer.text = timeRemaining.ToString("ss");
 
-            if (textPopup.color.a <= 0)
+            if (session.GameTimerIsActive())
             {
-                textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1);
-
-                if (_popupDisplayStrings.Count > 0)
+                var timeRemainingPercent = (float)(1 - timeRemaining.TotalMilliseconds / session.GameTimePerRound.TotalMilliseconds);
+                var timerWarningLevel = GetTimerWarningLevel(timeRemaining);
+                if (timerWarningLevel != _timerWarningLevel)
                 {
-                    if (_popupDisplayStrings.Count <= _popupQueueInitialCount - 1)
+                    _timerWarningLevel = timerWarningLevel;
+                    if (_timerWarningLevel > 0)
                     {
-                        textPopup.fontSize = _popupDisplayStrings.Count == 1
-                            ? popupGoSignFontSize
-                            : _popupDisplayStrings.Count == _popupQueueInitialCount - 1
-                                ? popupStartFontSize
-                                : popupInstructionFontSize;
+                        StartCoroutine(GameSession.ScreenShake(
+                            GameSession.ShakeAmplitude * (0.35f + timeRemainingPercent),
+                            GameSession.ShakeFrequency * (0.35f + timeRemainingPercent),
+                            .2f));
                     }
-
-                    var textToDisplay = _popupDisplayStrings.Dequeue() as string;
-                    textPopup.SetText(textToDisplay);
                 }
-                else
-                {
-                    textPopup.gameObject.SetActive(false);
 
-                    var player = FindAnyObjectByType<Player>();
-                    player.CanMove = true;
-                    session.GameTimerStart();
+                var player = FindAnyObjectByType<Player>();
+                var playerSpriteRenderer = player.GetComponent<SpriteRenderer>();
+                playerSpriteRenderer.color = Color.Lerp(Color.white, Color.red, timeRemainingPercent);
+                var emission = player.fireParticles.emission;
+                emission.rateOverTime = (float)((session.GameTimePerRound.TotalMilliseconds - timeRemaining.TotalMilliseconds) / 100);
+
+                if (timeRemaining <= TimeSpan.Zero)
+                {
+                    timeRemaining = TimeSpan.Zero;
+                    textTimer.text = timeRemaining.ToString("ss");
+
+                    session.GameTimerStop();
+                    player.KillPlayer(DeathCause.Timeout);
                 }
             }
+        }
+
+        private void DisplayNextStartupMessage()
+        {
+            if (_popupDisplayStrings.Count == 0)
+            {
+                FinishStartupSequence();
+                return;
+            }
+
+            var messagesRemaining = _popupDisplayStrings.Count;
+            textPopup.fontSize = messagesRemaining == _popupQueueInitialCount
+                ? popupStartFontSize
+                : messagesRemaining == 1
+                    ? popupGoSignFontSize
+                    : popupInstructionFontSize;
+            var message = _popupDisplayStrings.Dequeue() as string;
+            textPopup.SetText(message);
+            textPopup.gameObject.SetActive(true);
+            textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1f);
+            _popupMessageDisplayDuration = Mathf.Max(
+                popupLevelInformationDisplayDuration,
+                message.Length / popupReadingCharactersPerSecond);
+            _popupMessageElapsed = 0f;
+        }
+
+        private void UpdateStartupPopup()
+        {
+            _popupMessageElapsed += Time.unscaledDeltaTime;
+            var fadeProgress = Mathf.Clamp01(
+                (_popupMessageElapsed - _popupMessageDisplayDuration) / popupMessageFadeDuration);
+            textPopup.color = new Color(textPopup.color.r, textPopup.color.g, textPopup.color.b, 1f - fadeProgress);
+
+            if (fadeProgress >= 1f)
+            {
+                DisplayNextStartupMessage();
+            }
+        }
+
+        private void FinishStartupSequence()
+        {
+            _startupSequenceActive = false;
+            textPopup.gameObject.SetActive(false);
+
+            var player = FindAnyObjectByType<Player>();
+            player.CanMove = true;
+            GetGameSession().GameTimerStart();
         }
 
         private static int GetTimerWarningLevel(TimeSpan timeRemaining)
